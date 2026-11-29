@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 302" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
-  <rect width="580" height="302" fill="#ffffff"/>
-  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">同一把斯坦福本地盲审尺子下的五篇论文均分与过线率对比</text>
-  <text x="290" y="43" text-anchor="middle" font-size="11.5" fill="#6b7280">统一使用 10 份官网真值校准回归方程（≥ 5.0 分为 ICLR 录用线）</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 314" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="580" height="314" fill="#ffffff"/>
+  <text x="290" y="23" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">同一台本地盲审器下的三组五篇论文显示均分对比</text>
+  <text x="290" y="42" text-anchor="middle" font-size="11" fill="#6b7280">统一采用 gpt-6.1-sol 审稿员 + 10 样本最小范数拟合回归公式（注：各组题单见底部标注）</text>
 
   <!-- Y axis: y=245 is 0.0, y=65 is 7.5 => 24 px per 1.0 point -->
   <line x1="62" y1="65" x2="62" y2="245" stroke="#9ca3af" stroke-width="1.2"/>
   <line x1="62" y1="245" x2="545" y2="245" stroke="#9ca3af" stroke-width="1.2"/>
 
-  <!-- Horizontal reference line: 5.0 accept line at y = 245 - 120 = 125 -->
+  <!-- Horizontal reference line: 5.0 reference line at y = 245 - 120 = 125 -->
   <line x1="62" y1="125" x2="545" y2="125" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5,4"/>
-  <text x="70" y="118" text-anchor="start" font-size="11" font-weight="bold" fill="#dc2626">ICLR 录用线 5.0</text>
+  <text x="70" y="118" text-anchor="start" font-size="11" font-weight="bold" fill="#dc2626">盲审参考线 5.0</text>
 
   <text x="53" y="249" text-anchor="end" font-size="10.5" fill="#6b7280">0</text>
   <text x="53" y="197" text-anchor="end" font-size="10.5" fill="#6b7280">2.0</text>
@@ -17,26 +17,29 @@
   <text x="53" y="101" text-anchor="end" font-size="10.5" fill="#6b7280">6.0</text>
 
   <!-- Bar 1: Google ScientistTwo Originals 3.70 -> height 88.8, y=156.2 -->
-  <rect x="98" y="156" width="106" height="89" rx="4" fill="#94a3b8"/>
-  <text x="151" y="147" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#334155">3.70</text>
-  <text x="151" y="182" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">0 / 5 过线</text>
-  <text x="151" y="200" text-anchor="middle" font-size="10.5" fill="#f1f5f9">全吃 2 个 -1</text>
-  <text x="151" y="264" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">谷歌原版真身</text>
-  <text x="151" y="281" text-anchor="middle" font-size="10.5" fill="#6b7280">Opus 4.8 ($3,765/题)</text>
+  <rect x="92" y="156" width="116" height="89" rx="4" fill="#94a3b8"/>
+  <text x="150" y="147" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#334155">3.70</text>
+  <text x="150" y="182" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">0 / 5 达 5.0</text>
+  <text x="150" y="200" text-anchor="middle" font-size="10" fill="#f1f5f9">每篇双吃 2 个 -1</text>
+  <text x="150" y="263" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f2937">谷歌原版真身</text>
+  <text x="150" y="279" text-anchor="middle" font-size="10" fill="#6b7280">官网公开跨会 5 篇</text>
+  <text x="150" y="294" text-anchor="middle" font-size="9.5" fill="#64748b">Opus 4.8</text>
 
   <!-- Bar 2: Open-ScientistTwo GPT-5.6-Sol high 5.48 -> height 131.5, y=113.5 -->
-  <rect x="256" y="113" width="106" height="132" rx="4" fill="#059669"/>
-  <text x="309" y="104" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">5.48</text>
-  <text x="309" y="148" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">5 / 5 全过线</text>
-  <text x="309" y="166" text-anchor="middle" font-size="10.5" fill="#ecfdf5">ICLR 全集 5 题</text>
-  <text x="309" y="264" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">同代对标</text>
-  <text x="309" y="281" text-anchor="middle" font-size="10.5" fill="#047857">GPT-5.6-Sol high (&lt;$2)</text>
+  <rect x="250" y="113" width="116" height="132" rx="4" fill="#059669"/>
+  <text x="308" y="104" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">5.48</text>
+  <text x="308" y="146" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">5 / 5 显示 ≥ 5.0</text>
+  <text x="308" y="164" text-anchor="middle" font-size="9.5" fill="#ecfdf5">(含 2 篇原值 4.95→5.0)</text>
+  <text x="308" y="263" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#065f46">同代底座闭卷</text>
+  <text x="308" y="279" text-anchor="middle" font-size="10" fill="#047857">ICLR 合成全集 5 题</text>
+  <text x="308" y="294" text-anchor="middle" font-size="9.5" fill="#047857">GPT-5.6-Sol high</text>
 
   <!-- Bar 3: Open-ScientistTwo GPT-6.1-Sol low 5.68 -> height 136.3, y=108.7 -->
-  <rect x="414" y="109" width="106" height="136" rx="4" fill="#2563eb"/>
-  <text x="467" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">5.68</text>
-  <text x="467" y="146" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">5 / 5 全过线</text>
-  <text x="467" y="164" text-anchor="middle" font-size="10.5" fill="#dbeafe">35 维 0 个 -1</text>
-  <text x="467" y="264" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">跨代低思考</text>
-  <text x="467" y="281" text-anchor="middle" font-size="10.5" fill="#6b7280">GPT-6.1-Sol low (&lt;$2)</text>
+  <rect x="408" y="109" width="116" height="136" rx="4" fill="#2563eb"/>
+  <text x="466" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">5.68</text>
+  <text x="466" y="146" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">5 / 5 显示 ≥ 5.0</text>
+  <text x="466" y="164" text-anchor="middle" font-size="10" fill="#dbeafe">35 维 0 个 -1</text>
+  <text x="466" y="263" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">跨代低思考参考</text>
+  <text x="466" y="279" text-anchor="middle" font-size="10" fill="#6b7280">早期跨会代表 5 题</text>
+  <text x="466" y="294" text-anchor="middle" font-size="9.5" fill="#64748b">GPT-6.1-Sol low</text>
 </svg>

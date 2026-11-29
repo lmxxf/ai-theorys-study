@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 286" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
   <rect width="580" height="286" fill="#ffffff"/>
-  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">从 10 份斯坦福官网真值反解出的 7 维线性回归权重（截距 b0 = 3.95）</text>
-  <text x="290" y="43" text-anchor="middle" font-size="11.5" fill="#6b7280">总分 = round(3.95 + sum(w_i * s_i), 1)，其中 s_i 取 {-1, 0, +1}（10 份官网拟合误差 = 0.0）</text>
+  <text x="290" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">由 10 份斯坦福官网报告求出的 7 维最小范数拟合系数（截距 b0 = 3.95）</text>
+  <text x="290" y="43" text-anchor="middle" font-size="11" fill="#6b7280">10×8 矩阵秩为 7（非唯一官方值）；round(3.95 + sum(w_i * s_i), 1) 在 10 份报告上全部吻合</text>
 
   <!-- Grid lines: x0 = 205, scale = 230 px per 1.0 weight -->
   <line x1="205" y1="56" x2="205" y2="256" stroke="#9ca3af" stroke-width="1"/>
@@ -39,7 +39,7 @@
   <!-- Row 6: Originality = 0.350 -> 80.5px -->
   <text x="197" y="216" text-anchor="end" font-size="12" font-weight="bold" fill="#92400e">方法原创性 (Originality)</text>
   <rect x="205" y="203" width="81" height="18" rx="3" fill="#f59e0b"/>
-  <text x="292" y="216" font-size="11.5" font-weight="bold" fill="#b45309">±0.350（权重仅排倒数第二）</text>
+  <text x="292" y="216" font-size="11.5" font-weight="bold" fill="#b45309">±0.350（本组拟合系数偏低）</text>
 
   <!-- Row 7: Value_to_Community = 0.275 -> 63px -->
   <text x="197" y="244" text-anchor="end" font-size="12" fill="#374151">社区价值 (Community)</text>
