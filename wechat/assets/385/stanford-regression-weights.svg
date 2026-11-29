@@ -13,23 +13,23 @@
 
   <!-- Row 1: Question_Importance = 1.275 -> 293px -->
   <text x="197" y="76" text-anchor="end" font-size="12" font-weight="bold" fill="#111827">问题重要性 (Importance)</text>
-  <rect x="205" y="63" width="293" height="18" rx="3" fill="#2563eb"/>
+  <rect x="205" y="63" width="293" height="18" rx="3" fill="#1d4ed8"/>
   <text x="504" y="76" font-size="12" font-weight="bold" fill="#1d4ed8">±1.275</text>
 
   <!-- Row 2: Prior_Work_Context = 1.000 -> 230px -->
   <text x="197" y="104" text-anchor="end" font-size="12" fill="#1f2937">前人文献对比 (Prior Work)</text>
-  <rect x="205" y="91" width="230" height="18" rx="3" fill="#3b82f6"/>
+  <rect x="205" y="91" width="230" height="18" rx="3" fill="#2563eb"/>
   <text x="441" y="104" font-size="12" font-weight="bold" fill="#1d4ed8">±1.000</text>
 
   <!-- Row 3: Experimental_Soundness = 0.825 -> 190px -->
-  <text x="197" y="132" text-anchor="end" font-size="12" font-weight="bold" fill="#991b1b">实验严谨度 (Soundness)</text>
-  <rect x="205" y="119" width="190" height="18" rx="3" fill="#dc2626"/>
-  <text x="401" y="132" font-size="11.5" font-weight="bold" fill="#991b1b">±0.825（谷歌原版全吃 -1）</text>
+  <text x="197" y="132" text-anchor="end" font-size="12" fill="#1f2937">实验严谨度 (Soundness)</text>
+  <rect x="205" y="119" width="190" height="18" rx="3" fill="#3b82f6"/>
+  <text x="401" y="132" font-size="12" font-weight="bold" fill="#2563eb">±0.825</text>
 
   <!-- Row 4: Claims_Support = 0.725 -> 167px -->
-  <text x="197" y="160" text-anchor="end" font-size="12" font-weight="bold" fill="#991b1b">论点证据支撑 (Claims)</text>
-  <rect x="205" y="147" width="167" height="18" rx="3" fill="#ef4444"/>
-  <text x="378" y="160" font-size="11.5" font-weight="bold" fill="#991b1b">±0.725（谷歌原版全吃 -1）</text>
+  <text x="197" y="160" text-anchor="end" font-size="12" fill="#1f2937">论点证据支撑 (Claims)</text>
+  <rect x="205" y="147" width="167" height="18" rx="3" fill="#60a5fa"/>
+  <text x="378" y="160" font-size="12" font-weight="bold" fill="#2563eb">±0.725</text>
 
   <!-- Row 5: Writing_Clarity = 0.550 -> 126.5px -->
   <text x="197" y="188" text-anchor="end" font-size="12" fill="#1f2937">写作清晰度 (Clarity)</text>
@@ -37,12 +37,12 @@
   <text x="338" y="188" font-size="12" font-weight="bold" fill="#0f766e">±0.550</text>
 
   <!-- Row 6: Originality = 0.350 -> 80.5px -->
-  <text x="197" y="216" text-anchor="end" font-size="12" fill="#374151">方法原创性 (Originality)</text>
+  <text x="197" y="216" text-anchor="end" font-size="12" font-weight="bold" fill="#92400e">方法原创性 (Originality)</text>
   <rect x="205" y="203" width="81" height="18" rx="3" fill="#f59e0b"/>
   <text x="292" y="216" font-size="11.5" font-weight="bold" fill="#b45309">±0.350（权重仅排倒数第二）</text>
 
   <!-- Row 7: Value_to_Community = 0.275 -> 63px -->
   <text x="197" y="244" text-anchor="end" font-size="12" fill="#374151">社区价值 (Community)</text>
-  <rect x="205" y="231" width="63" height="18" rx="3" fill="#64748b"/>
+  <rect x="205" y="231" width="63" height="18" rx="3" fill="#94a3b8"/>
   <text x="274" y="244" font-size="12" font-weight="bold" fill="#475569">±0.275</text>
 </svg>
