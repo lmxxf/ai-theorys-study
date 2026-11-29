@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="0.55" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="500" fill="url(#bg)"/>
+
+  <!-- Subtle background grid -->
+  <line x1="0" y1="115" x2="900" y2="115" stroke="#1e293b" stroke-width="1"/>
+  <line x1="0" y1="425" x2="900" y2="425" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Top Header -->
+  <text x="450" y="54" text-anchor="middle" font-size="31" font-weight="bold" fill="#f8fafc">Open-ScientistTwo 开源复刻与盲审对决</text>
+  <text x="450" y="89" text-anchor="middle" font-size="18" fill="#94a3b8">1,605 行纯 Python 闭卷状态机 × 65 行中文第一性原理协议 × 斯坦福同尺子实测</text>
+
+  <!-- Left Tower: Google ScientistTwo -->
+  <rect x="65" y="145" width="245" height="250" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="187" y="182" text-anchor="middle" font-size="19" font-weight="bold" fill="#cbd5e1">Google ScientistTwo</text>
+  <text x="187" y="207" text-anchor="middle" font-size="13.5" fill="#94a3b8">未开源 · Opus 4.8 默认态</text>
+  <line x1="95" y1="224" x2="280" y2="224" stroke="#334155" stroke-width="1"/>
+  <text x="187" y="256" text-anchor="middle" font-size="24" font-weight="bold" fill="#f87171">$3,765 / 题 (2.5 天)</text>
+  <text x="187" y="286" text-anchor="middle" font-size="14" fill="#fca5a5">ICLR 2026 成功率 4 / 5 (80%)</text>
+  <rect x="82" y="306" width="210" height="68" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="187" y="332" text-anchor="middle" font-size="14" font-weight="bold" fill="#f87171">官网 5 篇真身本地盲审</text>
+  <text x="187" y="359" text-anchor="middle" font-size="18" font-weight="bold" fill="#ef4444">3.70 / 10（全出反例）</text>
+
+  <!-- Center Bridge: Blind Vault + 65-line Protocol + I1-I4 -->
+  <path d="M 322 270 L 566 270" stroke="url(#gold)" stroke-width="3" stroke-dasharray="6,4"/>
+  <polygon points="574,270 560,262 560,278" fill="#fbbf24"/>
+
+  <rect x="346" y="158" width="204" height="224" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="448" y="190" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#fbbf24">真闭卷核心引擎</text>
+  <text x="448" y="220" text-anchor="middle" font-size="13.5" fill="#e2e8f0">1. 内存盲隔离评测保险库</text>
+  <text x="448" y="248" text-anchor="middle" font-size="13.5" fill="#e2e8f0">2. 65 行中文第一性原理</text>
+  <text x="448" y="276" text-anchor="middle" font-size="13.5" fill="#e2e8f0">3. 二阶减法消融砍花架子</text>
+  <text x="448" y="304" text-anchor="middle" font-size="13.5" fill="#e2e8f0">4. I1–I4 文码逐行硬对账</text>
+  <rect x="364" y="324" width="168" height="40" rx="6" fill="#1e293b"/>
+  <text x="448" y="349" text-anchor="middle" font-size="13" font-weight="bold" fill="#38bdf8">10 样本零误差盲审尺子</text>
+
+  <!-- Right Tower: Open-ScientistTwo -->
+  <rect x="590" y="145" width="245" height="250" rx="12" fill="#064e3b" fill-opacity="0.38" stroke="#10b981" stroke-width="2"/>
+  <text x="712" y="182" text-anchor="middle" font-size="19" font-weight="bold" fill="#6ee7b7">Open-ScientistTwo</text>
+  <text x="712" y="207" text-anchor="middle" font-size="13.5" fill="#a7f3d0">MIT 开源 · GPT-5.6-Sol high</text>
+  <line x1="620" y1="224" x2="805" y2="224" stroke="#065f46" stroke-width="1.2"/>
+  <text x="712" y="256" text-anchor="middle" font-size="24" font-weight="bold" fill="#34d399">&lt; $2 / 题 (40 分钟)</text>
+  <text x="712" y="286" text-anchor="middle" font-size="14" font-weight="bold" fill="#a7f3d0">ICLR 2026 闭卷 5 / 5 (100%)</text>
+  <rect x="615" y="306" width="195" height="68" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
+  <text x="712" y="332" text-anchor="middle" font-size="13.5" fill="#d1fae5">本地同尺子 5.48 · 官网最高</text>
+  <text x="712" y="360" text-anchor="middle" font-size="21" font-weight="bold" fill="#34d399">6.1 / 10（0 个 -1）</text>
+
+  <!-- Footer -->
+  <text x="65" y="465" font-size="15" fill="#94a3b8">github.com/lmxxf/open-scientisttwo</text>
+  <text x="835" y="465" text-anchor="end" font-size="15" font-weight="bold" fill="#fbbf24">No.385</text>
+</svg>
