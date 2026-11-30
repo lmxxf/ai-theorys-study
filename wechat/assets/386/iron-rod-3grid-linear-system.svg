@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 400" width="580" height="400" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <!-- Hot water gradient -->
+    <linearGradient id="hotWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fca5a5" stop-opacity="0.85"/>
+      <stop offset="0.4" stop-color="#ef4444" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#b91c1c" stop-opacity="0.95"/>
+    </linearGradient>
+    <!-- Ice water gradient -->
+    <linearGradient id="coldWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bae6fd" stop-opacity="0.82"/>
+      <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#0284c7" stop-opacity="0.95"/>
+    </linearGradient>
+    <!-- Thermal gradient along iron rod (100°C -> 75°C -> 50°C -> 25°C -> 0°C) -->
+    <linearGradient id="rodTemp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dc2626"/>
+      <stop offset="0.24" stop-color="#ea580c"/>
+      <stop offset="0.50" stop-color="#eab308"/>
+      <stop offset="0.76" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <!-- Metallic 3D cylinder sheen overlay -->
+    <linearGradient id="metalSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.28"/>
+      <stop offset="0.22" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="0.78" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.42"/>
+    </linearGradient>
+    <!-- Glass beaker reflection -->
+    <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="0.2" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="0.85" stop-color="#cbd5e1" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#94a3b8" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pure White Background -->
+  <rect width="580" height="400" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="290" y="26" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#111827">从“3 格细铁棍传热”看懂多元一次稀疏方程组 A·x = b</text>
+  <text x="290" y="45" text-anchor="middle" font-size="11.5" fill="#64748b">稳态下每截铁棍温度 = 左右紧邻两截的平均值；隔开的格子互不直接传热，矩阵对应系数即为 0</text>
+
+  <!-- Non-adjacent callout arc above Rod -->
+  <path d="M 205 102 Q 290 64 375 102" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <circle cx="205" cy="102" r="3" fill="#ea580c"/>
+  <circle cx="375" cy="102" r="3" fill="#0284c7"/>
+  <rect x="166" y="62" width="248" height="20" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="290" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#475569">第 1 截与第 3 截隔着第 2 截 → 不直接传热 (系数 = 0)</text>
+
+  <!-- ================= LEFT: BOILING WATER BEAKER (100°C) ================= -->
+  <g transform="translate(26, 76)">
+    <!-- Rising steam wisps -->
+    <path d="M 32 18 Q 25 8 33 0 Q 40 -8 33 -16" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 52 15 Q 45 5 53 -3 Q 60 -11 53 -19" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 72 19 Q 65 9 73 1 Q 80 -7 73 -15" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Hot liquid inside beaker -->
+    <path d="M 16 44 Q 34 39 52 44 T 88 44 L 88 108 Q 88 115 81 115 L 23 115 Q 16 115 16 108 Z" fill="url(#hotWater)"/>
+    <!-- Boiling surface highlight -->
+    <path d="M 16 44 Q 34 39 52 44 T 88 44" fill="none" stroke="#fecaca" stroke-width="2"/>
+
+    <!-- Rising boiling bubbles -->
+    <circle cx="32" cy="98" r="3.2" fill="#ffffff" fill-opacity="0.65"/>
+    <circle cx="45" cy="84" r="4.5" fill="#ffffff" fill-opacity="0.55"/>
+    <circle cx="66" cy="95" r="3.8" fill="#ffffff" fill-opacity="0.65"/>
+    <circle cx="36" cy="64" r="5.0" fill="#ffffff" fill-opacity="0.50"/>
+    <circle cx="58" cy="56" r="3.5" fill="#ffffff" fill-opacity="0.70"/>
+    <circle cx="72" cy="72" r="2.8" fill="#ffffff" fill-opacity="0.60"/>
+
+    <!-- Glass Beaker body & graduations -->
+    <path d="M 11 24 L 15 28 L 15 109 Q 15 117 23 117 L 81 117 Q 89 117 89 109 L 89 28 L 93 24" fill="url(#glassShine)" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="52" cy="24" rx="41" ry="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+    <!-- Beaker tick marks -->
+    <line x1="23" y1="52" x2="33" y2="52" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="23" y1="72" x2="30" y2="72" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.8"/>
+    <line x1="23" y1="92" x2="33" y2="92" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.8"/>
+    <!-- Glass vertical specular reflection -->
+    <rect x="20" y="32" width="4" height="78" rx="2" fill="#ffffff" fill-opacity="0.55"/>
+
+    <!-- Burner Flame underneath -->
+    <path d="M 38 134 Q 52 114 52 118 Q 52 114 66 134 Q 52 130 38 134 Z" fill="#f97316"/>
+    <path d="M 52 117 C 43 125 44 135 52 136 C 60 135 61 125 52 117 Z" fill="#ef4444"/>
+    <path d="M 52 123 C 48 128 48 134 52 135 C 56 134 56 128 52 123 Z" fill="#fde047"/>
+
+    <text x="52" y="151" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">左端沸水 100°C</text>
+  </g>
+
+  <!-- ================= RIGHT: ICE WATER BEAKER (0°C) ================= -->
+  <g transform="translate(450, 76)">
+    <!-- Cold liquid inside beaker -->
+    <path d="M 16 44 Q 34 46 52 44 T 88 44 L 88 108 Q 88 115 81 115 L 23 115 Q 16 115 16 108 Z" fill="url(#coldWater)"/>
+
+    <!-- Floating translucent 3D Ice Cubes -->
+    <!-- Ice Cube 1 (left tilted) -->
+    <g transform="translate(24, 34) rotate(-12)">
+      <polygon points="0,6 14,0 26,6 12,12" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.1"/>
+      <polygon points="0,6 12,12 12,25 0,19" fill="#e0f2fe" fill-opacity="0.9" stroke="#0284c7" stroke-width="1.1"/>
+      <polygon points="12,12 26,6 26,19 12,25" fill="#bae6fd" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.1"/>
+    </g>
+    <!-- Ice Cube 2 (right tilted) -->
+    <g transform="translate(54, 36) rotate(10)">
+      <polygon points="0,5 13,0 24,5 11,10" fill="#ffffff" stroke="#0284c7" stroke-width="1.1"/>
+      <polygon points="0,5 11,10 11,22 0,17" fill="#e0f2fe" fill-opacity="0.9" stroke="#0284c7" stroke-width="1.1"/>
+      <polygon points="11,10 24,5 24,17 11,22" fill="#7dd3fc" fill-opacity="0.85" stroke="#0284c7" stroke-width="1.1"/>
+    </g>
+    <!-- Ice Cube 3 (submerged middle) -->
+    <g transform="translate(40, 62) rotate(6)">
+      <rect x="0" y="0" width="18" height="16" rx="2" fill="#e0f2fe" fill-opacity="0.65" stroke="#ffffff" stroke-width="1"/>
+      <line x1="3" y1="4" x2="11" y2="4" stroke="#ffffff" stroke-width="1.2"/>
+    </g>
+
+    <!-- Glass Beaker body -->
+    <path d="M 11 24 L 15 28 L 15 109 Q 15 117 23 117 L 81 117 Q 89 117 89 109 L 89 28 L 93 24" fill="url(#glassShine)" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="52" cy="24" rx="41" ry="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+    <line x1="71" y1="52" x2="81" y2="52" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.85"/>
+    <line x1="74" y1="72" x2="81" y2="72" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.85"/>
+    <line x1="71" y1="92" x2="81" y2="92" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.85"/>
+    <rect x="20" y="32" width="4" height="78" rx="2" fill="#ffffff" fill-opacity="0.55"/>
+
+    <!-- Frost / Snowflake icon underneath -->
+    <g transform="translate(52, 128)" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round">
+      <line x1="-7" y1="0" x2="7" y2="0"/>
+      <line x1="0" y1="-7" x2="0" y2="7"/>
+      <line x1="-5" y1="-5" x2="5" y2="5"/>
+      <line x1="-5" y1="5" x2="5" y2="-5"/>
+    </g>
+    <text x="52" y="151" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">右端冰水 0°C</text>
+  </g>
+
+  <!-- ================= CENTER: 3D METALLIC IRON ROD ================= -->
+  <g>
+    <!-- Rod Shadow -->
+    <rect x="96" y="168" width="388" height="6" rx="3" fill="#cbd5e1" fill-opacity="0.55"/>
+
+    <!-- Main cylindrical rod body piercing into both beakers -->
+    <rect x="92" y="138" width="396" height="30" rx="4" fill="url(#rodTemp)"/>
+    <rect x="92" y="138" width="396" height="30" rx="4" fill="url(#metalSheen)" stroke="#334155" stroke-width="1.5"/>
+
+    <!-- Left & Right immersed 3D end-caps inside beakers -->
+    <ellipse cx="92" cy="153" rx="5" ry="15" fill="#991b1b" stroke="#450a0a" stroke-width="1.2"/>
+    <ellipse cx="488" cy="153" rx="5" ry="15" fill="#1e40af" stroke="#172554" stroke-width="1.2"/>
+
+    <!-- Seal rings where rod enters glass walls -->
+    <ellipse cx="115" cy="153" rx="3.5" ry="16.5" fill="none" stroke="#475569" stroke-width="1.8"/>
+    <ellipse cx="465" cy="153" rx="3.5" ry="16.5" fill="none" stroke="#475569" stroke-width="1.8"/>
+
+    <!-- 3 Grid Cell Division Grooves on the exposed rod (x=155..425, 90px per cell) -->
+    <!-- Outer boundary ticks: x=155, x=245, x=335, x=425 -->
+    <line x1="155" y1="136" x2="155" y2="170" stroke="#1e293b" stroke-width="2" stroke-dasharray="3,2"/>
+    <line x1="245" y1="136" x2="245" y2="170" stroke="#ffffff" stroke-width="2.4"/>
+    <line x1="245" y1="136" x2="245" y2="170" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="335" y1="136" x2="335" y2="170" stroke="#ffffff" stroke-width="2.4"/>
+    <line x1="335" y1="136" x2="335" y2="170" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="425" y1="136" x2="425" y2="170" stroke="#1e293b" stroke-width="2" stroke-dasharray="3,2"/>
+
+    <!-- Heat flow arrows inside rod -->
+    <path d="M 128 153 L 147 153" stroke="#ffffff" stroke-width="2" stroke-opacity="0.85"/>
+    <polygon points="150,153 144,149 144,157" fill="#ffffff" fill-opacity="0.85"/>
+    <path d="M 431 153 L 450 153" stroke="#ffffff" stroke-width="2" stroke-opacity="0.85"/>
+    <polygon points="453,153 447,149 447,157" fill="#ffffff" fill-opacity="0.85"/>
+
+    <!-- Labels ON each rod segment -->
+    <text x="200" y="158" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">x1</text>
+    <text x="290" y="158" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e293b">x2</text>
+    <text x="380" y="158" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#ffffff">x3</text>
+
+    <!-- Callout badges above/below the 3 segments -->
+    <text x="200" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c2410c">第 1 格</text>
+    <text x="290" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#a16207">第 2 格</text>
+    <text x="380" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0369a1">第 3 格</text>
+
+    <rect x="166" y="177" width="68" height="20" rx="5" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+    <text x="200" y="191" text-anchor="middle" font-size="11" font-weight="bold" fill="#c2410c">解 = 75°C</text>
+
+    <rect x="256" y="177" width="68" height="20" rx="5" fill="#fefce8" stroke="#fde047" stroke-width="1"/>
+    <text x="290" y="191" text-anchor="middle" font-size="11" font-weight="bold" fill="#a16207">解 = 50°C</text>
+
+    <rect x="346" y="177" width="68" height="20" rx="5" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+    <text x="380" y="191" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">解 = 25°C</text>
+  </g>
+
+  <!-- Transition Divider -->
+  <line x1="290" y1="203" x2="290" y2="227" stroke="#64748b" stroke-width="1.8"/>
+  <polygon points="290,232 285,224 295,224" fill="#64748b"/>
+  <text x="278" y="220" text-anchor="end" font-size="10.5" fill="#475569">按温度平衡移项</text>
+  <text x="302" y="220" font-size="10.5" fill="#475569">2·自己 - 左邻 - 右邻 = 0</text>
+
+  <!-- ================= BOTTOM: EQUATIONS <-> SPARSE MATRIX ================= -->
+  <rect x="22" y="238" width="536" height="126" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Left: 3 Elementary Linear Equations -->
+  <g transform="translate(32, 254)">
+    <text x="0" y="13" font-size="11.5" font-weight="bold" fill="#1e293b">取左右平均值 → 未知移左、已知留右：</text>
+    <text x="0" y="37" font-size="10.8" fill="#475569">x1=(100+x2)/2 → <tspan font-weight="bold" fill="#dc2626">2</tspan>x1<tspan font-weight="bold" fill="#2563eb">-1</tspan>x2<tspan fill="#94a3b8">+0x3</tspan>=<tspan font-weight="bold" fill="#c2410c">100</tspan></text>
+    <text x="0" y="66" font-size="10.8" fill="#475569">x2=(x1+x3)/2  → <tspan font-weight="bold" fill="#2563eb">-1</tspan>x1<tspan font-weight="bold" fill="#dc2626">+2</tspan>x2<tspan font-weight="bold" fill="#2563eb">-1</tspan>x3=0</text>
+    <text x="0" y="95" font-size="10.8" fill="#475569">x3=(x2+0)/2   → <tspan fill="#94a3b8">0x1</tspan><tspan font-weight="bold" fill="#2563eb">-1</tspan>x2<tspan font-weight="bold" fill="#dc2626">+2</tspan>x3=0</text>
+  </g>
+
+  <!-- Right: Matrix Grid A * x = b -->
+  <g transform="translate(282, 252)">
+    <text x="59" y="13" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">系数矩阵 A (3×3)</text>
+    <text x="158" y="13" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">未知数 x</text>
+    <text x="236" y="13" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">右端 b</text>
+
+    <!-- Row 1 of A -->
+    <rect x="6"  y="21" width="34" height="26" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+    <text x="23" y="39" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b91c1c">2</text>
+    <rect x="42" y="21" width="34" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="59" y="39" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d4ed8">-1</text>
+    <rect x="78" y="21" width="34" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <text x="95" y="39" text-anchor="middle" font-size="12.5" fill="#94a3b8">0</text>
+
+    <!-- Row 2 of A -->
+    <rect x="6"  y="49" width="34" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="23" y="67" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d4ed8">-1</text>
+    <rect x="42" y="49" width="34" height="26" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+    <text x="59" y="67" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b91c1c">2</text>
+    <rect x="78" y="49" width="34" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="95" y="67" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d4ed8">-1</text>
+
+    <!-- Row 3 of A -->
+    <rect x="6"  y="77" width="34" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <text x="23" y="95" text-anchor="middle" font-size="12.5" fill="#94a3b8">0</text>
+    <rect x="42" y="77" width="34" height="26" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+    <text x="59" y="95" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1d4ed8">-1</text>
+    <rect x="78" y="77" width="34" height="26" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/>
+    <text x="95" y="95" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b91c1c">2</text>
+
+    <!-- Multiply dot -->
+    <text x="125" y="67" text-anchor="middle" font-size="16" font-weight="bold" fill="#475569">·</text>
+
+    <!-- Vector x -->
+    <rect x="138" y="21" width="40" height="26" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="158" y="39" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">x1</text>
+    <rect x="138" y="49" width="40" height="26" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="158" y="67" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">x2</text>
+    <rect x="138" y="77" width="40" height="26" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="158" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">x3</text>
+
+    <!-- Equals -->
+    <text x="194" y="67" text-anchor="middle" font-size="15" font-weight="bold" fill="#475569">=</text>
+
+    <!-- Vector b -->
+    <rect x="210" y="21" width="52" height="26" rx="4" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>
+    <text x="236" y="39" text-anchor="middle" font-size="12" font-weight="bold" fill="#c2410c">100</text>
+    <rect x="210" y="49" width="52" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="236" y="67" text-anchor="middle" font-size="12" fill="#475569">0</text>
+    <rect x="210" y="77" width="52" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="236" y="95" text-anchor="middle" font-size="12" fill="#475569">0</text>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="290" y="386" text-anchor="middle" font-size="11" fill="#475569">同理放大到 100×100×100 三维水箱：每格只挨着 6 个邻居 → 100 万元一次方程组，每行仅 7 个非零数</text>
+</svg>
