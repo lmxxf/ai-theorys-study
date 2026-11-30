@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 510" width="580" height="510" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="580" height="510" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">AMGX 在算什么：从三维流体网格到代数多重网格 V-Cycle</text>
+  <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">每个格子只与上下左右前后 6 个邻居耦合，形成每行仅 7 个非零元的百万阶稀疏方程 A·x = b</text>
+
+  <!-- Section 1: 3D 7-point stencil -> Sparse CSR Matrix -->
+  <rect x="20" y="64" width="540" height="170" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="86" font-size="13" font-weight="bold" fill="#1e293b">1. 物理空间离散：100×100×100 = 100 万个流体小格子</text>
+
+  <!-- 3D 7-point Stencil Illustration -->
+  <g transform="translate(115, 152)">
+    <!-- Axes lines -->
+    <line x1="-65" y1="0" x2="65" y2="0" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="0" y1="-50" x2="0" y2="50" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="-38" y1="28" x2="38" y2="-28" stroke="#94a3b8" stroke-width="2"/>
+    <!-- 6 Neighbor nodes -->
+    <circle cx="-58" cy="0" r="8" fill="#3b82f6"/>
+    <circle cx="58" cy="0" r="8" fill="#3b82f6"/>
+    <circle cx="0" cy="-45" r="8" fill="#3b82f6"/>
+    <circle cx="0" cy="45" r="8" fill="#3b82f6"/>
+    <circle cx="-34" cy="25" r="8" fill="#3b82f6"/>
+    <circle cx="34" cy="-25" r="8" fill="#3b82f6"/>
+    <!-- Center node -->
+    <circle cx="0" cy="0" r="12" fill="#ef4444"/>
+    <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">6</text>
+    <text x="-58" y="-12" text-anchor="middle" font-size="10" fill="#1d4ed8">-1</text>
+    <text x="58" y="-12" text-anchor="middle" font-size="10" fill="#1d4ed8">-1</text>
+    <text x="16" y="-42" font-size="10" fill="#1d4ed8">-1</text>
+    <text x="16" y="48" font-size="10" fill="#1d4ed8">-1</text>
+    <text x="0" y="68" text-anchor="middle" font-size="11" fill="#475569">中心格 (系数 6) + 6 邻格 (-1)</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 212 152 L 252 152" stroke="#64748b" stroke-width="2" fill="none"/>
+  <polygon points="252,152 244,147 244,157" fill="#64748b"/>
+  <text x="232" y="142" text-anchor="middle" font-size="11" fill="#475569">展开成行</text>
+
+  <!-- Sparse CSR Band Matrix Illustration -->
+  <g transform="translate(272, 96)">
+    <rect x="0" y="0" width="112" height="112" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <!-- Main diagonal + 6 off-diagonals -->
+    <line x1="6" y1="6" x2="106" y2="106" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="12" y1="6" x2="106" y2="100" stroke="#3b82f6" stroke-width="1.2"/>
+    <line x1="6" y1="12" x2="100" y2="106" stroke="#3b82f6" stroke-width="1.2"/>
+    <line x1="26" y1="6" x2="106" y2="86" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <line x1="6" y1="26" x2="86" y2="106" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <line x1="48" y1="6" x2="106" y2="64" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <line x1="6" y1="48" x2="64" y2="106" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <text x="54" y="24" font-size="10" fill="#94a3b8">空白全是 0</text>
+    <text x="16" y="98" font-size="10" fill="#94a3b8">(99.9993%)</text>
+  </g>
+
+  <!-- Matrix equation labels -->
+  <g transform="translate(398, 110)">
+    <text x="0" y="16" font-size="13" font-weight="bold" fill="#111827">矩阵 A (100万×100万)</text>
+    <text x="0" y="38" font-size="11.5" fill="#334155">• 满阵位置：10,000 亿个</text>
+    <text x="0" y="58" font-size="11.5" fill="#dc2626" font-weight="bold">• 非零数字：仅 694 万个</text>
+    <text x="0" y="78" font-size="11.5" fill="#334155">• CSR 压缩显存：83.2 MiB</text>
+    <text x="0" y="98" font-size="11" fill="#64748b">占 CFD 仿真 70%+ 计算时间</text>
+  </g>
+
+  <!-- Section 2: AMG V-Cycle Pyramid -->
+  <rect x="20" y="248" width="540" height="246" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="270" font-size="13" font-weight="bold" fill="#1e293b">2. 代数多重网格 V-Cycle：细网格磨局部毛刺，粗网格一步传全局压力</text>
+
+  <!-- V-cycle nodes and arrows -->
+  <!-- Left Fine Level 0 -->
+  <rect x="46" y="292" width="126" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="109" y="310" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">第 0 层：100 万细格</text>
+  <text x="109" y="325" text-anchor="middle" font-size="10.5" fill="#1e3a8a">前平滑 (磨高频毛刺)</text>
+
+  <!-- Right Fine Level 0 -->
+  <rect x="408" y="292" width="126" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="471" y="310" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">第 0 层：100 万细格</text>
+  <text x="471" y="325" text-anchor="middle" font-size="10.5" fill="#14532d">插值回填 + 后平滑</text>
+
+  <!-- Left Mid Level -->
+  <rect x="104" y="362" width="122" height="38" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="165" y="379" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3730a3">中层：12万 → 1.5万</text>
+  <text x="165" y="393" text-anchor="middle" font-size="10" fill="#4338ca">两两聚合粗化 (R·A·P)</text>
+
+  <!-- Right Mid Level -->
+  <rect x="354" y="362" width="122" height="38" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="415" y="379" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#065f46">中层：1.5万 → 12万</text>
+  <text x="415" y="393" text-anchor="middle" font-size="10" fill="#047857">逐层放大误差修正量</text>
+
+  <!-- Bottom Coarse Level -->
+  <rect x="210" y="432" width="160" height="42" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="290" y="450" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">最粗层 (第 8 层：数十格)</text>
+  <text x="290" y="466" text-anchor="middle" font-size="10.5" fill="#b45309">稠密 LU 直接精确打穿全局</text>
+
+  <!-- Downward Arrows -->
+  <line x1="128" y1="332" x2="152" y2="360" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="154,362 145,358 152,352" fill="#2563eb"/>
+  <text x="86" y="352" font-size="10.5" fill="#2563eb">限制残差 ↓</text>
+
+  <line x1="190" y1="400" x2="232" y2="430" stroke="#4f46e5" stroke-width="2"/>
+  <polygon points="234,432 225,430 230,423" fill="#4f46e5"/>
+  <text x="155" y="423" font-size="10.5" fill="#4f46e5">继续粗化 ↓</text>
+
+  <!-- Upward Arrows -->
+  <line x1="348" y1="432" x2="390" y2="402" stroke="#059669" stroke-width="2"/>
+  <polygon points="392,400 388,408 383,401" fill="#059669"/>
+  <text x="382" y="423" font-size="10.5" fill="#059669">↑ 延拓修正</text>
+
+  <line x1="428" y1="362" x2="452" y2="334" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="454,332 451,341 445,335" fill="#16a34a"/>
+  <text x="454" y="352" font-size="10.5" fill="#16a34a">↑ 回到细格</text>
+
+  <!-- Center summary note -->
+  <text x="290" y="346" text-anchor="middle" font-size="11" fill="#475569">普通迭代传 100 格要走上千步</text>
+  <text x="290" y="362" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">AMG 走 8 至 19 个 V-Cycle 即收敛</text>
+</svg>
