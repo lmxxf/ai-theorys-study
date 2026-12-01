@@ -33,13 +33,13 @@
   <!-- Left Side: Cordis 221-slot Motherboard -->
   <rect x="44" y="106" width="376" height="294" rx="14" fill="#0b2229" stroke="#1e4e5c" stroke-width="1.5"/>
   <text x="64" y="135" font-size="15" font-weight="700" fill="#5eead4">Cordis 插件母板（默认 Web 组装 221 个零件）</text>
-  <text x="64" y="155" font-size="11.5" fill="#94a3b8">无特权内核 · 连 WebUI、重试、权限门卫全是普通插件</text>
+  <text x="64" y="155" font-size="11.5" fill="#94a3b8">无特权内核 · 连 webserver、ui-chat、权限门卫全是普通插件</text>
 
   <!-- Matrix of small built-in plugin tiles -->
   <g fill="#123540" stroke="#1f5a6b" stroke-width="1" font-size="10.5" text-anchor="middle">
-    <rect x="64" y="172" width="104" height="34" rx="6"/><text x="116" y="193" fill="#cbd5e1" stroke="none">session 记账</text>
+    <rect x="64" y="172" width="104" height="34" rx="6"/><text x="116" y="193" fill="#cbd5e1" stroke="none">webserver</text>
     <rect x="178" y="172" width="104" height="34" rx="6"/><text x="230" y="193" fill="#cbd5e1" stroke="none">llm-deepseek</text>
-    <rect x="292" y="172" width="108" height="34" rx="6"/><text x="346" y="193" fill="#cbd5e1" stroke="none">web-app 界面</text>
+    <rect x="292" y="172" width="108" height="34" rx="6"/><text x="346" y="193" fill="#cbd5e1" stroke="none">ui-chat 界面</text>
 
     <rect x="64" y="216" width="104" height="34" rx="6"/><text x="116" y="237" fill="#cbd5e1" stroke="none">authorization</text>
     <rect x="178" y="216" width="104" height="34" rx="6"/><text x="230" y="237" fill="#cbd5e1" stroke="none">compaction</text>
@@ -64,28 +64,28 @@
   <!-- Right Side: Autonomous Research Output Card -->
   <rect x="496" y="106" width="360" height="294" rx="14" fill="#0f2932" stroke="#2dd4bf" stroke-width="1.5"/>
   <text x="518" y="135" font-size="15" font-weight="700" fill="#f8fafc">纯血 DeepSeek 六阶段闭卷科研实测</text>
-  <text x="518" y="155" font-size="11.5" fill="#99f6e4">DeepSeek-V4.1-Flash (low) · 单轮账单 ¥1.66 至 ¥2.30</text>
+  <text x="518" y="155" font-size="11.5" fill="#99f6e4">DeepSeek-V4.1-Flash (low) · 28 次无头调用仅花 ¥2.30</text>
 
   <!-- Metric box -->
   <rect x="518" y="172" width="316" height="68" rx="8" fill="#07191e" stroke="#115e59" stroke-width="1.2"/>
   <text x="534" y="193" font-size="11" fill="#94a3b8">12% 脏数据污染回归验证集 MSE</text>
   <text x="534" y="224" font-size="23" font-weight="800" fill="#f8fafc">1.991  →  0.041</text>
   <rect x="738" y="198" width="82" height="28" rx="6" fill="#065f46"/>
-  <text x="779" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#6ee7b7">-97.96%</text>
+  <text x="779" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#6ee7b7">-97.95%</text>
 
-  <!-- Prompt A/B Score box -->
+  <!-- Stanford Score box -->
   <rect x="518" y="252" width="316" height="74" rx="8" fill="#07191e" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="534" y="273" font-size="11.5" font-weight="700" fill="#fcd34d">注入中文「dsh-drone 认知守则」前后盲审分</text>
-  <text x="534" y="306" font-size="22" font-weight="800" fill="#fbbf24">2.9 / 10  →  4.0 / 10</text>
-  <text x="752" y="304" font-size="11.5" fill="#fde68a">(细粒度 5.18)</text>
+  <text x="534" y="273" font-size="11.5" font-weight="700" fill="#fcd34d">本地 7 维审稿脚本自评得分（满分 10 分）</text>
+  <text x="534" y="306" font-size="22" font-weight="800" fill="#fbbf24">4.0 / 10</text>
+  <text x="648" y="304" font-size="12" fill="#fde68a">（同脚本测谷歌原版均分 3.70）</text>
 
   <!-- PDF & Audit badges -->
   <rect x="518" y="340" width="152" height="42" rx="7" fill="#134e4a"/>
-  <text x="594" y="366" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ccfbf1">✓ I1–I4 审计全绿</text>
+  <text x="594" y="366" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ccfbf1">✓ I1–I4 审计一次过</text>
 
   <rect x="682" y="340" width="152" height="42" rx="7" fill="url(#gold)"/>
-  <text x="758" y="366" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e1b4b">▶ 6 章数学论文 PDF</text>
+  <text x="758" y="366" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e1b4b">▶ 7 页数学论文 PDF</text>
 
   <!-- Bottom Quote -->
-  <text x="450" y="462" text-anchor="middle" font-size="15" font-weight="700" fill="#e2e8f0">「给 GPT 的守则是踹老油条往深处挖，给 DeepSeek 的守则是给偏科野马装内生卡尺」</text>
+  <text x="450" y="462" text-anchor="middle" font-size="15" font-weight="700" fill="#e2e8f0">「真正的『一切皆插件』，是不改一行源码就能用配置给子代理拔掉危险手脚」</text>
 </svg>
