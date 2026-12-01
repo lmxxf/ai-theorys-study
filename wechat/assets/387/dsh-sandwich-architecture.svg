@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 510" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <rect width="580" height="510" fill="#ffffff"/>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <text x="290" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">dsh-open-scientist 三层套娃与插件增删拓扑</text>
+  <text x="290" y="46" text-anchor="middle" font-size="11.5" fill="#6b7280">外层挂载第 222 号全栈插件，里层用配置拔掉危险原厂插件（全包核心代码 435 行）</text>
+
+  <!-- Layer 1: Outer dsh web -->
+  <rect x="20" y="62" width="540" height="122" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="36" y="84" font-size="13" font-weight="700" fill="#115e59">第 1 层：外层人机工作台（dsh --profile web · 共 222 个插件同跑）</text>
+
+  <!-- Official 221 pipeline -->
+  <rect x="36" y="96" width="508" height="34" rx="6" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="290" y="117" text-anchor="middle" font-size="10.5" fill="#334155">官方 221 插件链：session 记账 → instructions 规则 → llm-deepseek → authorization 门卫 → ui-tool</text>
+
+  <!-- Plugin #222 -->
+  <rect x="36" y="138" width="246" height="36" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.2"/>
+  <text x="159" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#134e4a">#222 后端 src/index.ts (197 行)</text>
+  <text x="159" y="168" text-anchor="middle" font-size="10" fill="#115e59">注册 ost_run / inspect + presentationMeta</text>
+
+  <rect x="298" y="138" width="246" height="36" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.2"/>
+  <text x="421" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#134e4a">#222 前端 src/client.tsx (72 行)</text>
+  <text x="421" y="168" text-anchor="middle" font-size="10" fill="#115e59">tool.call.toolview 卡片 + 右下角启动抽屉</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="160" y1="184" x2="160" y2="216" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="170" y="204" font-size="10.5" fill="#0f766e">spawn 子进程 (--backend custom)</text>
+
+  <line x1="420" y1="216" x2="420" y2="186" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+  <text x="430" y="204" font-size="10.5" fill="#475569">回传 JSON 指标与 PDF</text>
+
+  <!-- Layer 2: Middle Python Open-ScientistTwo -->
+  <rect x="20" y="220" width="540" height="94" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="36" y="242" font-size="13" font-weight="700" fill="#1e293b">第 2 层：内置 Python 六道工序导演（vendor/open-scientisttwo）</text>
+  <rect x="36" y="252" width="508" height="26" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="290" y="269" text-anchor="middle" font-size="11" fill="#334155">01 读题查文献 → 02 大小集改码 → 03 轨迹进化 → 04 减法消融 → 05 编译 PDF → 06 I1-I4 审计</text>
+  <text x="36" y="299" font-size="11" fill="#475569">闭卷隔离：eval.py 锁在宿主内存不入工作区；共发起 28 至 34 次独立角色调用 → scripts/worker.py (64 行)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="290" y1="314" x2="290" y2="346" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="300" y="334" font-size="10.5" fill="#0f766e">每次拉起用完即毁的 dsh --profile ost-worker --json</text>
+
+  <!-- Layer 3: Inner Restricted dsh worker -->
+  <rect x="20" y="350" width="540" height="144" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="36" y="372" font-size="13" font-weight="700" fill="#92400e">第 3 层：里层受限科研小工（ost-worker · DeepSeek-V4.1-Flash low）</text>
+
+  <!-- Disabled plugins box -->
+  <rect x="36" y="384" width="242" height="96" rx="7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="48" y="403" font-size="11.5" font-weight="700" fill="#991b1b">× 配置拔除 16 个原厂插件 (disabled)</text>
+  <text x="48" y="422" font-size="10.5" fill="#7f1d1d">• tool-bash / tool-pwsh（禁任意命令）</text>
+  <text x="48" y="439" font-size="10.5" fill="#7f1d1d">• tool-fs / tool-web（禁越界读写与联网）</text>
+  <text x="48" y="456" font-size="10.5" fill="#7f1d1d">• agent-instructions（防上溯偷读父目录）</text>
+  <text x="48" y="472" font-size="10" fill="#991b1b">无需改 dsh 源码，两行 YAML 直接断电</text>
+
+  <!-- Allowed bounded tools box -->
+  <rect x="292" y="384" width="252" height="96" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="304" y="403" font-size="11.5" font-weight="700" fill="#065f46">✓ 仅留 3 个戴脚镣工具 (src/worker.ts)</text>
+  <text x="304" y="422" font-size="10.5" fill="#064e3b">1. read_workspace：仅读当前目录白名单</text>
+  <text x="304" y="439" font-size="10.5" fill="#064e3b">2. write_model：先读后写 + AST 签名守卫</text>
+  <text x="304" y="456" font-size="10.5" fill="#064e3b">3. check_model：内存跑退化矩阵防 NaN</text>
+  <text x="304" y="472" font-size="10" font-weight="700" fill="#047857">+ 注入 39 行中文 dsh-drone 认知守则</text>
+</svg>
