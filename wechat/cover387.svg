@@ -32,7 +32,7 @@
 
   <!-- Left Side: Cordis 221-slot Motherboard -->
   <rect x="44" y="106" width="376" height="294" rx="14" fill="#0b2229" stroke="#1e4e5c" stroke-width="1.5"/>
-  <text x="64" y="135" font-size="15" font-weight="700" fill="#5eead4">Cordis 插件母板（默认 Web 组装 221 个零件）</text>
+  <text x="64" y="135" font-size="15" font-weight="700" fill="#5eead4">Cordis 插件母板（默认配置列出 221 个条目）</text>
   <text x="64" y="155" font-size="11.5" fill="#94a3b8">无特权内核 · 连 webserver、ui-chat、权限门卫全是普通插件</text>
 
   <!-- Matrix of small built-in plugin tiles -->
@@ -42,20 +42,20 @@
     <rect x="292" y="172" width="108" height="34" rx="6"/><text x="346" y="193" fill="#cbd5e1" stroke="none">ui-chat 界面</text>
 
     <rect x="64" y="216" width="104" height="34" rx="6"/><text x="116" y="237" fill="#cbd5e1" stroke="none">authorization</text>
-    <rect x="178" y="216" width="104" height="34" rx="6"/><text x="230" y="237" fill="#cbd5e1" stroke="none">compaction</text>
+    <rect x="178" y="216" width="104" height="34" rx="6"/><text x="230" y="237" fill="#cbd5e1" stroke="none">compaction-basic</text>
     <rect x="292" y="216" width="108" height="34" rx="6"/><text x="346" y="237" fill="#cbd5e1" stroke="none">ui-secret-mask</text>
 
     <!-- Unplugged dangerous worker plugins -->
     <rect x="64" y="262" width="162" height="34" rx="6" fill="#2a1419" stroke="#ef4444" stroke-dasharray="3 2"/>
-    <text x="145" y="283" fill="#fca5a5" stroke="none">× 小工拔除 bash / fs / web</text>
+    <text x="145" y="283" fill="#fca5a5" stroke="none">× 禁用 18 个原厂工具插件</text>
     <rect x="236" y="262" width="164" height="34" rx="6" fill="#2a1419" stroke="#ef4444" stroke-dasharray="3 2"/>
-    <text x="318" y="283" fill="#fca5a5" stroke="none">× 拔除 agent-instructions</text>
+    <text x="318" y="283" fill="#fca5a5" stroke="none">× 禁用 agent-instructions</text>
   </g>
 
   <!-- Highlighted Slot #222 -->
   <rect x="64" y="314" width="336" height="68" rx="9" fill="url(#plug)" stroke="#99f6e4" stroke-width="2"/>
-  <text x="82" y="340" font-size="15" font-weight="800" fill="#042f2e">★ Slot #222：dsh-open-scientist</text>
-  <text x="82" y="363" font-size="12" font-weight="700" fill="#042f2e">一行 dsh plugin add 挂载 · 435 行全栈自包含</text>
+  <text x="82" y="340" font-size="15" font-weight="800" fill="#042f2e">★ 第 222 号插件：dsh-open-scientist</text>
+  <text x="82" y="363" font-size="12" font-weight="700" fill="#042f2e">一行 dsh plugin add 挂载 · 364 行核心源码自包含</text>
 
   <!-- Connector Beam -->
   <path d="M 420 348 L 478 348 L 478 250 L 496 250" fill="none" stroke="#2dd4bf" stroke-width="3"/>
@@ -69,9 +69,9 @@
   <!-- Metric box -->
   <rect x="518" y="172" width="316" height="68" rx="8" fill="#07191e" stroke="#115e59" stroke-width="1.2"/>
   <text x="534" y="193" font-size="11" fill="#94a3b8">12% 脏数据污染回归验证集 MSE</text>
-  <text x="534" y="224" font-size="23" font-weight="800" fill="#f8fafc">1.991  →  0.041</text>
+  <text x="534" y="224" font-size="23" font-weight="800" fill="#f8fafc">1.9907 → 0.0406</text>
   <rect x="738" y="198" width="82" height="28" rx="6" fill="#065f46"/>
-  <text x="779" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#6ee7b7">-97.95%</text>
+  <text x="779" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#6ee7b7">-97.96%</text>
 
   <!-- Stanford Score box -->
   <rect x="518" y="252" width="316" height="74" rx="8" fill="#07191e" stroke="#f59e0b" stroke-width="1.2"/>
