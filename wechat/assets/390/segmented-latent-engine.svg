@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 448" width="580" height="448" font-family="'WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arr390" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="580" height="448" fill="#ffffff"/>
+  <text x="290" y="25" text-anchor="middle" font-size="14.2" font-weight="bold" fill="#111827">838 行单卡百万上下文引擎：分块封存与潜空间免还原数据流</text>
+  <text x="290" y="44" text-anchor="middle" font-size="10.5" fill="#64748b">48 层线性层固定状态 + 16 层全注意力 4,096 词分块不可变封存 + 在线 log-sum-exp 全局合流</text>
+
+  <!-- Step 1: Top model backbone bar -->
+  <rect x="24" y="58" width="532" height="48" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="38" y="77" font-size="11" font-weight="bold" fill="#0f172a">1. 流式 4-bit NF4 权重加载 + 64 层双轨状态（输入按 4,096 词元分块送入）</text>
+  <text x="38" y="95" font-size="10" fill="#475569">• 48 层 Gated DeltaNet：绑定 FLA 递推核与 4 抽头因果短卷积（固定状态） ｜ • 16 层全注意力：进入下方压缩管线</text>
+
+  <line x1="185" y1="106" x2="185" y2="123" stroke="#475569" stroke-width="1.4" marker-end="url(#arr390)"/>
+  <line x1="452" y1="106" x2="452" y2="123" stroke="#475569" stroke-width="1.4" marker-end="url(#arr390)"/>
+
+  <!-- Left branch: Sealed Immutable Segments -->
+  <rect x="24" y="126" width="322" height="108" rx="6" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.3"/>
+  <text x="36" y="146" font-size="11" font-weight="bold" fill="#0369a1">2A. 已满 4,096 词历史块：先算完因果查询，再封存</text>
+  <text x="36" y="164" font-size="9.8" fill="#334155">同层 4 头拼成 [4096, 1024] → 算 X<tspan dy="-3.5" font-size="7.2">T</tspan><tspan dy="3.5">·X</tspan> 特征基留 r = 203 主轴</text>
+  <rect x="36" y="173" width="144" height="48" rx="4" fill="#ffffff" stroke="#38bdf8" stroke-width="1"/>
+  <text x="108" y="191" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#0284c7">坐标 A_K, A_V [4096, 203]</text>
+  <text x="108" y="206" text-anchor="middle" font-size="9.2" fill="#475569">INT8 + 4096 个 FP16 行缩放</text>
+  <text x="187" y="201" text-anchor="middle" font-size="12" font-weight="bold" fill="#0284c7">+</text>
+  <rect x="194" y="173" width="140" height="48" rx="4" fill="#ffffff" stroke="#38bdf8" stroke-width="1"/>
+  <text x="264" y="191" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#0284c7">基底 B_K, B_V [203, 1024]</text>
+  <text x="264" y="206" text-anchor="middle" font-size="9.2" fill="#475569">INT8 + 203 个 FP16 行缩放</text>
+
+  <!-- Right branch: Exact BF16 Tail -->
+  <rect x="358" y="126" width="198" height="108" rx="6" fill="#fefce8" stroke="#fde047" stroke-width="1.3"/>
+  <text x="370" y="146" font-size="11" font-weight="bold" fill="#a16207">2B. 精确 BF16 活跃尾部</text>
+  <text x="370" y="164" font-size="9.8" fill="#475569">未凑满 4,096 的末尾词元</text>
+  <text x="370" y="179" font-size="9.8" fill="#475569">及封存后新送入的问题词元：</text>
+  <rect x="370" y="188" width="174" height="33" rx="4" fill="#ffffff" stroke="#facc15" stroke-width="1"/>
+  <text x="457" y="209" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#854d0e">K_tail, V_tail [S_tail, 4, 256]</text>
+
+  <line x1="185" y1="234" x2="185" y2="253" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+  <line x1="457" y1="234" x2="457" y2="366" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr390)"/>
+  <text x="507" y="305" text-anchor="middle" font-size="9.4" fill="#854d0e">exact_attention</text>
+  <text x="507" y="320" text-anchor="middle" font-size="9.4" fill="#854d0e">返回 (tail, tail_lse)</text>
+
+  <!-- Step 3: Pointer-table Tensor-Core MMA Latent Decode -->
+  <rect x="24" y="256" width="414" height="96" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+  <text x="36" y="276" font-size="11" font-weight="bold" fill="#065f46">3. 指针表 Tensor-Core MMA 潜空间计算（不乘回 [1M, 4, 256] 全宽矩阵）</text>
+
+  <rect x="34" y="286" width="110" height="52" rx="4" fill="#ffffff" stroke="#34d399" stroke-width="1"/>
+  <text x="89" y="304" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#047857">① 查询降维 _project</text>
+  <text x="89" y="319" text-anchor="middle" font-size="9.0" fill="#334155">Q [24,256] × B_K<tspan dy="-3" font-size="7">T</tspan></text>
+  <text x="89" y="332" text-anchor="middle" font-size="9.0" fill="#059669">→ [256块, 24, 203]</text>
+
+  <line x1="144" y1="312" x2="160" y2="312" stroke="#059669" stroke-width="1.3" marker-end="url(#arrGreen)"/>
+
+  <rect x="163" y="286" width="142" height="52" rx="4" fill="#ffffff" stroke="#34d399" stroke-width="1"/>
+  <text x="234" y="304" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#047857">② 共享读取 MMA split-K</text>
+  <text x="234" y="319" text-anchor="middle" font-size="9.0" fill="#334155">6 查询头共享读 INT8 A_K/A_V</text>
+  <text x="234" y="332" text-anchor="middle" font-size="9.0" fill="#059669">TF32x3 算潜空间加权和</text>
+
+  <line x1="305" y1="312" x2="321" y2="312" stroke="#059669" stroke-width="1.3" marker-end="url(#arrGreen)"/>
+
+  <rect x="324" y="286" width="104" height="52" rx="4" fill="#ffffff" stroke="#34d399" stroke-width="1"/>
+  <text x="376" y="304" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#047857">③ 输出升维 _restore</text>
+  <text x="376" y="319" text-anchor="middle" font-size="9.0" fill="#334155">加权和 × B_V</text>
+  <text x="376" y="332" text-anchor="middle" font-size="9.0" fill="#059669">→ 返回 (co, cl)</text>
+
+  <line x1="231" y1="352" x2="231" y2="367" stroke="#059669" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+
+  <!-- Step 4: Online log-sum-exp global softmax merge -->
+  <rect x="24" y="370" width="532" height="62" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <text x="38" y="390" font-size="11" font-weight="bold" fill="#0f172a">4. 在线对数求和指数合流：total = logaddexp(tail_lse, cl) → 严格等价全局 Softmax</text>
+  <text x="38" y="408" font-size="9.8" fill="#334155">out = tail × exp(tail_lse − total) + co × exp(cl − total)  ｜  1M 封存 KV 实占 7.995 GiB（省约 56 GiB）</text>
+  <text x="38" y="424" font-size="9.8" font-weight="bold" fill="#047857">单层 1M 潜空间解码：标量核 10.09 ms → Tensor-Core MMA 核 2.90 ms（快 3.48×，最大误差 1.91e-6）</text>
+</svg>

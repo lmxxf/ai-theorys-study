@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 356" width="580" height="356" font-family="'WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="580" height="356" fill="#ffffff"/>
+  <text x="290" y="25" text-anchor="middle" font-size="14.2" font-weight="bold" fill="#111827">Qwen3.8-27B 的 32 对旋转表针：Native / PI / YaRN (4×) 角速度缩放曲线</text>
+  <text x="290" y="44" text-anchor="middle" font-size="10.6" fill="#64748b">head_dim = 256 仅前 64 维旋转（32 对表针），基准 theta = 10,000,000，原上限 256K → 外推 1M</text>
+
+  <!-- Three YaRN frequency zones background -->
+  <rect x="64" y="64" width="217.5" height="190" fill="#eff6ff"/>
+  <rect x="281.5" y="64" width="124.3" height="190" fill="#f8fafc"/>
+  <rect x="405.8" y="64" width="149.2" height="190" fill="#fff7ed"/>
+
+  <!-- Zone top labels -->
+  <text x="172" y="80" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1d4ed8">高频段 j=0..14（15 根快针）</text>
+  <text x="172" y="94" text-anchor="middle" font-size="9.5" fill="#3b82f6">256K 内转 &gt;32 圈 · 保 1.00× 原速</text>
+  <text x="343.6" y="80" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#475569">中频斜坡 j=15..21</text>
+  <text x="343.6" y="94" text-anchor="middle" font-size="9.5" fill="#64748b">7 根平滑过渡</text>
+  <text x="480.4" y="80" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#c2410c">低频段 j=22..31（10 根慢针）</text>
+  <text x="480.4" y="94" text-anchor="middle" font-size="9.5" fill="#ea580c">256K 未满 1 圈 · 压至 0.25×</text>
+
+  <!-- Grid lines: y from 0.0 (254) to 1.0 (106), height for 1.0 is 148px -> y = 254 - val * 148 -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="64" y1="217.0" x2="555" y2="217.0"/>
+    <line x1="64" y1="180.0" x2="555" y2="180.0"/>
+    <line x1="64" y1="143.0" x2="555" y2="143.0"/>
+    <line x1="64" y1="106.0" x2="555" y2="106.0"/>
+    <line x1="285.7" y1="64" x2="285.7" y2="254" stroke="#93c5fd" stroke-dasharray="3,3"/>
+    <line x1="412.5" y1="64" x2="412.5" y2="254" stroke="#fdba74" stroke-dasharray="3,3"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="64" y1="254" x2="555" y2="254" stroke="#334155" stroke-width="1.4"/>
+  <line x1="64" y1="64" x2="64" y2="254" stroke="#334155" stroke-width="1.4"/>
+
+  <!-- Y ticks -->
+  <text x="56" y="257.5" text-anchor="end" font-size="10.2" fill="#475569">0.00×</text>
+  <text x="56" y="220.5" text-anchor="end" font-size="10.2" font-weight="bold" fill="#d97706">0.25×</text>
+  <text x="56" y="183.5" text-anchor="end" font-size="10.2" fill="#475569">0.50×</text>
+  <text x="56" y="146.5" text-anchor="end" font-size="10.2" fill="#475569">0.75×</text>
+  <text x="56" y="109.5" text-anchor="end" font-size="10.2" font-weight="bold" fill="#0284c7">1.00×</text>
+
+  <!-- X mapping: x(j) = 64 + j * (491 / 31) = 64 + j * 15.8387 -->
+  <!-- Native line (1.00x across all j) -->
+  <line x1="64" y1="106.0" x2="555" y2="106.0" stroke="#94a3b8" stroke-width="2.0" stroke-dasharray="5,4"/>
+  <text x="482" y="121" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#64748b">Native 裸跑：全程 1.00×（慢针越界）</text>
+
+  <!-- PI line (0.25x across all j) -->
+  <line x1="64" y1="217.0" x2="555" y2="217.0" stroke="#d97706" stroke-width="2.1" stroke-dasharray="6,3"/>
+  <text x="184" y="233" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#b45309">PI 线性内插：一刀切 0.25×（快针 57.3°→14.3°）</text>
+
+  <!-- YaRN 4x exact polyline across j=0..31 -->
+  <polyline fill="none" stroke="#0284c7" stroke-width="2.8" points="64.0,106.0 79.8,106.0 95.7,106.0 111.5,106.0 127.4,106.0 143.2,106.0 159.0,106.0 174.9,106.0 190.7,106.0 206.5,106.0 222.4,106.0 238.2,106.0 254.1,106.0 269.9,106.0 285.7,106.0 301.6,119.9 317.4,133.8 333.3,147.6 349.1,161.5 364.9,175.4 380.8,189.3 396.6,203.1 412.5,217.0 428.3,217.0 444.1,217.0 460.0,217.0 475.8,217.0 491.7,217.0 507.5,217.0 523.3,217.0 539.2,217.0 555.0,217.0"/>
+
+  <!-- Key dots on YaRN curve -->
+  <g fill="#0284c7" stroke="#ffffff" stroke-width="1.2">
+    <circle cx="64.0" cy="106.0" r="3.6"/>
+    <circle cx="174.9" cy="106.0" r="3.2"/>
+    <circle cx="285.7" cy="106.0" r="4.0"/>
+    <circle cx="301.6" cy="119.9" r="3.0"/>
+    <circle cx="317.4" cy="133.8" r="3.0"/>
+    <circle cx="333.3" cy="147.6" r="3.0"/>
+    <circle cx="349.1" cy="161.5" r="3.0"/>
+    <circle cx="364.9" cy="175.4" r="3.0"/>
+    <circle cx="380.8" cy="189.3" r="3.0"/>
+    <circle cx="396.6" cy="203.1" r="3.0"/>
+    <circle cx="412.5" cy="217.0" r="4.0"/>
+    <circle cx="555.0" cy="217.0" r="3.6"/>
+  </g>
+
+  <!-- YaRN callout badge -->
+  <rect x="260" y="150" width="188" height="38" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="354" y="166" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#0369a1">YaRN 4× 实线 + 温度补偿</text>
+  <text x="354" y="181" text-anchor="middle" font-size="9.6" fill="#334155">注意力打分统一乘 mscale² ≈ 1.296</text>
+
+  <!-- X ticks and wavelengths -->
+  <text x="64.0" y="270" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">j=0</text>
+  <text x="64.0" y="283" text-anchor="middle" font-size="9.2" fill="#64748b">波长 6.3 词</text>
+
+  <text x="174.9" y="270" text-anchor="middle" font-size="10" fill="#475569">j=7</text>
+  <text x="174.9" y="283" text-anchor="middle" font-size="9.2" fill="#64748b">214 词</text>
+
+  <text x="285.7" y="270" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">j=14</text>
+  <text x="285.7" y="283" text-anchor="middle" font-size="9.2" fill="#1d4ed8">7,256 词</text>
+
+  <text x="412.5" y="270" text-anchor="middle" font-size="10" font-weight="bold" fill="#c2410c">j=22</text>
+  <text x="412.5" y="283" text-anchor="middle" font-size="9.2" fill="#c2410c">40.8 万词</text>
+
+  <text x="539.0" y="270" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b">j=31</text>
+  <text x="532.0" y="283" text-anchor="middle" font-size="9.2" fill="#64748b">3,797 万词</text>
+
+  <!-- Bottom partial RoPE head_dim=256 bar -->
+  <text x="64" y="309" font-size="10.4" font-weight="bold" fill="#334155">单头 256 维部分旋转结构（partial_rotary_factor = 0.25）：</text>
+  <rect x="64" y="317" width="123" height="24" rx="4" fill="#0284c7"/>
+  <text x="125.5" y="333" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#ffffff">前 64 维：32 对旋转针</text>
+  <rect x="191" y="317" width="364" height="24" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="373" y="333" text-anchor="middle" font-size="10.2" fill="#334155">后 192 维（占 75%）：不乘旋转矩阵，原样直通参与内积</text>
+</svg>
