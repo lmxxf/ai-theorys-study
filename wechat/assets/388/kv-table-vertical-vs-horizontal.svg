@@ -103,6 +103,6 @@
   <!-- Explanation in the empty bottom-right space (visualizing the saved 75% area!) -->
   <rect x="218" y="366" width="336" height="67" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
   <text x="386" y="385" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">省掉的空白区（基底 B 仅占 11.74%，A + B 合计 24.92%）</text>
-  <text x="386" y="404" text-anchor="middle" font-size="10" fill="#334155">• 每个词元独立行号 100% 保留，从根源杜绝跨词串味</text>
-  <text x="386" y="421" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">• 再将 A、B 存为 8-bit → 仅占原缓存 12.45%（省 87.55%）</text>
+  <text x="386" y="404" text-anchor="middle" font-size="10" fill="#334155">• 每个词元独立行号 100% 保留，避免多词合并造成的混叠</text>
+  <text x="386" y="421" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">• 再将 A、B 存 8-bit (r=134) → 十题均值仅占 12.45%（省 87.55%）</text>
 </svg>

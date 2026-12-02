@@ -2,7 +2,7 @@
   <rect x="0" y="0" width="600" height="395" fill="#ffffff"/>
 
   <text x="300" y="27" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Qwen3.8-27B 同一套 10 道全密度盲压题：横向切宽度 vs 纯量化对决</text>
-  <text x="300" y="46" text-anchor="middle" font-size="10.6" fill="#64748b">相对原始 BF16 文档 KV 物理字节比（含在线基底 B 与 FP16 scale） vs 事实得分率与背诵表现</text>
+  <text x="300" y="46" text-anchor="middle" font-size="10.4" fill="#64748b">相对原始 BF16 文档 KV 物理字节比（按各分支实际存储计，离线 B 另列）vs 采分点得分率与背诵</text>
 
   <text x="14" y="75" font-size="10.6" font-weight="bold" fill="#334155">方案分支</text>
   <text x="176" y="75" font-size="10.6" font-weight="bold" fill="#334155">文档 KV 占比</text>
@@ -55,7 +55,7 @@
 
   <!-- 6. EigenAttn Offline -->
   <text x="14" y="278" font-size="10.6" fill="#334155">6. 离线固定基底对照</text>
-  <text x="176" y="278" font-size="10.2" fill="#334155">25.00% (+16M)</text>
+  <text x="176" y="278" font-size="10.0" fill="#334155">25.00% (+16MiB)</text>
   <rect x="266" y="264" width="62" height="18" rx="3" fill="#94a3b8"/>
   <text x="333" y="278" font-size="10.5" fill="#475569">73.3% (7/10)</text>
   <text x="436" y="278" font-size="10.5" fill="#475569">0.1719</text>
@@ -67,7 +67,7 @@
   <rect x="266" y="298" width="48" height="18" rx="3" fill="#f59e0b"/>
   <text x="319" y="312" font-size="10.5" fill="#b45309">57.3% (4/10)</text>
   <text x="436" y="312" font-size="10.5" fill="#b45309">0.5626</text>
-  <text x="498" y="312" font-size="10.5" fill="#b45309">1/2 前文细节丢失</text>
+  <text x="498" y="312" font-size="10.2" fill="#b45309">背诵1/2，前段丢细节</text>
 
   <!-- 8. Quant-Only-INT2 -->
   <text x="14" y="346" font-size="10.6" font-weight="bold" fill="#b91c1c">8. 纯 INT2 量化 (g=128)</text>
