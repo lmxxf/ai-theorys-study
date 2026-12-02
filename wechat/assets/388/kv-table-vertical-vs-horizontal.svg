@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 476" width="580" height="476" font-family="'WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="580" height="476" fill="#ffffff"/>
+
+  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">单层文档 KV 缓存二维表：竖砍行数 vs 横切特征宽度</text>
+  <text x="290" y="43" text-anchor="middle" font-size="10.8" fill="#64748b">以 S = 1,150 个词元、同层 4 个 KV 头拼接 D = 1,024 列特征为例</text>
+
+  <!-- Section 1: Original 1150 x 1024 Matrix -->
+  <text x="24" y="68" font-size="12" font-weight="bold" fill="#1e293b">① 原始单层文档缓存 Z（1,150 行 × 1,024 列 = 100% 空间）</text>
+
+  <!-- Column headers for 4 KV heads -->
+  <text x="167" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">头0 (256列)</text>
+  <text x="267" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">头1 (256列)</text>
+  <text x="367" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">头2 (256列)</text>
+  <text x="467" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">头3 (256列)</text>
+
+  <!-- Row labels on left -->
+  <text x="110" y="106" text-anchor="end" font-size="10" fill="#334155">第 1 行 [pos 1] “雾”</text>
+  <text x="110" y="122" text-anchor="end" font-size="10" fill="#334155">第 2 行 [pos 2] “港”</text>
+  <text x="110" y="138" text-anchor="end" font-size="10" fill="#334155">第 3 行 [pos 3] “继”</text>
+  <text x="110" y="154" text-anchor="end" font-size="10" fill="#334155">第 4 行 [pos 4] “电”</text>
+  <text x="110" y="171" text-anchor="end" font-size="10" fill="#64748b">……（共 1,150 行）</text>
+  <text x="110" y="188" text-anchor="end" font-size="10" fill="#334155">第 1150 行 “27”</text>
+
+  <!-- Matrix Z body (width 400 = 4x100, height 100) -->
+  <rect x="117" y="93" width="400" height="100" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <!-- Horizontal row grid lines -->
+  <g stroke="#bae6fd" stroke-width="1">
+    <line x1="117" y1="109" x2="517" y2="109"/>
+    <line x1="117" y1="125" x2="517" y2="125"/>
+    <line x1="117" y1="141" x2="517" y2="141"/>
+    <line x1="117" y1="157" x2="517" y2="157"/>
+    <line x1="117" y1="176" x2="517" y2="176"/>
+  </g>
+  <!-- Vertical head boundaries -->
+  <g stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,2">
+    <line x1="217" y1="93" x2="217" y2="193"/>
+    <line x1="317" y1="93" x2="317" y2="193"/>
+    <line x1="417" y1="93" x2="417" y2="193"/>
+  </g>
+  <text x="526" y="139" font-size="10" fill="#0369a1" font-weight="bold">纵轴</text>
+  <text x="526" y="153" font-size="9.5" fill="#475569">词元位置</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="208" x2="556" y2="208" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Section 2: Vertical Token Merging (380 issue) -->
+  <text x="24" y="229" font-size="12" font-weight="bold" fill="#b91c1c">② 竖着砍行数（前文 380 期词元合并：约 288 行 × 1,024 列）</text>
+
+  <text x="110" y="253" text-anchor="end" font-size="10" font-weight="bold" fill="#b91c1c">4 行揉进 1 行</text>
+  <text x="110" y="269" text-anchor="end" font-size="10" fill="#64748b">……（行数剩 1/4）</text>
+
+  <!-- Merged short wide matrix (width 400, height 34) -->
+  <rect x="117" y="240" width="400" height="34" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="117" y1="257" x2="517" y2="257" stroke="#fca5a5" stroke-width="1"/>
+  <g stroke="#f87171" stroke-width="1" stroke-dasharray="3,2">
+    <line x1="217" y1="240" x2="217" y2="274"/>
+    <line x1="317" y1="240" x2="317" y2="274"/>
+    <line x1="417" y1="240" x2="417" y2="274"/>
+  </g>
+  <text x="317" y="253" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">“雾 + 港 + 继 + 电”强行求平均挤进同一个位置槽</text>
+  <text x="317" y="270" text-anchor="middle" font-size="9.8" fill="#b91c1c">独立门牌号被毁 → 盲压答题串味成“雾雾继电器”或“7把81027。”</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="290" x2="556" y2="290" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Section 3: Horizontal Feature SVD (388 issue) -->
+  <text x="24" y="311" font-size="12" font-weight="bold" fill="#15803d">③ 横着切特征宽度（本期 4 头联合 SVD：1,150 行词元 1 行不删）</text>
+
+  <!-- Row labels preserved 100% -->
+  <text x="110" y="346" text-anchor="end" font-size="10" fill="#166534">第 1 行 [pos 1] “雾”</text>
+  <text x="110" y="362" text-anchor="end" font-size="10" fill="#166534">第 2 行 [pos 2] “港”</text>
+  <text x="110" y="378" text-anchor="end" font-size="10" fill="#166534">第 3 行 [pos 3] “继”</text>
+  <text x="110" y="394" text-anchor="end" font-size="10" fill="#166534">第 4 行 [pos 4] “电”</text>
+  <text x="110" y="411" text-anchor="end" font-size="10" fill="#64748b">……（全留 1,150 行）</text>
+  <text x="110" y="428" text-anchor="end" font-size="10" fill="#166534">第 1150 行 “27”</text>
+
+  <!-- Tall thin matrix A: [1150 x 135], width 64, height 100 -->
+  <text x="149" y="328" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">坐标 A (135列)</text>
+  <rect x="117" y="333" width="64" height="100" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <g stroke="#86efac" stroke-width="1">
+    <line x1="117" y1="349" x2="181" y2="349"/>
+    <line x1="117" y1="365" x2="181" y2="365"/>
+    <line x1="117" y1="381" x2="181" y2="381"/>
+    <line x1="117" y1="397" x2="181" y2="397"/>
+    <line x1="117" y1="416" x2="181" y2="416"/>
+  </g>
+  <text x="149" y="448" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#15803d">1,150 × 135</text>
+  <text x="149" y="462" text-anchor="middle" font-size="9.5" fill="#475569">占 13.18%</text>
+
+  <!-- Multiply symbol -->
+  <text x="200" y="362" text-anchor="middle" font-size="15" font-weight="bold" fill="#334155">×</text>
+
+  <!-- Short wide basis matrix B: [135 x 1024], width 336, height 24 -->
+  <text x="386" y="328" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">本篇文档 4 头共享主轴基底 B (135 行 × 1,024 列)</text>
+  <rect x="218" y="333" width="336" height="24" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <line x1="218" y1="345" x2="554" y2="345" stroke="#bae6fd" stroke-width="1"/>
+  <g stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,2">
+    <line x1="302" y1="333" x2="302" y2="357"/>
+    <line x1="386" y1="333" x2="386" y2="357"/>
+    <line x1="470" y1="333" x2="470" y2="357"/>
+  </g>
+
+  <!-- Explanation in the empty bottom-right space (visualizing the saved 75% area!) -->
+  <rect x="218" y="366" width="336" height="67" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="386" y="385" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">省掉的空白区（基底 B 仅占 11.74%，A + B 合计 24.92%）</text>
+  <text x="386" y="404" text-anchor="middle" font-size="10" fill="#334155">• 每个词元独立行号 100% 保留，从根源杜绝跨词串味</text>
+  <text x="386" y="421" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">• 再将 A、B 存为 8-bit → 仅占原缓存 12.45%（省 87.55%）</text>
+</svg>
