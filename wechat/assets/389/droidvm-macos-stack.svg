@@ -33,8 +33,8 @@
   <rect x="20" y="194" width="540" height="82" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
   <text x="32" y="213" font-size="11" font-weight="bold" fill="#166534">第 4 层 · 客体用户态与图形桥（触屏版 macOS 27.2 Build 26B8125 七卷 APFS）</text>
   <rect x="32" y="222" width="142" height="44" rx="4" fill="#dcfce7" stroke="#22c55e"/>
-  <text x="103" y="240" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#14532d">WindowServer</text>
-  <text x="103" y="256" text-anchor="middle" font-size="9.3" fill="#166534">1920×1080 登录界面</text>
+  <text x="103" y="240" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#14532d">WindowServer + Aqua</text>
+  <text x="103" y="256" text-anchor="middle" font-size="9.1" fill="#166534">Finder · Terminal · Safari</text>
   <text x="186" y="248" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">→</text>
   <rect x="198" y="222" width="350" height="44" rx="4" fill="#bbf7d0" stroke="#16a34a"/>
   <text x="373" y="240" text-anchor="middle" font-size="10.3" font-weight="bold" fill="#14532d">NativeAdrenoMetal.bundle（metal2vulkan + Mesa Turnip）</text>
@@ -44,6 +44,7 @@
   <line x1="165" y1="276" x2="165" y2="294" stroke="#0f766e" stroke-width="1.6"/>
   <polygon points="165,298 161,291 169,291" fill="#0f766e"/>
   <line x1="415" y1="276" x2="415" y2="294" stroke="#0f766e" stroke-width="1.6"/>
+  <polygon points="415,298 411,389 419,291" opacity="0"/>
   <polygon points="415,298 411,291 419,291" fill="#0f766e"/>
 
   <!-- Layer 3: Patched XNU 4KB Kernel Collection -->
@@ -53,8 +54,8 @@
   <text x="155" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">开源 xnu-12377 + 52 个补丁 + 26B123 kext</text>
   <text x="155" y="357" text-anchor="middle" font-size="9.2" fill="#1d4ed8">4KB 页表跑 16KB 苹果生态 + 单容器七卷挂载</text>
   <rect x="290" y="325" width="258" height="40" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
-  <text x="419" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">virtio-mmio 块设备 + 无后端虚拟 en0 + GPU</text>
-  <text x="419" y="357" text-anchor="middle" font-size="9.2" fill="#1d4ed8">绕开 PCI 缺 MSI 中断，放行 IOTimeSync 时钟</text>
+  <text x="419" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">virtio-mmio 块设备 + gVisor 联网 en0 + GPU</text>
+  <text x="419" y="357" text-anchor="middle" font-size="9.2" fill="#1d4ed8">放行 IOTimeSync 时钟，用户态网络与代理共存</text>
 
   <!-- Down arrows -->
   <line x1="165" y1="374" x2="165" y2="392" stroke="#0284c7" stroke-width="1.6"/>
@@ -62,15 +63,15 @@
   <line x1="415" y1="374" x2="415" y2="392" stroke="#0284c7" stroke-width="1.6"/>
   <polygon points="415,396 411,389 419,389" fill="#0284c7"/>
 
-  <!-- Layer 2: Android 15 Host crosvm + 3 Out-of-tree kmods -->
+  <!-- Layer 2: Android 15 Host crosvm + Out-of-tree kmods -->
   <rect x="20" y="396" width="540" height="82" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="32" y="415" font-size="11" font-weight="bold" fill="#0369a1">第 2 层 · 手机 Android 15 宿主监视器与三枚树外内存模块（免刷任何分区）</text>
+  <text x="32" y="415" font-size="11" font-weight="bold" fill="#0369a1">第 2 层 · 手机 Android 15 宿主监视器与树外内核模块（免刷任何分区）</text>
   <rect x="32" y="424" width="246" height="44" rx="4" fill="#e0f2fe" stroke="#0ea5e9"/>
-  <text x="155" y="442" text-anchor="middle" font-size="10" font-weight="bold" fill="#0c4a6e">gh_hugepage_reserve + gunyah_host_share</text>
-  <text x="155" y="458" text-anchor="middle" font-size="9.2" fill="#0369a1">开机锁住 2,688 张 2MB 连续大页（5,376 MiB）</text>
+  <text x="155" y="442" text-anchor="middle" font-size="10" font-weight="bold" fill="#0c4a6e">Linux 原生规整大页 + gunyah_host_share</text>
+  <text x="155" y="458" text-anchor="middle" font-size="9.2" fill="#0369a1">100% 连续 2MB 大页覆盖（6 vCPU 留 2 核合成）</text>
   <rect x="290" y="424" width="258" height="44" rx="4" fill="#e0f2fe" stroke="#0ea5e9"/>
   <text x="419" y="442" text-anchor="middle" font-size="10" font-weight="bold" fill="#0c4a6e">crosvm (67KB 垫片) + drm2kgsl + udmabuf</text>
-  <text x="419" y="458" text-anchor="middle" font-size="9.2" fill="#0369a1">配 128 MiB 共享显存池，零拷贝导入画面缓冲区</text>
+  <text x="419" y="458" text-anchor="middle" font-size="9.2" fill="#0369a1">配 512 MiB 显存池 + 1024 MiB 零拷贝显示缓冲</text>
 
   <!-- Down arrows -->
   <line x1="165" y1="478" x2="165" y2="496" stroke="#334155" stroke-width="1.6"/>
