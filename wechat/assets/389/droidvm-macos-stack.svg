@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 572" width="580" height="572" font-family="'WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="580" height="572" fill="#ffffff"/>
+
+  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">二道贩子双内核回拷 vs 一加 13 原生虚拟化直通四层栈</text>
+  <text x="290" y="43" text-anchor="middle" font-size="10.8" fill="#64748b">同样跑 arm64 苹果桌面生态，分水岭全在页表开销与图形渲染通道</text>
+
+  <!-- Section A: xnulinux detour -->
+  <text x="20" y="67" font-size="12" font-weight="bold" fill="#b91c1c">① 4,800 星 xnulinux 路线：Linux 内核模块套壳 + 软渲染回拷</text>
+  <rect x="20" y="75" width="540" height="72" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+
+  <rect x="32" y="86" width="144" height="50" rx="4" fill="#fee2e2" stroke="#f87171"/>
+  <text x="104" y="106" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">fki.ko + xnu.ko</text>
+  <text x="104" y="124" text-anchor="middle" font-size="9.5" fill="#b91c1c">塞进 Linux EL1 抢核切内存</text>
+
+  <text x="188" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">→</text>
+
+  <rect x="200" y="86" width="166" height="50" rx="4" fill="#fee2e2" stroke="#f87171"/>
+  <text x="283" y="106" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">lavapipe / virgl 转译</text>
+  <text x="283" y="124" text-anchor="middle" font-size="9.5" fill="#b91c1c">无苹果显卡，逐帧 CPU 回拷</text>
+
+  <text x="378" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">→</text>
+
+  <rect x="390" y="86" width="158" height="50" rx="4" fill="#fecaca" stroke="#dc2626"/>
+  <text x="469" y="106" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7f1d1d">虚拟网卡 VNC 输出</text>
+  <text x="469" y="124" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#991b1b">实测仅 9–23 fps 幻灯片</text>
+
+  <line x1="20" y1="163" x2="560" y2="163" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Section B: DroidVM 4-layer stack on OnePlus 13 -->
+  <text x="20" y="184" font-size="12" font-weight="bold" fill="#0f766e">② 43 星 macOS-DroidVM 路线：一加 13 芯片级虚拟化 + Adreno 830 直通</text>
+
+  <!-- Layer 4: Guest Userland & Metal-to-Vulkan -->
+  <rect x="20" y="194" width="540" height="82" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="32" y="213" font-size="11" font-weight="bold" fill="#166534">第 4 层 · 客体用户态与图形桥（触屏版 macOS 27.2 Build 26B8125 七卷 APFS）</text>
+  <rect x="32" y="222" width="142" height="44" rx="4" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="103" y="240" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#14532d">WindowServer</text>
+  <text x="103" y="256" text-anchor="middle" font-size="9.3" fill="#166534">1920×1080 登录界面</text>
+  <text x="186" y="248" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">→</text>
+  <rect x="198" y="222" width="350" height="44" rx="4" fill="#bbf7d0" stroke="#16a34a"/>
+  <text x="373" y="240" text-anchor="middle" font-size="10.3" font-weight="bold" fill="#14532d">NativeAdrenoMetal.bundle（metal2vulkan + Mesa Turnip）</text>
+  <text x="373" y="256" text-anchor="middle" font-size="9.4" fill="#166534">把苹果私有 Metal 指令实时译为开源高通 Vulkan 命令流</text>
+
+  <!-- Down arrows -->
+  <line x1="165" y1="276" x2="165" y2="294" stroke="#0f766e" stroke-width="1.6"/>
+  <polygon points="165,298 161,291 169,291" fill="#0f766e"/>
+  <line x1="415" y1="276" x2="415" y2="294" stroke="#0f766e" stroke-width="1.6"/>
+  <polygon points="415,298 411,291 419,291" fill="#0f766e"/>
+
+  <!-- Layer 3: Patched XNU 4KB Kernel Collection -->
+  <rect x="20" y="298" width="540" height="76" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="32" y="317" font-size="11" font-weight="bold" fill="#1e40af">第 3 层 · 客体 4KB 页苹果内核集合（kc-k27.bin，89.8 MB，79 个条目）</text>
+  <rect x="32" y="325" width="246" height="40" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="155" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">开源 xnu-12377 + 52 个补丁 + 26B123 kext</text>
+  <text x="155" y="357" text-anchor="middle" font-size="9.2" fill="#1d4ed8">4KB 页表跑 16KB 苹果生态 + 单容器七卷挂载</text>
+  <rect x="290" y="325" width="258" height="40" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="419" y="342" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">virtio-mmio 块设备 + 无后端虚拟 en0 + GPU</text>
+  <text x="419" y="357" text-anchor="middle" font-size="9.2" fill="#1d4ed8">绕开 PCI 缺 MSI 中断，放行 IOTimeSync 时钟</text>
+
+  <!-- Down arrows -->
+  <line x1="165" y1="374" x2="165" y2="392" stroke="#0284c7" stroke-width="1.6"/>
+  <polygon points="165,396 161,389 169,389" fill="#0284c7"/>
+  <line x1="415" y1="374" x2="415" y2="392" stroke="#0284c7" stroke-width="1.6"/>
+  <polygon points="415,396 411,389 419,389" fill="#0284c7"/>
+
+  <!-- Layer 2: Android 15 Host crosvm + 3 Out-of-tree kmods -->
+  <rect x="20" y="396" width="540" height="82" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="32" y="415" font-size="11" font-weight="bold" fill="#0369a1">第 2 层 · 手机 Android 15 宿主监视器与三枚树外内存模块（免刷任何分区）</text>
+  <rect x="32" y="424" width="246" height="44" rx="4" fill="#e0f2fe" stroke="#0ea5e9"/>
+  <text x="155" y="442" text-anchor="middle" font-size="10" font-weight="bold" fill="#0c4a6e">gh_hugepage_reserve + gunyah_host_share</text>
+  <text x="155" y="458" text-anchor="middle" font-size="9.2" fill="#0369a1">开机锁住 2,688 张 2MB 连续大页（5,376 MiB）</text>
+  <rect x="290" y="424" width="258" height="44" rx="4" fill="#e0f2fe" stroke="#0ea5e9"/>
+  <text x="419" y="442" text-anchor="middle" font-size="10" font-weight="bold" fill="#0c4a6e">crosvm (67KB 垫片) + drm2kgsl + udmabuf</text>
+  <text x="419" y="458" text-anchor="middle" font-size="9.2" fill="#0369a1">配 128 MiB 共享显存池，零拷贝导入画面缓冲区</text>
+
+  <!-- Down arrows -->
+  <line x1="165" y1="478" x2="165" y2="496" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="165,500 161,493 169,493" fill="#334155"/>
+  <line x1="415" y1="478" x2="415" y2="496" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="415,500 411,493 419,493" fill="#334155"/>
+
+  <!-- Layer 1: Qualcomm SM8750 Silicon -->
+  <rect x="20" y="500" width="540" height="58" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="290" y="522" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">第 1 层 · 一加 13 物理底座（24GB 内存 · 骁龙 8 Elite SM8750）</text>
+  <text x="290" y="543" text-anchor="middle" font-size="10.2" fill="#334155">高通 Type-1 Gunyah 管理器（/dev/gunyah） + Adreno 830 显卡（GPU ID 6850，/dev/kgsl-3d0）</text>
+</svg>
