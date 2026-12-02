@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <linearGradient id="bg388" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071324"/>
+      <stop offset="0.55" stop-color="#0d2840"/>
+      <stop offset="1" stop-color="#05101d"/>
+    </linearGradient>
+    <linearGradient id="green388" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="500" fill="url(#bg388)"/>
+
+  <g stroke="#1e3a5f" stroke-width="0.7" opacity="0.35">
+    <line x1="0" y1="100" x2="900" y2="100"/>
+    <line x1="0" y1="200" x2="900" y2="200"/>
+    <line x1="0" y1="300" x2="900" y2="300"/>
+    <line x1="0" y1="400" x2="900" y2="400"/>
+    <line x1="180" y1="0" x2="180" y2="500"/>
+    <line x1="360" y1="0" x2="360" y2="500"/>
+    <line x1="540" y1="0" x2="540" y2="500"/>
+    <line x1="720" y1="0" x2="720" y2="500"/>
+  </g>
+
+  <g transform="translate(34, 48)">
+    <rect x="0" y="0" width="302" height="122" rx="10" fill="#2a1215" stroke="#f87171" stroke-width="1.5"/>
+    <text x="16" y="28" font-size="13.5" font-weight="bold" fill="#fca5a5">旧路：竖着把 4 词揉进 1 行（实测串味）</text>
+    <rect x="16" y="42" width="118" height="62" rx="4" fill="#451a1f" stroke="#ef4444"/>
+    <line x1="16" y1="58" x2="134" y2="58" stroke="#f87171" stroke-width="0.8"/>
+    <line x1="16" y1="74" x2="134" y2="74" stroke="#f87171" stroke-width="0.8"/>
+    <line x1="16" y1="90" x2="134" y2="90" stroke="#f87171" stroke-width="0.8"/>
+    <text x="75" y="54" text-anchor="middle" font-size="10" fill="#fecaca">词1：雾港</text>
+    <text x="75" y="70" text-anchor="middle" font-size="10" fill="#fecaca">词2：继电器</text>
+    <text x="75" y="86" text-anchor="middle" font-size="10" fill="#fecaca">词3：受潮</text>
+    <text x="75" y="101" text-anchor="middle" font-size="10" fill="#fecaca">词4：粘连</text>
+    <text x="150" y="66" font-size="12" font-weight="bold" fill="#fca5a5">4 行揉 1 行</text>
+    <text x="150" y="88" font-size="11.5" fill="#fecaca">「雾雾继电器」</text>
+    <text x="150" y="106" font-size="11.5" fill="#fecaca">「7把81027。」</text>
+
+    <rect x="0" y="140" width="302" height="264" rx="10" fill="#062822" stroke="#34d399" stroke-width="1.8"/>
+    <text x="16" y="168" font-size="13.5" font-weight="bold" fill="#6ee7b7">正道：1 个词不合，横着压 4 头联合宽度</text>
+
+    <rect x="16" y="184" width="96" height="92" rx="4" fill="#0f3d35" stroke="#2dd4bf"/>
+    <line x1="40" y1="184" x2="40" y2="276" stroke="#2dd4bf" stroke-dasharray="2,2"/>
+    <line x1="64" y1="184" x2="64" y2="276" stroke="#2dd4bf" stroke-dasharray="2,2"/>
+    <line x1="88" y1="184" x2="88" y2="276" stroke="#2dd4bf" stroke-dasharray="2,2"/>
+    <text x="64" y="226" text-anchor="middle" font-size="11" font-weight="bold" fill="#ccfbf1">S × 1024</text>
+    <text x="64" y="246" text-anchor="middle" font-size="9.8" fill="#99f6e4">(4 头拼接)</text>
+
+    <text x="122" y="234" font-size="16" font-weight="bold" fill="#6ee7b7">≈</text>
+
+    <rect x="140" y="184" width="34" height="92" rx="4" fill="#10b981" stroke="#a7f3d0"/>
+    <text x="157" y="228" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#022c22">A</text>
+    <text x="157" y="246" text-anchor="middle" font-size="9" font-weight="bold" fill="#022c22">S×r</text>
+
+    <text x="181" y="234" font-size="14" font-weight="bold" fill="#6ee7b7">×</text>
+
+    <rect x="196" y="184" width="90" height="28" rx="4" fill="#38bdf8" stroke="#bae6fd"/>
+    <text x="241" y="202" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#082f49">B (r×1024, r≈135)</text>
+
+    <rect x="196" y="222" width="90" height="54" rx="6" fill="#042f2e" stroke="#34d399"/>
+    <text x="241" y="242" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#6ee7b7">+ 逐行 8-bit</text>
+    <text x="241" y="262" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">均值占 12.45%</text>
+
+    <text x="16" y="306" font-size="12" font-weight="bold" fill="#a7f3d0">• 文档 KV 省 87.55%：10/10 盲压满分</text>
+    <text x="16" y="332" font-size="12" fill="#ccfbf1">• 第 7 夜 INT8 背诵 KL = 0.000004</text>
+    <text x="16" y="358" font-size="12" fill="#fca5a5">• 对照纯 INT2 (13.3%)：0/10 复读崩溃</text>
+    <text x="16" y="384" font-size="12" fill="#7dd3fc">• 256K 常驻预算压至 19.5G (入 24G 线)</text>
+  </g>
+
+  <g transform="translate(366, 66)">
+    <rect x="0" y="0" width="236" height="34" rx="17" fill="#064e3b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="118" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#6ee7b7">KV Cache 压缩 · 第二棒</text>
+
+    <text x="0" y="86" font-size="32" font-weight="bold" fill="#ffffff">不合词元，横切特征宽度</text>
+    <text x="0" y="136" font-size="31" font-weight="bold" fill="url(#green388)">4 头 SVD + 8-bit 压至 12.45%</text>
+
+    <text x="0" y="186" font-size="19" fill="#e2e8f0">同考卷盲压实测：省 87.55% 文档 KV 拿 10/10 满分</text>
+
+    <line x1="0" y1="214" x2="498" y2="214" stroke="#334155" stroke-width="1"/>
+
+    <text x="0" y="250" font-size="14" fill="#94a3b8">• 几何分野：100% 保留词位置，4 头拼 1,024 维抓走 96% 能量</text>
+    <text x="0" y="282" font-size="14" fill="#94a3b8">• 盲压排雷：4 头联合 (10/10) 完胜单头 (6/10) 与 AttSVD 式加权</text>
+    <text x="0" y="314" font-size="14" fill="#94a3b8">• 精度悬崖：纯 INT2 量化当场复读崩溃，SVD + 8-bit 逐字零误</text>
+    <text x="0" y="346" font-size="14" fill="#34d399">• 显存账本：256K 常驻预算压至 19.5 GiB，破解 24GB 红线死结</text>
+  </g>
+</svg>

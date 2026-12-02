@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 305" width="600" height="305" font-family="'WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="600" height="305" fill="#ffffff"/>
+  <text x="300" y="26" text-anchor="middle" font-size="14.3" font-weight="bold" fill="#111827">Qwen3.8-27B 单卡常驻显存预算推算（假设底盘 17.5 GiB + 持久 KV 缓存）</text>
+  <text x="300" y="45" text-anchor="middle" font-size="10.4" fill="#64748b">灰色段 = 4-bit 权重及固定运行底盘估算（17.5 GiB）；彩色段 = 16 层全注意力常驻 KV 缓存预算</text>
+
+  <text x="12" y="106" font-size="10.4" font-weight="bold" fill="#1e293b">256K + 原版 BF16 KV</text><rect x="166" y="92" width="140.0" height="20" rx="2" fill="#94a3b8"/><rect x="306.0" y="92" width="128.0" height="20" rx="2" fill="#ef4444"/><text x="450" y="106" font-size="10.1" font-weight="bold" fill="#b91c1c">33.5 GiB（超 32G 线）</text><text x="12" y="144" font-size="10.4" font-weight="bold" fill="#1e293b">256K + 常规 FP8 KV</text><rect x="166" y="130" width="140.0" height="20" rx="2" fill="#94a3b8"/><rect x="306.0" y="130" width="64.0" height="20" rx="2" fill="#f59e0b"/><text x="450" y="144" font-size="10.1" font-weight="bold" fill="#b45309">25.5 GiB（超 24G 线）</text><text x="12" y="182" font-size="10.4" font-weight="bold" fill="#1e293b">256K + SVD+8bit (12.5%)</text><rect x="166" y="168" width="140.0" height="20" rx="2" fill="#94a3b8"/><rect x="306.0" y="168" width="16.0" height="20" rx="2" fill="#16a34a"/><text x="450" y="182" font-size="10.1" font-weight="bold" fill="#15803d">19.5 GiB（常驻余 4.5G）</text><text x="12" y="220" font-size="10.4" font-weight="bold" fill="#1e293b">512K + SVD+8bit (2倍长)</text><rect x="166" y="206" width="140.0" height="20" rx="2" fill="#94a3b8"/><rect x="306.0" y="206" width="32.0" height="20" rx="2" fill="#0ea5e9"/><text x="450" y="220" font-size="10.1" font-weight="bold" fill="#0369a1">21.5 GiB（常驻在 24G 内）</text><text x="12" y="258" font-size="10.4" font-weight="bold" fill="#1e293b">1024K + SVD+8bit (4倍长)</text><rect x="166" y="244" width="140.0" height="20" rx="2" fill="#94a3b8"/><rect x="306.0" y="244" width="64.0" height="20" rx="2" fill="#6366f1"/><text x="450" y="258" font-size="10.1" font-weight="bold" fill="#4338ca">25.5 GiB（常驻在 32G 内）</text>
+
+  <line x1="358.0" y1="70" x2="358.0" y2="274" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="358.0" y="64" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#dc2626">24G 5090D2</text>
+
+  <line x1="422.0" y1="70" x2="422.0" y2="274" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="422.0" y="64" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#2563eb">32G 5090</text>
+
+  <text x="166" y="294" font-size="10" fill="#64748b">0 GiB</text>
+  <text x="306.0" y="294" text-anchor="middle" font-size="10" fill="#475569">17.5G 底盘</text>
+  <text x="358.0" y="294" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">24G</text>
+  <text x="422.0" y="294" text-anchor="middle" font-size="10" font-weight="bold" fill="#2563eb">32G</text>
+</svg>

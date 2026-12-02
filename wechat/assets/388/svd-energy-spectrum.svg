@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 315" width="580" height="315" font-family="'WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="580" height="315" fill="#ffffff"/>
+  <text x="290" y="26" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">Qwen3.8-27B 同层 4 头拼接（1,024 维）奇异值累积能量实测曲线</text>
+  <text x="290" y="45" text-anchor="middle" font-size="10.8" fill="#64748b">16 个全注意力层 × 10 题均值：前 135 根主轴抓走约 95%～96% 能量，后 889 根尾轴仅占约 4%～5%</text>
+
+  <rect x="126.9" y="66" width="427.1" height="186" fill="#f8fafc"/>
+
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="62" y1="205.5" x2="554" y2="205.5"/>
+    <line x1="62" y1="159.0" x2="554" y2="159.0"/>
+    <line x1="62" y1="112.5" x2="554" y2="112.5"/>
+    <line x1="62" y1="66.0" x2="554" y2="66.0"/>
+    <line x1="185.0" y1="66" x2="185.0" y2="252"/>
+    <line x1="308.0" y1="66" x2="308.0" y2="252"/>
+    <line x1="431.0" y1="66" x2="431.0" y2="252"/>
+  </g>
+
+  <line x1="62" y1="252" x2="554" y2="252" stroke="#475569" stroke-width="1.4"/>
+  <line x1="62" y1="66" x2="62" y2="252" stroke="#475569" stroke-width="1.4"/>
+
+  <text x="54" y="256.0" text-anchor="end" font-size="10.5" fill="#475569">0%</text>
+  <text x="54" y="209.5" text-anchor="end" font-size="10.5" fill="#475569">25%</text>
+  <text x="54" y="163.0" text-anchor="end" font-size="10.5" fill="#475569">50%</text>
+  <text x="54" y="116.5" text-anchor="end" font-size="10.5" fill="#475569">75%</text>
+  <text x="54" y="70.0" text-anchor="end" font-size="10.5" fill="#475569">100%</text>
+
+  <text x="62.0" y="270" text-anchor="middle" font-size="10.5" fill="#475569">0</text>
+  <text x="126.9" y="270" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">r=135</text>
+  <text x="185.0" y="270" text-anchor="middle" font-size="10.5" fill="#475569">256</text>
+  <text x="308.0" y="270" text-anchor="middle" font-size="10.5" fill="#475569">512</text>
+  <text x="431.0" y="270" text-anchor="middle" font-size="10.5" fill="#475569">768</text>
+  <text x="554.0" y="270" text-anchor="middle" font-size="10.5" fill="#475569">1024</text>
+  <text x="308" y="296" text-anchor="middle" font-size="11" fill="#334155">保留的联合奇异值方向个数 r（同层 4 个 KV 头拼接总宽度 D = 1,024）</text>
+
+  <polyline fill="none" stroke="#0284c7" stroke-width="2.6" points="62.0,252.0 62.5,189.6 63.9,160.5 65.8,142.2 69.7,122.3 73.5,110.2 77.4,101.8 85.1,90.7 92.8,84.3 108.1,77.4 126.9,73.2 154.2,70.1 185.0,68.3 246.5,66.9 308.0,66.3 431.0,66.0 554.0,66.0"/>
+  <polyline fill="none" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="5,3" points="62.0,252.0 62.5,204.1 63.9,177.3 65.8,157.1 69.7,133.5 73.5,119.3 77.4,109.6 85.1,97.3 92.8,89.7 108.1,80.9 126.9,75.5 154.2,71.5 185.0,69.3 246.5,67.3 308.0,66.5 431.0,66.1 554.0,66.0"/>
+
+  <line x1="126.9" y1="66" x2="126.9" y2="252" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <circle cx="126.9" cy="73.2" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="126.9" cy="75.5" r="4.2" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+
+  <rect x="142" y="106" width="248" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="152" y="125" font-size="10.8" font-weight="bold" fill="#dc2626">固定 r = 135 处（逐题预算均值 96.25%/95.02%）</text>
+  <text x="152" y="143" font-size="10.6" font-weight="bold" fill="#0284c7">• Key 捕获能量：96.14%（实线）</text>
+  <text x="152" y="158" font-size="10.6" font-weight="bold" fill="#15803d">• Value 捕获能量：94.89%（虚线）</text>
+
+  <text x="355" y="216" text-anchor="middle" font-size="11" fill="#64748b">右侧 889 根长尾弱轴（仅占 3.86% / 5.11% 能量）</text>
+  <text x="355" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">直接清零扔掉，把 8-bit 精度全留给前 135 根主轴</text>
+</svg>

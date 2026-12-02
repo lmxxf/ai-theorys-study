@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 395" width="600" height="395" font-family="'WenQuanYi Micro Hei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="600" height="395" fill="#ffffff"/>
+
+  <text x="300" y="27" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Qwen3.8-27B 同一套 10 道全密度盲压题：横向切宽度 vs 纯量化对决</text>
+  <text x="300" y="46" text-anchor="middle" font-size="10.6" fill="#64748b">相对原始 BF16 文档 KV 物理字节比（含在线基底 B 与 FP16 scale） vs 事实得分率与背诵表现</text>
+
+  <text x="14" y="75" font-size="10.6" font-weight="bold" fill="#334155">方案分支</text>
+  <text x="176" y="75" font-size="10.6" font-weight="bold" fill="#334155">文档 KV 占比</text>
+  <text x="266" y="75" font-size="10.6" font-weight="bold" fill="#334155">盲压事实得分率（全对）</text>
+  <text x="436" y="75" font-size="10.6" font-weight="bold" fill="#334155">平均 KL</text>
+  <text x="498" y="75" font-size="10.6" font-weight="bold" fill="#334155">两道背诵表现</text>
+  <line x1="14" y1="83" x2="586" y2="83" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- 1. Full-KV -->
+  <text x="14" y="110" font-size="10.6" font-weight="bold" fill="#0f172a">1. Full-KV 原版 BF16</text>
+  <text x="176" y="110" font-size="10.6" fill="#334155">100.00%</text>
+  <rect x="266" y="96" width="84" height="18" rx="3" fill="#0284c7"/>
+  <text x="355" y="110" font-size="10.5" font-weight="bold" fill="#0369a1">100% (10/10)</text>
+  <text x="436" y="110" font-size="10.5" fill="#334155">0.0000</text>
+  <text x="498" y="110" font-size="10.5" fill="#15803d">2/2 一字不差</text>
+
+  <!-- 2. SVD-INT8-Strict12.5% -->
+  <rect x="10" y="122" width="580" height="30" rx="4" fill="#f0fdf4"/>
+  <text x="14" y="142" font-size="10.7" font-weight="bold" fill="#15803d">2. 4头联合SVD + INT8</text>
+  <text x="176" y="142" font-size="10.7" font-weight="bold" fill="#15803d">12.45%</text>
+  <rect x="266" y="128" width="84" height="18" rx="3" fill="#16a34a"/>
+  <text x="355" y="142" font-size="10.5" font-weight="bold" fill="#15803d">100% (10/10)</text>
+  <text x="436" y="142" font-size="10.5" font-weight="bold" fill="#15803d">0.0015</text>
+  <text x="498" y="142" font-size="10.5" font-weight="bold" fill="#15803d">2/2 一字不差</text>
+
+  <!-- 3. SVD-FP8-Strict12.5% -->
+  <rect x="10" y="156" width="580" height="30" rx="4" fill="#f0fdf4"/>
+  <text x="14" y="176" font-size="10.7" font-weight="bold" fill="#15803d">3. 4头联合SVD + FP8</text>
+  <text x="176" y="176" font-size="10.7" font-weight="bold" fill="#15803d">12.45%</text>
+  <rect x="266" y="162" width="84" height="18" rx="3" fill="#16a34a"/>
+  <text x="355" y="176" font-size="10.5" font-weight="bold" fill="#15803d">100% (10/10)</text>
+  <text x="436" y="176" font-size="10.5" font-weight="bold" fill="#15803d">0.0016</text>
+  <text x="498" y="176" font-size="10.5" font-weight="bold" fill="#15803d">2/2 一字不差</text>
+
+  <!-- 4. SVD-JointHead BF16 -->
+  <text x="14" y="210" font-size="10.6" font-weight="bold" fill="#0369a1">4. 4头联合SVD (BF16)</text>
+  <text x="176" y="210" font-size="10.6" fill="#0369a1">24.85%</text>
+  <rect x="266" y="196" width="84" height="18" rx="3" fill="#0ea5e9"/>
+  <text x="355" y="210" font-size="10.5" font-weight="bold" fill="#0369a1">100% (10/10)</text>
+  <text x="436" y="210" font-size="10.5" fill="#0369a1">0.0014</text>
+  <text x="498" y="210" font-size="10.5" fill="#15803d">2/2 一字不差</text>
+
+  <!-- 5. SVD-PerHead BF16 -->
+  <text x="14" y="244" font-size="10.6" fill="#334155">5. 单头独立SVD (BF16)</text>
+  <text x="176" y="244" font-size="10.6" fill="#334155">24.81%</text>
+  <rect x="266" y="230" width="74" height="18" rx="3" fill="#64748b"/>
+  <text x="345" y="244" font-size="10.5" fill="#334155">88.0% (6/10)</text>
+  <text x="436" y="244" font-size="10.5" fill="#334155">0.2189</text>
+  <text x="498" y="244" font-size="10.5" fill="#b45309">屋檐偏成「廊下」</text>
+
+  <!-- 6. EigenAttn Offline -->
+  <text x="14" y="278" font-size="10.6" fill="#334155">6. 离线固定基底对照</text>
+  <text x="176" y="278" font-size="10.2" fill="#334155">25.00% (+16M)</text>
+  <rect x="266" y="264" width="62" height="18" rx="3" fill="#94a3b8"/>
+  <text x="333" y="278" font-size="10.5" fill="#475569">73.3% (7/10)</text>
+  <text x="436" y="278" font-size="10.5" fill="#475569">0.1719</text>
+  <text x="498" y="278" font-size="10.5" fill="#b45309">色号/事故答偏</text>
+
+  <!-- 7. AttSVD Weighted -->
+  <text x="14" y="312" font-size="10.6" fill="#b45309">7. AttSVD 式末尾加权</text>
+  <text x="176" y="312" font-size="10.6" fill="#b45309">24.81%</text>
+  <rect x="266" y="298" width="48" height="18" rx="3" fill="#f59e0b"/>
+  <text x="319" y="312" font-size="10.5" fill="#b45309">57.3% (4/10)</text>
+  <text x="436" y="312" font-size="10.5" fill="#b45309">0.5626</text>
+  <text x="498" y="312" font-size="10.5" fill="#b45309">1/2 前文细节丢失</text>
+
+  <!-- 8. Quant-Only-INT2 -->
+  <text x="14" y="346" font-size="10.6" font-weight="bold" fill="#b91c1c">8. 纯 INT2 量化 (g=128)</text>
+  <text x="176" y="346" font-size="10.6" font-weight="bold" fill="#b91c1c">13.28%</text>
+  <rect x="266" y="332" width="3" height="18" rx="1.5" fill="#dc2626"/>
+  <text x="275" y="346" font-size="10.5" font-weight="bold" fill="#b91c1c">0.0% (0/10)</text>
+  <text x="436" y="346" font-size="10.5" font-weight="bold" fill="#b91c1c">7.4801</text>
+  <text x="498" y="346" font-size="10.5" font-weight="bold" fill="#b91c1c">复读/乱码/空答</text>
+
+  <line x1="14" y1="364" x2="586" y2="364" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="14" y="384" font-size="9.5" fill="#475569">注：纯 Quant-INT4（g=32，占 28.13%）与 Quant-INT8（占 50.78%）亦获 10/10，但文档字节开销为第 2、3 行的 2.26 倍与 4.08 倍。</text>
+</svg>
