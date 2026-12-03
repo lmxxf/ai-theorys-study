@@ -26,8 +26,8 @@
   </g>
 
   <!-- Top Header Banner -->
-  <text x="450" y="50" text-anchor="middle" font-size="27" font-weight="bold" fill="#f8fafc">单张 32GB RTX 5090 跑通 Qwen3.8-27B 百万上下文</text>
-  <text x="450" y="80" text-anchor="middle" font-size="15.5" fill="#7dd3fc">32 根 RoPE 旋转表针外推  ×  838 行分块 SVD + INT8 潜空间免还原引擎</text>
+  <text x="450" y="50" text-anchor="middle" font-size="26.5" font-weight="bold" fill="#f8fafc">RoPE 外推到 PI / YaRN：家用卡跑通 Qwen3.8-27B 百万上下文</text>
+  <text x="450" y="80" text-anchor="middle" font-size="15.5" fill="#7dd3fc">32 根旋转表针手算对比  ×  单张 32GB RTX 5090 潜空间免还原引擎</text>
 
   <!-- Left Visual: 32 Rotary Needles Dial (256K -> 1M) -->
   <g transform="translate(202, 258)">
