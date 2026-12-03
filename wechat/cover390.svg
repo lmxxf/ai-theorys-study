@@ -30,7 +30,7 @@
   <text x="450" y="80" text-anchor="middle" font-size="15.5" fill="#7dd3fc">32 根旋转表针手算对比  ×  单张 32GB RTX 5090 潜空间免还原引擎</text>
 
   <!-- Left Visual: 32 Rotary Needles Dial (256K -> 1M) -->
-  <g transform="translate(202, 258)">
+  <g transform="translate(226, 258)">
     <circle cx="0" cy="0" r="130" fill="#081c30" stroke="#1e4976" stroke-width="2"/>
     <circle cx="0" cy="0" r="94" fill="none" stroke="#1e3a5f" stroke-width="1.2" stroke-dasharray="4,4"/>
     <circle cx="0" cy="0" r="54" fill="none" stroke="#0284c7" stroke-width="1.2" opacity="0.6"/>
@@ -53,16 +53,16 @@
     <circle cx="0" cy="0" r="6" fill="#f8fafc"/>
 
     <text x="0" y="-140" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#93c5fd">0</text>
-    <text x="142" y="5" text-anchor="start" font-size="12" font-weight="bold" fill="#7dd3fc">256K 原上限</text>
+    <text x="140" y="5" text-anchor="start" font-size="12" font-weight="bold" fill="#7dd3fc">256K 原上限</text>
     <text x="0" y="152" text-anchor="middle" font-size="12" fill="#6ee7b7">512K</text>
-    <text x="-136" y="74" text-anchor="end" font-size="13" font-weight="bold" fill="#34d399">1,048,576</text>
+    <text x="-134" y="74" text-anchor="end" font-size="13" font-weight="bold" fill="#34d399">1,048,576</text>
 
     <text x="0" y="24" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#e2e8f0">高频保 1.0× · 低频 ÷4</text>
     <text x="0" y="44" text-anchor="middle" font-size="11.5" fill="#7dd3fc">logit × mscale² (1.296)</text>
   </g>
 
   <!-- Right Visual: RTX 5090 32GB VRAM Gauge & 1M Benchmark -->
-  <g transform="translate(436, 112)">
+  <g transform="translate(450, 112)">
     <rect x="0" y="0" width="424" height="310" rx="12" fill="#081a2c" stroke="#2dd4bf" stroke-width="1.8"/>
     <text x="22" y="32" font-size="16" font-weight="bold" fill="#6ee7b7">Windows 11 · 单张 RTX 5090 (32 GB) 实测</text>
 
