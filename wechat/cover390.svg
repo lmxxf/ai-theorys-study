@@ -79,10 +79,10 @@
     <text x="165" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#04131d">PyTorch 峰值 23.94 GiB</text>
     <text x="394" y="150" text-anchor="end" font-size="11" fill="#fca5a5">32G 满载线</text>
 
-    <!-- MMA Kernel & 3-way 1M Control Table -->
+    <!-- Latent Decode & 3-way 1M Control Table -->
     <rect x="22" y="174" width="380" height="52" rx="7" fill="#0d2842" stroke="#38bdf8" stroke-width="1"/>
-    <text x="36" y="195" font-size="12.5" font-weight="bold" fill="#7dd3fc">指针表 Tensor-Core MMA 潜空间免还原解码</text>
-    <text x="36" y="215" font-size="11.8" fill="#e2e8f0">单层 1M：10.09 ms → 2.90 ms（快 3.48×）｜ 整模 8.63 tok/s</text>
+    <text x="36" y="195" font-size="12.5" font-weight="bold" fill="#7dd3fc">4 头联合 SVD + INT8 低秩空间免还原解码</text>
+    <text x="36" y="215" font-size="11.8" fill="#e2e8f0">每 4096 词留 r=203 主轴 ｜ 省 56 GiB 缓存 ｜ 解码 8.63 tok/s</text>
 
     <rect x="22" y="238" width="380" height="54" rx="7" fill="#062822" stroke="#34d399" stroke-width="1.2"/>
     <text x="36" y="259" font-size="12.5" font-weight="bold" fill="#6ee7b7">百万词元八位置密码盲测三方同卷对照：</text>
