@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 356" width="580" height="356" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
   <rect width="580" height="356" fill="#ffffff"/>
-  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">背药名还是读分子式？药名与 SMILES 交叉错配盲测</text>
+  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">背药名还是读分子结构串？药名与 SMILES 交叉错配盲测</text>
   <text x="290" y="42" text-anchor="middle" font-size="10.5" fill="#64748b">固定前 50 上调 + 50 下调残差余弦；P = Panobinostat，B = Bortezomib</text>
   <!-- Legend -->
   <rect x="136" y="54" width="12" height="12" rx="2" fill="#0284c7"/>
@@ -40,5 +40,5 @@
   <rect x="236" y="309" width="115" height="13" rx="2.5" fill="#ea580c"/>
   <text x="356" y="319" font-size="9.8" font-weight="bold" fill="#c2410c">0.4172</text>
   <line x1="236" y1="76" x2="236" y2="332" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="290" y="346" text-anchor="middle" font-size="10.2" fill="#475569">黄底两行为「张冠李戴」错配探针：输出超过 95% 跟着 SMILES 分子结构字符串走</text>
+  <text x="290" y="346" text-anchor="middle" font-size="10" fill="#475569">黄底两行为「张冠李戴」错配探针：输出方向高度贴合 SMILES 结构串对应方案（余弦 0.9559 与 0.9986）</text>
 </svg>

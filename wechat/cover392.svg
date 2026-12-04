@@ -36,7 +36,7 @@
 
   <!-- Header -->
   <text x="450" y="50" text-anchor="middle" font-size="27" font-weight="bold" fill="#f8fafc">显卡上的「虚拟培养皿」：谷歌开源 CellGemma 解析与实测</text>
-  <text x="450" y="81" text-anchor="middle" font-size="15.5" fill="#5eead4">20,096 原生基因词元  ×  明牌扣均值猜残差  ×  16GB 显存本地虚拟筛药</text>
+  <text x="450" y="81" text-anchor="middle" font-size="15.5" fill="#5eead4">19,881 原生基因词元  ×  明牌扣均值猜残差  ×  端侧显卡本地虚拟筛药</text>
 
   <!-- Left: Virtual Petri Dish & Single-Cell Snapshot -->
   <g transform="translate(185, 268)">
@@ -117,5 +117,5 @@
 
   <!-- Bottom Metrics Strip -->
   <rect x="58" y="422" width="784" height="44" rx="22" fill="#072030" stroke="#155e75" stroke-width="1.2"/>
-  <text x="450" y="449" text-anchor="middle" font-size="13.5" fill="#e2e8f0">真机 26 组盲测：整仓 BF16 14.53 GiB  |  分子结构错配跟随率 95.6% 至 99.9%  |  揪出官方解码覆盖翻号 Bug</text>
+  <text x="450" y="449" text-anchor="middle" font-size="13.2" fill="#e2e8f0">真机 26 组盲测：主权重 BF16 14.40 GiB  |  结构错配与目标余弦 0.956 至 0.999  |  揪出官方解码覆盖翻号 Bug</text>
 </svg>

@@ -11,7 +11,7 @@
 
   <!-- Title -->
   <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">从染色体到单细胞测序：给程序员看的四级存储解剖图</text>
-  <text x="290" y="42" text-anchor="middle" font-size="10.8" fill="#64748b">只读母盘（46 根 DNA 双链）全员相同，决定细胞差异的是当下复印了多少份 mRNA</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.8" fill="#64748b">典型二倍体有核细胞共享同一套核基因组，决定功能差异的是当下转录了多少份 mRNA</text>
 
   <!-- ==================== TIER 1: Nucleus & 23 Chromosome Pairs ==================== -->
   <rect x="20" y="54" width="540" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
@@ -40,9 +40,9 @@
   </g>
 
   <!-- Right summary text -->
-  <text x="284" y="95" font-size="10" fill="#334155">• 1 条染色体 ＝ 1 根超长 DNA 双链缠绕折叠而成</text>
-  <text x="284" y="111" font-size="10" fill="#334155">• 人体共 <tspan font-weight="bold" fill="#0f172a">23 对（46 根双链）</tspan>，单套共约 <tspan font-weight="bold" fill="#0f172a">30 亿</tspan> 字符</text>
-  <text x="284" y="127" font-size="10" fill="#64748b">• 相当于硬盘里 23 对只读 .zip 母盘，全身细胞同源</text>
+  <text x="284" y="95" font-size="10" fill="#334155">• 未复制期 1 条染色体 ＝ 1 根超长 DNA 双链折叠而成</text>
+  <text x="284" y="111" font-size="10" fill="#334155">• 核内 <tspan font-weight="bold" fill="#0f172a">23 对（46 根双链）</tspan>，单套约 <tspan font-weight="bold" fill="#0f172a">30 亿</tspan> 字符（另含线粒体DNA）</text>
+  <text x="284" y="127" font-size="10" fill="#64748b">• 相当于硬盘里 23 对只读 .zip 母盘，正常体细胞基本同源</text>
 
   <!-- Zoom Cone 1: clean gap y=138..168 -->
   <polygon points="134,138 145,138 546,168 34,168" fill="#dbeafe" fill-opacity="0.4"/>
@@ -56,7 +56,7 @@
   <text x="32" y="185" font-size="11.5" font-weight="bold" fill="#0f172a">② 基因（如 MYC、TP53）＝ 超长 DNA 源文件里的「一段连续函数定义」</text>
 
   <!-- Note placed ABOVE the DNA track so zoom cone below never crosses text -->
-  <text x="32" y="202" font-size="9.6" fill="#334155">单条串着几十至两千个基因（1号约 2,000 个，17号含 TP53 约 1,100 个）；23 条合共约 <tspan font-weight="bold" fill="#0f172a">20,000 个编码基因</tspan>（占总长 &lt;2%）</text>
+  <text x="32" y="202" font-size="9.3" fill="#334155">单条串着几十至两千个基因；全基因组约 <tspan font-weight="bold" fill="#0f172a">20,000 个编码基因</tspan>（直接编码蛋白的外显子仅占总长 &lt;2%）</text>
 
   <!-- Continuous DNA Track Bar at bottom of Tier 2 -->
   <g transform="translate(34, 214)">
@@ -73,7 +73,7 @@
     <rect x="226" y="3" width="96" height="26" rx="3" fill="#dc2626" stroke="#991b1b" stroke-width="1.3"/>
     <text x="274" y="19" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">MYC (~6,000 bp)</text>
 
-    <text x="378" y="19" text-anchor="middle" font-size="8.5" fill="#64748b">··· 约 98% 不造蛋白 ···</text>
+    <text x="378" y="19" text-anchor="middle" font-size="8.5" fill="#64748b">··· 非编码区占 &gt;98% ···</text>
 
     <rect x="438" y="6" width="56" height="20" fill="#0284c7"/>
     <text x="466" y="19" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#ffffff">基因 700</text>
@@ -121,7 +121,7 @@
 
   <!-- ==================== TIER 4: Runtime mRNA & scRNA-seq ==================== -->
   <rect x="20" y="386" width="540" height="90" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
-  <text x="32" y="404" font-size="11.5" font-weight="bold" fill="#0f172a">④ 信使 RNA 与单细胞测序（scRNA-seq）＝ 清点 2 万个函数的运行时调用频次</text>
+  <text x="32" y="404" font-size="11.5" font-weight="bold" fill="#0f172a">④ 信使 RNA 与单细胞测序（scRNA-seq）＝ 清点约 2 万个基因的转录本丰度（示意）</text>
 
   <g transform="translate(34, 414)">
     <path d="M 0,8 Q 8,2 16,8 T 32,8 T 48,8" fill="none" stroke="#dc2626" stroke-width="1.8"/>

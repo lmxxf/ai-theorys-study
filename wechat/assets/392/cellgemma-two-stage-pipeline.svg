@@ -13,41 +13,38 @@
   </defs>
 
   <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">CellGemma 两阶段数据流与 14.40 GiB 权重体积分布</text>
-  <text x="290" y="42" text-anchor="middle" font-size="10.8" fill="#64748b">以 K562 细胞（18,238 个基因）敲低 MYC 为例：大模型只吃前 1,000 名字，全维浮点数走左侧旁路进第二阶段</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.6" fill="#64748b">以 K562（18,238 基因）为例：大模型只吃两个前 1,000 名字榜，均值基线 baseline 走左侧旁路进第二阶段</text>
 
   <!-- Left Skip-Connection Bypass Bus (Full ~20k float baseline vector) -->
-  <path d="M 34,112 L 14,112 L 14,365 L 30,365" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrPurple)"/>
+  <path d="M 34,126 L 14,126 L 14,365 L 30,365" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrPurple)"/>
   <path d="M 14,365 L 14,452 L 30,452" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrPurple)"/>
   <rect x="4" y="202" width="20" height="114" rx="3" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
   <text x="14" y="217" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">旁</text>
   <text x="14" y="229" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">路</text>
-  <text x="14" y="241" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">保</text>
-  <text x="14" y="253" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">留</text>
-  <text x="14" y="265" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">全</text>
-  <text x="14" y="277" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">维</text>
-  <text x="14" y="289" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">原</text>
-  <text x="14" y="301" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">值</text>
+  <text x="14" y="241" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">均</text>
+  <text x="14" y="253" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">值</text>
+  <text x="14" y="265" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">基</text>
+  <text x="14" y="277" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">线</text>
+  <text x="14" y="289" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">数</text>
+  <text x="14" y="301" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#6d28d9">组</text>
 
   <!-- Step 1: Input Vector -> Ranked Top-1000 Cell Sentences -->
   <rect x="32" y="56" width="534" height="88" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="44" y="74" font-size="11.3" font-weight="bold" fill="#0f172a">① 输入预处理：全维基线浮点数组一分为二（前 1,000 基因名喂大模型，完整数字走旁路）</text>
+  <text x="44" y="74" font-size="11.2" font-weight="bold" fill="#0f172a">① 输入端：ctrl 与 baseline（ctrl + 百药均值）各取前 1,000 基因名喂大模型，baseline 数组走旁路</text>
 
   <!-- Expression spectrum mini-bars -->
   <g transform="translate(44, 83)">
     <rect x="0" y="0" width="138" height="52" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
-    <text x="38" y="12" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">前1000取名</text>
-    <rect x="8" y="16" width="7" height="24" fill="#0284c7"/>
-    <rect x="18" y="19" width="7" height="21" fill="#0284c7"/>
-    <rect x="28" y="22" width="7" height="18" fill="#0ea5e9"/>
-    <rect x="38" y="25" width="7" height="15" fill="#38bdf8"/>
-    <rect x="48" y="29" width="7" height="11" fill="#7dd3fc"/>
-    <rect x="58" y="33" width="7" height="7" fill="#bae6fd"/>
-    <line x1="70" y1="7" x2="70" y2="41" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3,2"/>
-    <text x="104" y="21" text-anchor="middle" font-size="8" fill="#64748b">后17,238词</text>
-    <text x="104" y="32" text-anchor="middle" font-size="8" fill="#64748b">不进大模型</text>
-    <rect x="77" y="37" width="14" height="3" fill="#cbd5e1"/>
-    <rect x="95" y="38" width="14" height="2" fill="#cbd5e1"/>
-    <text x="69" y="49" text-anchor="middle" font-size="8" font-weight="bold" fill="#6d28d9">← 全维基线浮点数走旁路</text>
+    <text x="69" y="12" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#0369a1">ctrl → +mean → baseline</text>
+    <rect x="10" y="16" width="7" height="22" fill="#0284c7"/>
+    <rect x="20" y="19" width="7" height="19" fill="#0284c7"/>
+    <rect x="30" y="22" width="7" height="16" fill="#0ea5e9"/>
+    <rect x="40" y="25" width="7" height="13" fill="#38bdf8"/>
+    <rect x="50" y="28" width="7" height="10" fill="#7dd3fc"/>
+    <line x1="65" y1="15" x2="65" y2="39" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <text x="101" y="24" text-anchor="middle" font-size="7.8" fill="#64748b">各取前1,000名</text>
+    <text x="101" y="35" text-anchor="middle" font-size="7.8" fill="#64748b">进右侧提示词</text>
+    <text x="69" y="48" text-anchor="middle" font-size="8" font-weight="bold" fill="#6d28d9">← 全维 baseline 走旁路</text>
   </g>
 
   <line x1="188" y1="108" x2="210" y2="108" stroke="#334155" stroke-width="1.5" marker-end="url(#arrDark)"/>
@@ -73,18 +70,18 @@
 
   <g transform="translate(44, 196)">
     <rect x="0" y="0" width="260" height="36" rx="4" fill="#0284c7"/>
-    <text x="130" y="15" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#ffffff">42 层 Transformer 矩阵乘主干 (3.8B)</text>
+    <text x="130" y="15" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#ffffff">42 层 Transformer 其余张量 (3.97B)</text>
     <text x="130" y="29" text-anchor="middle" font-size="9.2" fill="#e0f2fe">7.40 GiB · 35滑窗(512)+7全局</text>
 
     <rect x="262" y="0" width="52" height="36" rx="4" fill="#0ea5e9"/>
-    <text x="288" y="15" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">主词表(0.7B)</text>
+    <text x="288" y="15" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#ffffff">主词表(0.72B)</text>
     <text x="288" y="29" text-anchor="middle" font-size="8.8" fill="#e0f2fe">1.35 GiB</text>
 
     <rect x="316" y="0" width="194" height="36" rx="4" fill="#14b8a6"/>
     <text x="413" y="15" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#ffffff">42 层逐层词表 PLE (3.03B)</text>
-    <text x="413" y="29" text-anchor="middle" font-size="9.2" fill="#f0fdfa">5.65 GiB · 仅 O(1) 查表不乘矩阵</text>
+    <text x="413" y="29" text-anchor="middle" font-size="9.2" fill="#f0fdfa">5.65 GiB · 大表 O(1) 查表取值</text>
   </g>
-  <text x="44" y="250" font-size="10.1" fill="#0f766e">逐词续写输出「变动量」排行榜（+代表表达量升高、-代表降低，越靠前幅度越大）：</text>
+  <text x="44" y="250" font-size="10.1" fill="#0f766e">逐词续写输出「相对均值基线的残差」名次榜（+额外升高、-额外降低，共约4千词元输入）：</text>
   <text x="44" y="265" font-size="10.6" font-weight="bold" fill="#111827">+GYPB   -PSMG1   +BLVRB   -C1QBP   +HBD   -HSP90AA1   +ALAS2   -PAICS ···</text>
 
   <!-- Vertical arrow to Stage 2 -->
@@ -111,9 +108,9 @@
     <line x1="28" y1="40" x2="214" y2="40" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
     <line x1="28" y1="10" x2="28" y2="70" stroke="#64748b" stroke-width="1.1"/>
     <path d="M 30 13 Q 68 30 210 37" fill="none" stroke="#059669" stroke-width="2.2"/>
-    <text x="122" y="23" font-size="9.2" font-weight="bold" fill="#059669">+GENE 残差 delta &gt; 0</text>
-    <path d="M 30 68 Q 68 50 210 43" fill="none" stroke="#e11d48" stroke-width="2.2"/>
-    <text x="122" y="65" font-size="9.2" font-weight="bold" fill="#e11d48">-GENE 残差 delta &lt; 0</text>
+    <text x="122" y="23" font-size="9" font-weight="bold" fill="#059669">+GENE 学习的残差映射示意</text>
+    <path d="M 30 68 Q 74 47 210 38" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+    <text x="122" y="65" font-size="9" font-weight="bold" fill="#e11d48">-GENE 映射示意（长尾可过0线）</text>
     <text x="30" y="77" font-size="8.5" fill="#64748b">第1名</text>
     <text x="212" y="77" text-anchor="end" font-size="8.5" fill="#64748b">后排长尾（未点名记 0）→</text>
   </g>
@@ -123,6 +120,6 @@
 
   <!-- Step 4: Final 20,000-dim Continuous Output -->
   <rect x="32" y="432" width="534" height="42" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.3"/>
-  <text x="44" y="450" font-size="10.8" font-weight="bold" fill="#4c1d95">④ 最终输出：旁路全维基线原值 ＋ 预测残差 delta ＝ 全部 18,238（约 2 万）维新表达强度数组</text>
-  <text x="44" y="466" font-size="9.5" font-family="monospace" fill="#334155">final_expr = baseline_vec + residual_vec   →   [ 4.21, 3.85, 0.71, ..., 0.00 ]</text>
+  <text x="44" y="450" font-size="10.6" font-weight="bold" fill="#4c1d95">④ 最终输出：旁路均值基线 baseline ＋ 预测残差 delta ＝ 全部 18,238 维预测表达强度（示意）</text>
+  <text x="44" y="466" font-size="9.5" fill="#334155">pred_expr = baseline + residual_vec   （再减去加药前 ctrl_expr 即得对数变化 LFC）</text>
 </svg>

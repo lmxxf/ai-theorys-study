@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 398" width="580" height="398" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
   <rect width="580" height="398" fill="#ffffff"/>
   <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">同一 Tahoe 细胞样本上 6 种靶向药的特异性残差余弦相似度</text>
-  <text x="290" y="42" text-anchor="middle" font-size="10.6" fill="#64748b">浓度固定 0.5 uM（贪婪解码）；0 代表响应方向近乎正交无关，1 代表完全一致</text>
-  <text x="161.0" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">Pano</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.5" fill="#64748b">浓度固定 0.5 uM（贪婪解码）；0 代表预测残差方向近乎正交，1 代表方向一致</text>
+  <text x="161.0" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">Pano*</text>
   <text x="207.0" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">Palbo</text>
-  <text x="253.0" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">Trame</text>
+  <text x="253.0" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">Trame*</text>
   <text x="299.0" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">Borte</text>
   <text x="345.0" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">Olapa</text>
   <text x="391.0" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">Ruxo</text>
-  <text x="492" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f766e">点名改写基因数</text>
-  <text x="126" y="113" text-anchor="end" font-size="11.5" font-weight="bold" fill="#1e293b">Pano</text>
+  <text x="492" y="76" text-anchor="middle" font-size="10.3" font-weight="bold" fill="#0f766e">非零残差基因数</text>
+  <text x="126" y="113" text-anchor="end" font-size="11.5" font-weight="bold" fill="#1e293b">Pano*</text>
   <rect x="139.5" y="87.5" width="43" height="43" rx="4" fill="#0f4c81" stroke="#e2e8f0" stroke-width="0.8"/>
   <text x="161.0" y="113" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">1.00</text>
   <rect x="185.5" y="87.5" width="43" height="43" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
@@ -39,7 +39,7 @@
   <text x="391.0" y="159" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">0.03</text>
   <rect x="428" y="146" width="45" height="18" rx="3" fill="#14b8a6" opacity="0.85"/>
   <text x="478" y="159" font-size="10" font-weight="bold" fill="#0f766e">1547</text>
-  <text x="126" y="205" text-anchor="end" font-size="11.5" font-weight="bold" fill="#1e293b">Trame</text>
+  <text x="126" y="205" text-anchor="end" font-size="11.5" font-weight="bold" fill="#1e293b">Trame*</text>
   <rect x="139.5" y="179.5" width="43" height="43" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
   <text x="161.0" y="205" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">0.08</text>
   <rect x="185.5" y="179.5" width="43" height="43" rx="4" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8"/>
@@ -99,5 +99,5 @@
   <text x="391.0" y="343" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">1.00</text>
   <rect x="428" y="330" width="10" height="18" rx="3" fill="#14b8a6" opacity="0.85"/>
   <text x="443" y="343" font-size="10" font-weight="bold" fill="#0f766e">359</text>
-  <text x="290" y="382" text-anchor="middle" font-size="10.2" fill="#475569">棋盘越白（接近 0）说明两种药改写的基因方向越不相关；越蓝说明药效方向越接近</text>
+  <text x="290" y="382" text-anchor="middle" font-size="9.8" fill="#475569">*Pano 与 Trame 达 8,192 词元上限（按前缀重建），其余 4 种自然结束；越白说明预测残差方向越正交</text>
 </svg>
