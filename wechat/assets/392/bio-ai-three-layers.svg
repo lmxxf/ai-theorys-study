@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 352" width="580" height="352" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <rect width="580" height="352" fill="#ffffff"/>
+  <defs>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrTeal2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">生命科学 AI 的三层抽象分工：各自输入什么、解决什么问题？</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.8" fill="#64748b">按软件工程从「底层源码 → 编译出的单零件 → 系统级 top 进程面板」逐层对应</text>
+
+  <!-- ==================== LAYER 1: Genomics (Source Code) ==================== -->
+  <rect x="20" y="54" width="540" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="72" font-size="11.5" font-weight="bold" fill="#0f172a">① 底层源码层 · 基因组学（Genomics）—— 查源码拼写与开关突变</text>
+
+  <!-- Left visual: ATCG sequence strip with point mutation -->
+  <g transform="translate(32, 82)">
+    <rect x="0" y="0" width="196" height="46" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+    <text x="10" y="15" font-size="8.8" fill="#64748b">输入：长串 A/T/C/G 碱基序列</text>
+    <!-- Base boxes -->
+    <g transform="translate(10, 21)" font-family="monospace" font-size="10.5" font-weight="bold">
+      <rect x="0" y="0" width="20" height="19" rx="2" fill="#e2e8f0"/><text x="10" y="13.5" text-anchor="middle" fill="#334155">A</text>
+      <rect x="24" y="0" width="20" height="19" rx="2" fill="#e2e8f0"/><text x="34" y="13.5" text-anchor="middle" fill="#334155">T</text>
+      <rect x="48" y="0" width="20" height="19" rx="2" fill="#e2e8f0"/><text x="58" y="13.5" text-anchor="middle" fill="#334155">G</text>
+      <!-- Mutated base -->
+      <rect x="72" y="-2" width="38" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+      <text x="91" y="13" text-anchor="middle" font-size="9.5" fill="#dc2626">C→T</text>
+      <rect x="114" y="0" width="20" height="19" rx="2" fill="#e2e8f0"/><text x="124" y="13.5" text-anchor="middle" fill="#334155">G</text>
+      <rect x="138" y="0" width="20" height="19" rx="2" fill="#e2e8f0"/><text x="148" y="13.5" text-anchor="middle" fill="#334155">A</text>
+      <text x="168" y="13.5" fill="#64748b">··</text>
+    </g>
+  </g>
+
+  <line x1="234" y1="105" x2="260" y2="105" stroke="#475569" stroke-width="1.5" marker-end="url(#arrGray)"/>
+
+  <!-- Right summary -->
+  <text x="268" y="96" font-size="10.2" fill="#1e293b">核心问题：改一个字母会不会把函数或启动开关搞崩？</text>
+  <rect x="268" y="106" width="276" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="276" y="121" font-size="9.8" font-weight="bold" fill="#1d4ed8">代表模型：Evo 2 、AlphaGenome 、Enformer</text>
+
+  <!-- ==================== LAYER 2: Proteomics & Structure (Compiled Binary) ==================== -->
+  <rect x="20" y="148" width="540" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="166" font-size="11.5" font-weight="bold" fill="#0f172a">② 单零件结构层 · 蛋白质组学与分子对接（Proteomics）—— 算三维折叠与卡位</text>
+
+  <!-- Left visual: 3D folded protein pocket + small molecule hexagon -->
+  <g transform="translate(32, 176)">
+    <rect x="0" y="0" width="196" height="46" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+    <text x="10" y="14" font-size="8.8" fill="#64748b">输入：氨基酸序列 + 分子 SMILES</text>
+    <!-- Folded protein ribbon + pocket -->
+    <path d="M 16,37 C 14,22 32,18 42,27 C 50,35 52,20 68,21 C 80,22 76,38 92,37" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Pocket arc -->
+    <path d="M 106,21 C 96,26 96,36 106,40" fill="none" stroke="#0f172a" stroke-width="2"/>
+    <!-- Small molecule benzene ring docking into pocket -->
+    <polygon points="116,25 123,21 130,25 130,33 123,37 116,33" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <line x1="130" y1="29" x2="140" y2="29" stroke="#d97706" stroke-width="1.5"/>
+    <circle cx="143" cy="29" r="2.5" fill="#dc2626"/>
+    <text x="154" y="33" font-size="8.5" fill="#92400e">卡进凹槽</text>
+  </g>
+
+  <line x1="234" y1="199" x2="260" y2="199" stroke="#475569" stroke-width="1.5" marker-end="url(#arrGray)"/>
+
+  <text x="268" y="190" font-size="10.2" fill="#1e293b">核心问题：单个蛋白长什么三维形状？药分子能塞进去吗？</text>
+  <rect x="268" y="200" width="276" height="22" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="276" y="215" font-size="9.8" font-weight="bold" fill="#b45309">代表模型：AlphaFold 3 、ESM-2 、Uni-Mol（381期）</text>
+
+  <!-- ==================== LAYER 3: Transcriptomics (System Process Monitor - Highlighted) ==================== -->
+  <rect x="20" y="242" width="540" height="96" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.6"/>
+  <text x="32" y="261" font-size="11.5" font-weight="bold" fill="#0f766e">③ 系统进程面板层 · 单细胞转录组学（Transcriptomics）—— 推演全局连锁洗牌</text>
+
+  <!-- Left visual: Linux 'top' process monitor style ranking -->
+  <g transform="translate(32, 270)">
+    <rect x="0" y="0" width="196" height="58" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+    <rect x="0" y="0" width="196" height="15" rx="3" fill="#0f766e"/>
+    <text x="8" y="11" font-size="8.5" font-weight="bold" fill="#ffffff">top 1000 活跃基因名（零 A/T/C/G）</text>
+    <!-- Ranked rows -->
+    <text x="8" y="27" font-size="8.8" font-family="monospace" fill="#0f172a">#1 MT-CO3</text>
+    <rect x="68" y="20" width="96" height="7" rx="1.5" fill="#0d9488"/>
+    <text x="8" y="39" font-size="8.8" font-family="monospace" fill="#b91c1c">#2 MYC</text>
+    <rect x="68" y="32" width="74" height="7" rx="1.5" fill="#ef4444"/>
+    <text x="8" y="51" font-size="8.8" font-family="monospace" fill="#0369a1">#3 TP53</text>
+    <rect x="68" y="44" width="42" height="7" rx="1.5" fill="#0284c7"/>
+    <text x="172" y="49" font-size="8.5" fill="#64748b">···</text>
+  </g>
+
+  <line x1="234" y1="299" x2="260" y2="299" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrTeal2)"/>
+
+  <text x="268" y="286" font-size="10.2" fill="#0f172a">核心问题：加药或关掉某个开关后，2 万个进程排名怎么变？</text>
+  <text x="268" y="301" font-size="9.4" fill="#475569">不读底层碱基源码，直接把基因名当独立词元推演上下游联动</text>
+  <rect x="268" y="308" width="276" height="22" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="276" y="323" font-size="9.8" font-weight="bold" fill="#0f766e">代表模型：CellGemma（本文）、scGPT 、Geneformer</text>
+</svg>
