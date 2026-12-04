@@ -2,8 +2,8 @@
   <rect width="580" height="430" fill="#ffffff" />
 
   <!-- Title & Subtitle -->
-  <text x="290" y="28" font-size="16" font-weight="bold" fill="#111827" text-anchor="middle">清朝十二帝亲生子女数量断崖（1616–1912）</text>
-  <text x="290" y="48" font-size="11.5" fill="#4b5563" text-anchor="middle">数据来源：《清皇室四谱》与《爱新觉罗宗谱》（柱高 = 皇子 + 皇女总数）</text>
+  <text x="290" y="28" font-size="16" font-weight="bold" fill="#111827" text-anchor="middle">清朝十二帝终身亲生子女数量断崖</text>
+  <text x="290" y="48" font-size="11.5" fill="#4b5563" text-anchor="middle">口径：含早夭、不含过继嗣子（柱高 = 皇子 + 皇女总数）</text>
 
   <!-- Legend -->
   <rect x="155" y="60" width="12" height="12" rx="2" fill="#1d4ed8" />
@@ -16,7 +16,7 @@
   <!-- Highlight Zone for Late Qing Extinction (Xianfeng to Xuantong) -->
   <rect x="388" y="84" width="174" height="256" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4 3" />
   <text x="475" y="103" font-size="11.5" font-weight="bold" fill="#b91c1c" text-anchor="middle">衣食无忧却失去开拓主权</text>
-  <text x="475" y="119" font-size="11" fill="#dc2626" text-anchor="middle">咸丰仅活 1 子，后三朝连续为 0</text>
+  <text x="475" y="119" font-size="11" fill="#dc2626" text-anchor="middle">咸丰 2 子 1 女，后三帝均为 0</text>
 
   <!-- Y-axis Gridlines (y=340 is 0, scale: 1 person = 4.2px, max 60 -> y=88) -->
   <g stroke="#e5e7eb" stroke-width="1">
@@ -124,7 +124,7 @@
   </g>
 
   <!-- Bottom Bracket / Takeaway Note -->
-  <text x="215" y="396" font-size="11" fill="#1e40af" text-anchor="middle">▲ 马背打天下与盛世开拓期：人丁旺盛</text>
-  <text x="475" y="396" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">▲ “国统三绝”＋近支王公高频绝嗣</text>
-  <text x="290" y="418" font-size="11" fill="#4b5563" text-anchor="middle">注：咸丰亲弟钟郡王奕詥、孚郡王奕譓亦终身无亲生子，晚清近支宗室普遍靠跨房过继延续世系</text>
+  <text x="195" y="396" font-size="11" fill="#1e40af" text-anchor="middle">▲ 马背创业与盛世开拓期：人丁兴旺</text>
+  <text x="458" y="396" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">▲ “国统三绝”＋多支近亲王府绝嗣</text>
+  <text x="290" y="418" font-size="11" fill="#4b5563" text-anchor="middle">注：咸丰亲弟钟郡王奕詥、孚敬郡王奕譓亦无亲生子，若干近支王府靠过继延续</text>
 </svg>
