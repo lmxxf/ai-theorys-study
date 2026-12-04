@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 432" width="580" height="432" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <rect width="580" height="432" fill="#ffffff"/>
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">CellGemma 两阶段数据流与 14.40 GiB 权重体积分布</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.8" fill="#64748b">以 K562 细胞样本（18,238 个基因）敲低 MYC 为例：语言模型排残差名次，小 MLP 换算幅度</text>
+
+  <!-- Step 1: Input Vector -> Ranked Top-1000 Cell Sentences -->
+  <rect x="20" y="56" width="540" height="86" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="74" font-size="11.5" font-weight="bold" fill="#0f172a">① 输入端：丢掉具体浮点数，抽前 1,000 个高表达基因拼成「细胞句子」</text>
+
+  <!-- Expression spectrum mini-bars -->
+  <g transform="translate(32, 84)">
+    <rect x="0" y="0" width="136" height="48" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+    <text x="37" y="12" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">前1000保留</text>
+    <rect x="8" y="16" width="7" height="26" fill="#0284c7"/>
+    <rect x="18" y="19" width="7" height="23" fill="#0284c7"/>
+    <rect x="28" y="22" width="7" height="20" fill="#0ea5e9"/>
+    <rect x="38" y="26" width="7" height="16" fill="#38bdf8"/>
+    <rect x="48" y="30" width="7" height="12" fill="#7dd3fc"/>
+    <rect x="58" y="34" width="7" height="8" fill="#bae6fd"/>
+    <line x1="70" y1="8" x2="70" y2="43" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <text x="103" y="23" text-anchor="middle" font-size="8.2" fill="#64748b">后17,238词</text>
+    <text x="103" y="34" text-anchor="middle" font-size="8.2" fill="#64748b">低表达截断</text>
+    <rect x="77" y="39" width="14" height="3" fill="#cbd5e1"/>
+    <rect x="95" y="40" width="14" height="2" fill="#cbd5e1"/>
+  </g>
+
+  <line x1="174" y1="107" x2="198" y2="107" stroke="#334155" stroke-width="1.5" marker-end="url(#arrDark)"/>
+
+  <!-- Three prompt segments -->
+  <g transform="translate(204, 81)">
+    <rect x="0" y="0" width="344" height="17" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+    <text x="8" y="12" font-size="10" fill="#92400e">扰动条件：SMILES 分子式+浓度  或  MYC 80条功能互作边</text>
+
+    <rect x="0" y="20" width="344" height="17" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1"/>
+    <text x="8" y="32" font-size="10" fill="#075985">Source（控制组）：MT-CO3  MT-CO2  FTL  EEF1A1 ··· (1000词)</text>
+
+    <rect x="0" y="40" width="344" height="17" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+    <text x="8" y="52" font-size="10" fill="#5b21b6">Mean Global（加全局均值后）：明牌给出通用平均应激排位</text>
+  </g>
+
+  <!-- Vertical arrow to Stage 1 -->
+  <line x1="290" y1="142" x2="290" y2="162" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+  <!-- Step 2: Stage 1 Gemma 4 E4B proportional memory bar -->
+  <rect x="20" y="166" width="540" height="106" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.4"/>
+  <text x="32" y="185" font-size="11.5" font-weight="bold" fill="#115e59">② 第一阶段 CellGemma（总权重 14.40 GiB，按实际字节比例切分如下）：</text>
+
+  <!-- Proportional horizontal bar: total width 516px = 14.40 GiB -->
+  <!-- Transformer compute 7.40 GiB (265px) + Main Embed 1.35 GiB (48px) + PLE 5.65 GiB (203px) -->
+  <g transform="translate(32, 195)">
+    <rect x="0" y="0" width="265" height="36" rx="4" fill="#0284c7"/>
+    <text x="132" y="15" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">42 层 Transformer 矩阵乘主干 (3.8B)</text>
+    <text x="132" y="29" text-anchor="middle" font-size="9.5" fill="#e0f2fe">7.40 GiB · 35滑窗(512)+7全局</text>
+
+    <rect x="267" y="0" width="48" height="36" rx="4" fill="#0ea5e9"/>
+    <text x="291" y="15" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#ffffff">主词表</text>
+    <text x="291" y="29" text-anchor="middle" font-size="8.8" fill="#e0f2fe">1.35G</text>
+
+    <rect x="317" y="0" width="199" height="36" rx="4" fill="#14b8a6"/>
+    <text x="416" y="15" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">42 层逐层词表 PLE (3.03B)</text>
+    <text x="416" y="29" text-anchor="middle" font-size="9.5" fill="#f0fdfa">5.65 GiB · 仅 O(1) 查表不乘矩阵</text>
+  </g>
+  <text x="32" y="249" font-size="10.3" fill="#0f766e">自回归输出特异性残差基因序列（282,240 词表，符号与基因各占 1 词元）：</text>
+  <text x="32" y="264" font-size="10.8" font-weight="bold" fill="#111827">+GYPB   -PSMG1   +BLVRB   -C1QBP   +HBD   -HSP90AA1   +ALAS2   -PAICS ···</text>
+
+  <!-- Vertical arrow to Stage 2 -->
+  <line x1="290" y1="272" x2="290" y2="292" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arrTeal)"/>
+
+  <!-- Step 3: Stage 2 Gene-blind MLP rank-to-delta curve -->
+  <rect x="20" y="296" width="540" height="122" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="32" y="315" font-size="11.5" font-weight="bold" fill="#0f172a">③ 第二阶段 ExpressionDecoder（仅约 2,600 参数的「基因盲」MLP [13→32→32→32→1]）</text>
+
+  <!-- Left: 13 scalar inputs -->
+  <g transform="translate(32, 325)">
+    <rect x="0" y="0" width="248" height="80" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="10" y="18" font-size="10.2" font-weight="bold" fill="#334155">不看基因名与药名，仅吃 13 个数字：</text>
+    <text x="10" y="35" font-size="9.8" fill="#475569">• 方向 (1=上调, 0=下调) + 列表内名次 rank</text>
+    <text x="10" y="51" font-size="9.8" fill="#475569">• 上调总词数 len(up) + 下调总词数 len(down)</text>
+    <text x="10" y="67" font-size="9.8" fill="#475569">• 8 维任务标签 + 该基因均值基线表达值</text>
+  </g>
+
+  <line x1="286" y1="365" x2="312" y2="365" stroke="#334155" stroke-width="1.5" marker-end="url(#arrDark)"/>
+
+  <!-- Right: Actual rank -> residual mapping curve -->
+  <g transform="translate(318, 323)">
+    <rect x="0" y="0" width="228" height="84" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="28" y1="42" x2="216" y2="42" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="28" y1="12" x2="28" y2="74" stroke="#64748b" stroke-width="1.1"/>
+    <!-- Up curve (+GENE: rank 0 large positive -> decays toward 0) -->
+    <path d="M 30 14 Q 68 32 212 39" fill="none" stroke="#059669" stroke-width="2.2"/>
+    <text x="122" y="24" font-size="9.5" font-weight="bold" fill="#059669">+GENE 残差随名次衰减</text>
+    <!-- Down curve (-GENE: rank 0 large negative -> decays toward 0) -->
+    <path d="M 30 72 Q 68 53 212 45" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+    <text x="122" y="69" font-size="9.5" font-weight="bold" fill="#e11d48">-GENE 残差随名次衰减</text>
+    <text x="30" y="81" font-size="8.8" fill="#64748b">第1名</text>
+    <text x="214" y="81" text-anchor="end" font-size="8.8" fill="#64748b">后排长尾 →</text>
+  </g>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <defs>
+    <linearGradient id="bg392" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#051824"/>
+      <stop offset="0.52" stop-color="#092938"/>
+      <stop offset="1" stop-color="#061621"/>
+    </linearGradient>
+    <radialGradient id="dishGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#14b8a6" stop-opacity="0.32"/>
+      <stop offset="0.65" stop-color="#0284c7" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#051824" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="upBar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#059669"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="dnBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e11d48"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="500" fill="url(#bg392)"/>
+
+  <!-- Subtle background grid -->
+  <g stroke="#164e63" stroke-width="0.7" opacity="0.28">
+    <line x1="0" y1="105" x2="900" y2="105"/>
+    <line x1="0" y1="205" x2="900" y2="205"/>
+    <line x1="0" y1="305" x2="900" y2="305"/>
+    <line x1="0" y1="405" x2="900" y2="405"/>
+    <line x1="180" y1="0" x2="180" y2="500"/>
+    <line x1="360" y1="0" x2="360" y2="500"/>
+    <line x1="540" y1="0" x2="540" y2="500"/>
+    <line x1="720" y1="0" x2="720" y2="500"/>
+  </g>
+
+  <!-- Header -->
+  <text x="450" y="50" text-anchor="middle" font-size="27" font-weight="bold" fill="#f8fafc">显卡上的「虚拟培养皿」：谷歌开源 CellGemma 解析与实测</text>
+  <text x="450" y="81" text-anchor="middle" font-size="15.5" fill="#5eead4">20,096 原生基因词元  ×  明牌扣均值猜残差  ×  16GB 显存本地虚拟筛药</text>
+
+  <!-- Left: Virtual Petri Dish & Single-Cell Snapshot -->
+  <g transform="translate(185, 268)">
+    <circle cx="0" cy="0" r="132" fill="url(#dishGlow)"/>
+    <circle cx="0" cy="0" r="112" fill="#072230" stroke="#14b8a6" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="98" fill="none" stroke="#0d9488" stroke-width="1" stroke-dasharray="5,4" opacity="0.7"/>
+    <!-- Cell nucleus & membrane -->
+    <ellipse cx="-8" cy="-10" rx="52" ry="42" fill="#0f394c" stroke="#38bdf8" stroke-width="1.8"/>
+    <circle cx="-14" cy="-12" r="18" fill="#0284c7" opacity="0.55" stroke="#7dd3fc" stroke-width="1.4"/>
+    <!-- Pipette drop / perturbation spark -->
+    <path d="M 38 -82 L 16 -44" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="12" cy="-37" r="5.5" fill="#fbbf24"/>
+    <text x="46" y="-88" font-size="11.5" font-weight="bold" fill="#fde68a">SMILES / 敲低</text>
+    <!-- Gene token pills inside dish -->
+    <rect x="-74" y="42" width="56" height="22" rx="11" fill="#0e4f63" stroke="#38bdf8" stroke-width="1"/>
+    <text x="-46" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#e0f2fe">TP53</text>
+    <rect x="-10" y="42" width="52" height="22" rx="11" fill="#0e4f63" stroke="#38bdf8" stroke-width="1"/>
+    <text x="16" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#e0f2fe">MYC</text>
+    <rect x="-48" y="70" width="96" height="20" rx="10" fill="#083344"/>
+    <text x="0" y="84" text-anchor="middle" font-size="10.5" fill="#99f6e4">Top-1000 细胞句</text>
+  </g>
+
+  <!-- Flow Arrow 1 -->
+  <g stroke="#2dd4bf" stroke-width="2.4" fill="none">
+    <line x1="308" y1="268" x2="352" y2="268"/>
+    <polygon points="352,268 343,262 343,274" fill="#2dd4bf" stroke="none"/>
+  </g>
+
+  <!-- Center: Gemma 4 E4B Backbone + PLE Lookup -->
+  <g transform="translate(362, 148)">
+    <rect x="0" y="0" width="186" height="240" rx="14" fill="#082436" stroke="#38bdf8" stroke-width="2"/>
+    <text x="93" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#f0f9ff">CellGemma</text>
+    <text x="93" y="50" text-anchor="middle" font-size="11.5" fill="#7dd3fc">Gemma 4 E4B 纯文本底座</text>
+
+    <rect x="16" y="66" width="154" height="68" rx="8" fill="#0c3652" stroke="#0284c7" stroke-width="1.3"/>
+    <text x="93" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#38bdf8">4.5B 计算主干</text>
+    <text x="93" y="109" text-anchor="middle" font-size="10.8" fill="#bae6fd">35 滑窗 + 7 全局注意力</text>
+    <text x="93" y="125" text-anchor="middle" font-size="10.5" fill="#93c5fd">BF16 约 8.75 GiB</text>
+
+    <rect x="16" y="146" width="154" height="54" rx="8" fill="#0a3636" stroke="#14b8a6" stroke-width="1.3"/>
+    <text x="93" y="168" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2dd4bf">3.0B 逐层词表 PLE</text>
+    <text x="93" y="187" text-anchor="middle" font-size="10.5" fill="#99f6e4">42 层 O(1) 查表 · 5.65 GiB</text>
+
+    <text x="93" y="222" text-anchor="middle" font-size="11" fill="#fcd34d">扣掉 Mean-Shift 全局均值</text>
+  </g>
+
+  <!-- Flow Arrow 2 -->
+  <g stroke="#34d399" stroke-width="2.4" fill="none">
+    <line x1="558" y1="268" x2="602" y2="268"/>
+    <polygon points="602,268 593,262 593,274" fill="#34d399" stroke="none"/>
+  </g>
+
+  <!-- Right: Residual Ranked DEGs Spectrum & Verification -->
+  <g transform="translate(612, 148)">
+    <rect x="0" y="0" width="244" height="240" rx="14" fill="#082436" stroke="#10b981" stroke-width="1.8"/>
+    <text x="122" y="28" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#ecfdf5">特异性残差谱 (+GENE / -GENE)</text>
+
+    <!-- Baseline horizontal axis -->
+    <line x1="22" y1="126" x2="222" y2="126" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <text x="218" y="119" text-anchor="end" font-size="9.5" fill="#94a3b8">均值基线 = 0</text>
+
+    <!-- Upregulated bars -->
+    <rect x="32" y="60" width="22" height="66" rx="3" fill="url(#upBar)"/>
+    <text x="43" y="53" text-anchor="middle" font-size="10" font-weight="bold" fill="#6ee7b7">+ALAS2</text>
+    <rect x="68" y="72" width="22" height="54" rx="3" fill="url(#upBar)"/>
+    <text x="79" y="65" text-anchor="middle" font-size="10" font-weight="bold" fill="#6ee7b7">+GYPB</text>
+    <rect x="104" y="86" width="22" height="40" rx="3" fill="url(#upBar)"/>
+    <text x="115" y="79" text-anchor="middle" font-size="10" fill="#a7f3d0">+HBD</text>
+
+    <!-- Downregulated bars -->
+    <rect x="144" y="126" width="22" height="62" rx="3" fill="url(#dnBar)"/>
+    <text x="155" y="202" text-anchor="middle" font-size="10" font-weight="bold" fill="#fda4af">-PAICS</text>
+    <rect x="180" y="126" width="22" height="48" rx="3" fill="url(#dnBar)"/>
+    <text x="191" y="188" text-anchor="middle" font-size="10" font-weight="bold" fill="#fda4af">-NPM1</text>
+
+    <text x="122" y="224" text-anchor="middle" font-size="11" fill="#cbd5e1">轻量 MLP 按名次还原连续涨跌幅</text>
+  </g>
+
+  <!-- Bottom Metrics Strip -->
+  <rect x="58" y="422" width="784" height="44" rx="22" fill="#072030" stroke="#155e75" stroke-width="1.2"/>
+  <text x="450" y="449" text-anchor="middle" font-size="13.5" fill="#e2e8f0">真机 26 组盲测：整仓 BF16 14.53 GiB  |  分子结构错配跟随率 95.6% 至 99.9%  |  揪出官方解码覆盖翻号 Bug</text>
+</svg>

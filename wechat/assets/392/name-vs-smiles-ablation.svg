@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 356" width="580" height="356" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <rect width="580" height="356" fill="#ffffff"/>
+  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">背药名还是读分子式？药名与 SMILES 交叉错配盲测</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.5" fill="#64748b">固定前 50 上调 + 50 下调残差余弦；P = Panobinostat，B = Bortezomib</text>
+  <!-- Legend -->
+  <rect x="136" y="54" width="12" height="12" rx="2" fill="#0284c7"/>
+  <text x="153" y="64" font-size="10.5" font-weight="bold" fill="#0369a1">与完整 P 的残差余弦</text>
+  <rect x="308" y="54" width="12" height="12" rx="2" fill="#ea580c"/>
+  <text x="325" y="64" font-size="10.5" font-weight="bold" fill="#c2410c">与完整 B 的残差余弦</text>
+  <text x="226" y="100" text-anchor="end" font-size="10.6" font-weight="normal" fill="#1e293b">抹掉药名，仅给 P 的 SMILES 结构</text>
+  <rect x="236" y="83" width="276" height="13" rx="2.5" fill="#0284c7"/>
+  <text x="517" y="93" font-size="9.8" font-weight="bold" fill="#0369a1">0.9990</text>
+  <rect x="236" y="99" width="14" height="13" rx="2.5" fill="#ea580c"/>
+  <text x="255" y="109" font-size="9.8" font-weight="bold" fill="#c2410c">0.0508</text>
+  <text x="226" y="142" text-anchor="end" font-size="10.6" font-weight="normal" fill="#1e293b">抹掉药名，仅给 B 的 SMILES 结构</text>
+  <rect x="236" y="125" width="10" height="13" rx="2.5" fill="#0284c7"/>
+  <text x="251" y="135" font-size="9.8" font-weight="bold" fill="#0369a1">0.0350</text>
+  <rect x="236" y="141" width="261" height="13" rx="2.5" fill="#ea580c"/>
+  <text x="502" y="151" font-size="9.8" font-weight="bold" fill="#c2410c">0.9455</text>
+  <rect x="16" y="162" width="548" height="38" rx="4" fill="#fffbeb"/>
+  <text x="226" y="184" text-anchor="end" font-size="10.6" font-weight="bold" fill="#1e293b">名字写 P，但结构换成 B 的 SMILES</text>
+  <rect x="236" y="167" width="15" height="13" rx="2.5" fill="#0284c7"/>
+  <text x="256" y="177" font-size="9.8" font-weight="bold" fill="#0369a1">0.0528</text>
+  <rect x="236" y="183" width="264" height="13" rx="2.5" fill="#ea580c"/>
+  <text x="505" y="193" font-size="9.8" font-weight="bold" fill="#c2410c">0.9559</text>
+  <rect x="16" y="204" width="548" height="38" rx="4" fill="#fffbeb"/>
+  <text x="226" y="226" text-anchor="end" font-size="10.6" font-weight="bold" fill="#1e293b">名字写 B，但结构换成 P 的 SMILES</text>
+  <rect x="236" y="209" width="276" height="13" rx="2.5" fill="#0284c7"/>
+  <text x="517" y="219" font-size="9.8" font-weight="bold" fill="#0369a1">0.9986</text>
+  <rect x="236" y="225" width="14" height="13" rx="2.5" fill="#ea580c"/>
+  <text x="255" y="235" font-size="9.8" font-weight="bold" fill="#c2410c">0.0508</text>
+  <text x="226" y="268" text-anchor="end" font-size="10.6" font-weight="normal" fill="#1e293b">抹掉结构，仅留 P 的英文药名</text>
+  <rect x="236" y="251" width="25" height="13" rx="2.5" fill="#0284c7"/>
+  <text x="266" y="261" font-size="9.8" font-weight="bold" fill="#0369a1">0.0893</text>
+  <rect x="236" y="267" width="114" height="13" rx="2.5" fill="#ea580c"/>
+  <text x="355" y="277" font-size="9.8" font-weight="bold" fill="#c2410c">0.4134</text>
+  <text x="226" y="310" text-anchor="end" font-size="10.6" font-weight="normal" fill="#1e293b">抹掉结构，仅留 B 的英文药名</text>
+  <rect x="236" y="293" width="24" height="13" rx="2.5" fill="#0284c7"/>
+  <text x="265" y="303" font-size="9.8" font-weight="bold" fill="#0369a1">0.0887</text>
+  <rect x="236" y="309" width="115" height="13" rx="2.5" fill="#ea580c"/>
+  <text x="356" y="319" font-size="9.8" font-weight="bold" fill="#c2410c">0.4172</text>
+  <line x1="236" y1="76" x2="236" y2="332" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="290" y="346" text-anchor="middle" font-size="10.2" fill="#475569">黄底两行为「张冠李戴」错配探针：输出超过 95% 跟着 SMILES 分子结构字符串走</text>
+</svg>
