@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 430" width="580" height="430" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <rect width="580" height="430" fill="#ffffff" />
+
+  <!-- Title & Subtitle -->
+  <text x="290" y="28" font-size="16" font-weight="bold" fill="#111827" text-anchor="middle">清朝十二帝亲生子女数量断崖（1616–1912）</text>
+  <text x="290" y="48" font-size="11.5" fill="#4b5563" text-anchor="middle">数据来源：《清皇室四谱》与《爱新觉罗宗谱》（柱高 = 皇子 + 皇女总数）</text>
+
+  <!-- Legend -->
+  <rect x="155" y="60" width="12" height="12" rx="2" fill="#1d4ed8" />
+  <text x="172" y="70" font-size="11.5" fill="#374151">皇子人数</text>
+  <rect x="242" y="60" width="12" height="12" rx="2" fill="#93c5fd" />
+  <text x="259" y="70" font-size="11.5" fill="#374151">皇女（公主）人数</text>
+  <rect x="368" y="60" width="12" height="12" rx="2" fill="#dc2626" opacity="0.14" stroke="#dc2626" stroke-width="1" />
+  <text x="385" y="70" font-size="11.5" fill="#b91c1c">晚清绝嗣断崖区</text>
+
+  <!-- Highlight Zone for Late Qing Extinction (Xianfeng to Xuantong) -->
+  <rect x="388" y="84" width="174" height="256" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="475" y="103" font-size="11.5" font-weight="bold" fill="#b91c1c" text-anchor="middle">衣食无忧却失去开拓主权</text>
+  <text x="475" y="119" font-size="11" fill="#dc2626" text-anchor="middle">咸丰仅活 1 子，后三朝连续为 0</text>
+
+  <!-- Y-axis Gridlines (y=340 is 0, scale: 1 person = 4.2px, max 60 -> y=88) -->
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="46" y1="340" x2="564" y2="340" stroke="#9ca3af" stroke-width="1.2" />
+    <line x1="46" y1="298" x2="564" y2="298" stroke-dasharray="3 3" />
+    <line x1="46" y1="256" x2="564" y2="256" stroke-dasharray="3 3" />
+    <line x1="46" y1="214" x2="564" y2="214" stroke-dasharray="3 3" />
+    <line x1="46" y1="172" x2="564" y2="172" stroke-dasharray="3 3" />
+    <line x1="46" y1="130" x2="564" y2="130" stroke-dasharray="3 3" />
+    <line x1="46" y1="88" x2="384" y2="88" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- Y-axis Labels -->
+  <g font-size="11" fill="#6b7280" text-anchor="end">
+    <text x="40" y="344">0</text>
+    <text x="40" y="302">10</text>
+    <text x="40" y="260">20</text>
+    <text x="40" y="218">30</text>
+    <text x="40" y="176">40</text>
+    <text x="40" y="134">50</text>
+    <text x="40" y="92">60</text>
+  </g>
+
+  <!-- Bars: 12 emperors, step=43px, start center x=70, bar width=26 (x-13) -->
+  <!-- 1. 努尔哈赤: 16 sons (67.2px) + 8 daughters (33.6px) = 24 (100.8px) -->
+  <rect x="57" y="272.8" width="26" height="67.2" fill="#1d4ed8" />
+  <rect x="57" y="239.2" width="26" height="33.6" fill="#93c5fd" />
+  <text x="70" y="233" font-size="11" font-weight="bold" fill="#1f2937" text-anchor="middle">24</text>
+  <text x="70" y="311" font-size="10" fill="#ffffff" text-anchor="middle">16子</text>
+
+  <!-- 2. 皇太极: 11 sons (46.2px) + 14 daughters (58.8px) = 25 (105.0px) -->
+  <rect x="100" y="293.8" width="26" height="46.2" fill="#1d4ed8" />
+  <rect x="100" y="235.0" width="26" height="58.8" fill="#93c5fd" />
+  <text x="113" y="229" font-size="11" font-weight="bold" fill="#1f2937" text-anchor="middle">25</text>
+  <text x="113" y="321" font-size="10" fill="#ffffff" text-anchor="middle">11子</text>
+
+  <!-- 3. 顺治: 8 sons (33.6px) + 6 daughters (25.2px) = 14 (58.8px) -->
+  <rect x="143" y="306.4" width="26" height="33.6" fill="#1d4ed8" />
+  <rect x="143" y="281.2" width="26" height="25.2" fill="#93c5fd" />
+  <text x="156" y="275" font-size="11" font-weight="bold" fill="#1f2937" text-anchor="middle">14</text>
+  <text x="156" y="327" font-size="10" fill="#ffffff" text-anchor="middle">8子</text>
+
+  <!-- 4. 康熙: 35 sons (147.0px) + 20 daughters (84.0px) = 55 (231.0px) -->
+  <rect x="186" y="193.0" width="26" height="147.0" fill="#1d4ed8" />
+  <rect x="186" y="109.0" width="26" height="84.0" fill="#93c5fd" />
+  <text x="199" y="102" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="middle">55</text>
+  <text x="199" y="272" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">35子</text>
+
+  <!-- 5. 雍正: 10 sons (42.0px) + 4 daughters (16.8px) = 14 (58.8px) -->
+  <rect x="229" y="298.0" width="26" height="42.0" fill="#1d4ed8" />
+  <rect x="229" y="281.2" width="26" height="16.8" fill="#93c5fd" />
+  <text x="242" y="275" font-size="11" font-weight="bold" fill="#1f2937" text-anchor="middle">14</text>
+  <text x="242" y="323" font-size="10" fill="#ffffff" text-anchor="middle">10子</text>
+
+  <!-- 6. 乾隆: 17 sons (71.4px) + 10 daughters (42.0px) = 27 (113.4px) -->
+  <rect x="272" y="268.6" width="26" height="71.4" fill="#1d4ed8" />
+  <rect x="272" y="226.6" width="26" height="42.0" fill="#93c5fd" />
+  <text x="285" y="220" font-size="11.5" font-weight="bold" fill="#1f2937" text-anchor="middle">27</text>
+  <text x="285" y="309" font-size="10" fill="#ffffff" text-anchor="middle">17子</text>
+
+  <!-- 7. 嘉庆: 5 sons (21.0px) + 9 daughters (37.8px) = 14 (58.8px) -->
+  <rect x="315" y="319.0" width="26" height="21.0" fill="#1d4ed8" />
+  <rect x="315" y="281.2" width="26" height="37.8" fill="#93c5fd" />
+  <text x="328" y="275" font-size="11" font-weight="bold" fill="#1f2937" text-anchor="middle">14</text>
+  <text x="328" y="333" font-size="9.5" fill="#ffffff" text-anchor="middle">5子</text>
+
+  <!-- 8. 道光: 9 sons (37.8px) + 10 daughters (42.0px) = 19 (79.8px) -->
+  <rect x="358" y="302.2" width="26" height="37.8" fill="#1d4ed8" />
+  <rect x="358" y="260.2" width="26" height="42.0" fill="#93c5fd" />
+  <text x="371" y="254" font-size="11" font-weight="bold" fill="#1f2937" text-anchor="middle">19</text>
+  <text x="371" y="325" font-size="10" fill="#ffffff" text-anchor="middle">9子</text>
+
+  <!-- 9. 咸丰: 2 sons (8.4px) + 1 daughter (4.2px) = 3 (12.6px) -->
+  <rect x="401" y="331.6" width="26" height="8.4" fill="#d97706" />
+  <rect x="401" y="327.4" width="26" height="4.2" fill="#fcd34d" />
+  <text x="414" y="321" font-size="11.5" font-weight="bold" fill="#b45309" text-anchor="middle">3</text>
+
+  <!-- 10. 同治: 0 -->
+  <line x1="444" y1="338.5" x2="470" y2="338.5" stroke="#dc2626" stroke-width="3" />
+  <text x="457" y="330" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">0</text>
+
+  <!-- 11. 光绪: 0 -->
+  <line x1="487" y1="338.5" x2="513" y2="338.5" stroke="#dc2626" stroke-width="3" />
+  <text x="500" y="330" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">0</text>
+
+  <!-- 12. 宣统: 0 -->
+  <line x1="530" y1="338.5" x2="556" y2="338.5" stroke="#dc2626" stroke-width="3" />
+  <text x="543" y="330" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">0</text>
+
+  <!-- X-axis Emperor Names -->
+  <g font-size="11" fill="#111827" text-anchor="middle" font-weight="500">
+    <text x="70" y="358">努尔</text>
+    <text x="70" y="372">哈赤</text>
+    <text x="113" y="364">皇太极</text>
+    <text x="156" y="364">顺治</text>
+    <text x="199" y="364" font-weight="bold" fill="#1d4ed8">康熙</text>
+    <text x="242" y="364">雍正</text>
+    <text x="285" y="364">乾隆</text>
+    <text x="328" y="364">嘉庆</text>
+    <text x="371" y="364">道光</text>
+    <text x="414" y="364" fill="#b45309" font-weight="bold">咸丰</text>
+    <text x="457" y="364" fill="#dc2626" font-weight="bold">同治</text>
+    <text x="500" y="364" fill="#dc2626" font-weight="bold">光绪</text>
+    <text x="543" y="364" fill="#dc2626" font-weight="bold">宣统</text>
+  </g>
+
+  <!-- Bottom Bracket / Takeaway Note -->
+  <text x="215" y="396" font-size="11" fill="#1e40af" text-anchor="middle">▲ 马背打天下与盛世开拓期：人丁旺盛</text>
+  <text x="475" y="396" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">▲ “国统三绝”＋近支王公高频绝嗣</text>
+  <text x="290" y="418" font-size="11" fill="#4b5563" text-anchor="middle">注：咸丰亲弟钟郡王奕詥、孚郡王奕譓亦终身无亲生子，晚清近支宗室普遍靠跨房过继延续世系</text>
+</svg>
