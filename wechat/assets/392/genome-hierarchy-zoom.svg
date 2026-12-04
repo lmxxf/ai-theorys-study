@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 488" width="580" height="488" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <rect width="580" height="488" fill="#ffffff"/>
+  <defs>
+    <marker id="arrDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="290" y="24" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#111827">从染色体到单细胞测序：给程序员看的四级存储解剖图</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.8" fill="#64748b">只读母盘（46 根 DNA 双链）全员相同，决定细胞差异的是当下复印了多少份 mRNA</text>
+
+  <!-- ==================== TIER 1: Nucleus & 23 Chromosome Pairs ==================== -->
+  <rect x="20" y="54" width="540" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="71" font-size="11.5" font-weight="bold" fill="#0f172a">① 细胞核与 23 对染色体 ＝ 23 对只读压缩分卷包（爸给一套、妈给一套）</text>
+
+  <!-- Nucleus circle -->
+  <circle cx="72" cy="105" r="26" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="72" y="126" text-anchor="middle" font-size="8.2" fill="#1d4ed8">细胞核</text>
+  <rect x="57" y="88" width="4" height="16" rx="2" fill="#3b82f6"/>
+  <rect x="63" y="88" width="4" height="16" rx="2" fill="#f97316"/>
+  <rect x="74" y="89" width="4" height="14" rx="2" fill="#94a3b8"/>
+  <rect x="80" y="89" width="4" height="14" rx="2" fill="#94a3b8"/>
+  <rect x="65" y="106" width="4" height="11" rx="2" fill="#94a3b8"/>
+  <rect x="71" y="106" width="4" height="11" rx="2" fill="#94a3b8"/>
+
+  <!-- Zoomed Chromosome Pair #8 -->
+  <g transform="translate(118, 79)">
+    <rect x="0" y="0" width="154" height="50" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="16" y="7" width="11" height="36" rx="5.5" fill="#2563eb"/>
+    <line x1="16" y1="20" x2="27" y2="20" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="33" y="7" width="11" height="36" rx="5.5" fill="#ea580c"/>
+    <line x1="33" y1="20" x2="44" y2="20" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="53" y="19" font-size="10" font-weight="bold" fill="#1e293b">例：第 8 对染色体</text>
+    <text x="53" y="33" font-size="9.2" fill="#2563eb">父本 1 根 DNA 双链</text>
+    <text x="53" y="45" font-size="9.2" fill="#ea580c">母本 1 根 DNA 双链</text>
+  </g>
+
+  <!-- Right summary text -->
+  <text x="284" y="95" font-size="10" fill="#334155">• 1 条染色体 ＝ 1 根超长 DNA 双链缠绕折叠而成</text>
+  <text x="284" y="111" font-size="10" fill="#334155">• 人体共 <tspan font-weight="bold" fill="#0f172a">23 对（46 根双链）</tspan>，单套共约 <tspan font-weight="bold" fill="#0f172a">30 亿</tspan> 字符</text>
+  <text x="284" y="127" font-size="10" fill="#64748b">• 相当于硬盘里 23 对只读 .zip 母盘，全身细胞同源</text>
+
+  <!-- Zoom Cone 1: clean gap y=138..168 -->
+  <polygon points="134,138 145,138 546,168 34,168" fill="#dbeafe" fill-opacity="0.4"/>
+  <line x1="134" y1="138" x2="34" y2="168" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="145" y1="138" x2="546" y2="168" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="132" y="144" width="356" height="16" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text x="310" y="156" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#1d4ed8">解开单条染色体的线轴折叠（8 号全长约 1.45 亿 bp，串着约 700 个基因）</text>
+
+  <!-- ==================== TIER 2: Single DNA Strand & Genes ==================== -->
+  <rect x="20" y="168" width="540" height="90" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="185" font-size="11.5" font-weight="bold" fill="#0f172a">② 基因（如 MYC、TP53）＝ 超长 DNA 源文件里的「一段连续函数定义」</text>
+
+  <!-- Note placed ABOVE the DNA track so zoom cone below never crosses text -->
+  <text x="32" y="202" font-size="9.6" fill="#334155">单条串着几十至两千个基因（1号约 2,000 个，17号含 TP53 约 1,100 个）；23 条合共约 <tspan font-weight="bold" fill="#0f172a">20,000 个编码基因</tspan>（占总长 &lt;2%）</text>
+
+  <!-- Continuous DNA Track Bar at bottom of Tier 2 -->
+  <g transform="translate(34, 214)">
+    <rect x="0" y="6" width="512" height="20" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="18" y="6" width="44" height="20" fill="#0284c7"/>
+    <text x="40" y="19" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#ffffff">基因 A</text>
+
+    <text x="103" y="19" text-anchor="middle" font-size="8.5" fill="#64748b">非编码调控/间隔区</text>
+
+    <rect x="148" y="6" width="46" height="20" fill="#0284c7"/>
+    <text x="171" y="19" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#ffffff">基因 B</text>
+
+    <!-- Highlighted MYC Gene -->
+    <rect x="226" y="3" width="96" height="26" rx="3" fill="#dc2626" stroke="#991b1b" stroke-width="1.3"/>
+    <text x="274" y="19" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">MYC (~6,000 bp)</text>
+
+    <text x="378" y="19" text-anchor="middle" font-size="8.5" fill="#64748b">··· 约 98% 不造蛋白 ···</text>
+
+    <rect x="438" y="6" width="56" height="20" fill="#0284c7"/>
+    <text x="466" y="19" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#ffffff">基因 700</text>
+  </g>
+
+  <!-- Zoom Cone 2: starts cleanly from bottom of MYC block (x=260..356, y=243) to Tier 3 (x=34..326, y=284) -->
+  <polygon points="260,244 356,244 326,284 34,284" fill="#fee2e2" fill-opacity="0.45"/>
+  <line x1="260" y1="244" x2="34" y2="284" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="356" y1="244" x2="326" y2="284" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="364" y="274" font-size="9.2" font-weight="bold" fill="#b91c1c">放大函数内部源码字符</text>
+
+  <!-- ==================== TIER 3: DNA Double Helix & Base Pairs ==================== -->
+  <rect x="20" y="284" width="540" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="301" font-size="11.5" font-weight="bold" fill="#0f172a">③ DNA 双螺旋与碱基对（bp）＝ 梯子横档上的四进制底层字符（A-T / C-G）</text>
+
+  <!-- Double helix ladder schematic (clean peaks at x=42, 118, 194, 270) -->
+  <g transform="translate(36, 312)">
+    <!-- Rungs at clean loop centers -->
+    <line x1="38" y1="10" x2="38" y2="30" stroke="#dc2626" stroke-width="2.2"/>
+    <line x1="114" y1="10" x2="114" y2="30" stroke="#2563eb" stroke-width="2.2"/>
+    <line x1="190" y1="10" x2="190" y2="30" stroke="#d97706" stroke-width="2.2"/>
+    <line x1="266" y1="10" x2="266" y2="30" stroke="#16a34a" stroke-width="2.2"/>
+
+    <!-- Sinusoidal strands crossing at x=0, 76, 152, 228, 304 -->
+    <path d="M 0,20 Q 38,0 76,20 Q 114,40 152,20 Q 190,0 228,20 Q 266,40 304,20" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+    <path d="M 0,20 Q 38,40 76,20 Q 114,0 152,20 Q 190,40 228,20 Q 266,0 304,20" fill="none" stroke="#64748b" stroke-width="2.2"/>
+
+    <!-- Base pair labels cleanly outside peaks -->
+    <text x="38" y="6" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">A</text>
+    <text x="38" y="41" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">T</text>
+    <text x="114" y="6" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2563eb">C</text>
+    <text x="114" y="41" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2563eb">G</text>
+    <text x="190" y="6" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#d97706">T</text>
+    <text x="190" y="41" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#d97706">A</text>
+    <text x="266" y="6" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#16a34a">G</text>
+    <text x="266" y="41" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#16a34a">C</text>
+  </g>
+
+  <text x="352" y="327" font-size="9.8" fill="#334155">• 1 级横档 ＝ 1 个碱基对（bp）</text>
+  <text x="352" y="344" font-size="9.8" fill="#64748b">• 双链互补备份，锁在核内只读不改</text>
+
+  <!-- Transcription Arrow to Tier 4 -->
+  <line x1="180" y1="360" x2="180" y2="381" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrDown)"/>
+  <text x="192" y="375" font-size="9.5" font-weight="bold" fill="#0f766e">按需转录：调用哪个基因，就把哪段临时复印成单链小纸条（信使 RNA）</text>
+
+  <!-- ==================== TIER 4: Runtime mRNA & scRNA-seq ==================== -->
+  <rect x="20" y="386" width="540" height="90" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
+  <text x="32" y="404" font-size="11.5" font-weight="bold" fill="#0f172a">④ 信使 RNA 与单细胞测序（scRNA-seq）＝ 清点 2 万个函数的运行时调用频次</text>
+
+  <g transform="translate(34, 414)">
+    <path d="M 0,8 Q 8,2 16,8 T 32,8 T 48,8" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+    <path d="M 0,15 Q 8,9 16,15 T 32,15 T 48,15" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+    <path d="M 0,22 Q 8,16 16,22 T 32,22 T 48,22" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="56" y="18" font-size="9.5" font-weight="bold" fill="#b91c1c">MYC 印了 420 份（狂踩油门）</text>
+
+    <path d="M 0,36 Q 8,30 16,36 T 32,36 T 48,36" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="56" y="39" font-size="9.5" fill="#0369a1">TP53 印了 35 份（常规巡检）</text>
+
+    <line x1="0" y1="51" x2="48" y2="51" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="56" y="54" font-size="9.5" fill="#64748b">肝细胞专属基因：0 份（休眠）</text>
+  </g>
+
+  <line x1="252" y1="440" x2="282" y2="440" stroke="#475569" stroke-width="1.6" marker-end="url(#arrSlate)"/>
+
+  <g transform="translate(290, 413)">
+    <rect x="0" y="0" width="256" height="54" rx="5" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+    <text x="10" y="17" font-size="10" font-weight="bold" fill="#0f766e">scRNA-seq 输出：长度 20,000 的数组</text>
+    <text x="10" y="33" font-size="9.5" font-family="monospace" fill="#1e293b">[ MYC: 420, TP53: 35, ALB: 0, ... ]</text>
+    <text x="10" y="47" font-size="9" fill="#64748b">→ CellGemma 取排名前 1,000 的基因名拼成句子</text>
+  </g>
+</svg>
