@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 690" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- 纯白底 -->
+  <rect width="580" height="690" fill="#ffffff"/>
+
+  <!-- 标题区 -->
+  <text x="290" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">东周人的「熟中国」边界与本次自驾路线</text>
+  <text x="290" y="52" text-anchor="middle" font-size="12.5" fill="#4b5563">从晋南「夏墟」跨黄河掠过雍州秦地，再翻秦岭进入先秦「南蛮西辟」</text>
+
+  <!-- 1. 三大历史认知分区底色块 -->
+  <!-- 东北与东侧：东周核心诸夏盆地圈 -->
+  <path d="M 358 125 Q 455 110 555 170 L 560 365 Q 465 370 365 302 Z" fill="#fef3c7" fill-opacity="0.55" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="482" y="152" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">东周核心「诸夏」圈</text>
+  <text x="482" y="169" text-anchor="middle" font-size="11" fill="#b45309">（夏墟晋地 + 伊洛周室）</text>
+
+  <!-- 西侧关中：雍州秦地（半戎狄边疆） -->
+  <rect x="26" y="195" width="312" height="158" rx="10" fill="#f3f4f6" fill-opacity="0.85" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="152" y="217" text-anchor="middle" font-size="12" font-weight="bold" fill="#374151">雍州 · 秦地（「夷翟遇之」西部边疆）</text>
+
+  <!-- 南侧秦巴：巴蜀楚交界（化外蛮夷） -->
+  <rect x="26" y="458" width="532" height="135" rx="10" fill="#ecfdf5" fill-opacity="0.7" stroke="#059669" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="415" y="482" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">先秦化外：西辟巴蜀与「我蛮夷也」楚境</text>
+
+  <!-- 北侧戎狄标注 -->
+  <text x="220" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#6b7280">▲ 北方戎狄（晋北赤狄/白狄 · 陕北西戎）</text>
+
+  <!-- 2. 山脉阻隔带 -->
+  <!-- 秦岭横墙 -->
+  <path d="M 24 388 L 95 382 L 118 395 L 145 385 L 260 382 L 385 388 L 445 398 L 445 432 L 260 428 L 145 430 L 118 420 L 24 428 Z" fill="#d1fae5" stroke="#047857" stroke-width="1.2"/>
+  <text x="278" y="411" text-anchor="middle" font-size="13" font-weight="bold" fill="#064e3b">秦 岭 山 脉（南北生态与粮道高墙）</text>
+
+  <!-- 中条山与崤山 -->
+  <rect x="372" y="254" width="94" height="22" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
+  <text x="419" y="269" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350f">中条山（铜矿）</text>
+
+  <rect x="366" y="324" width="102" height="24" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="417" y="340" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">崤山 · 函谷关</text>
+
+  <!-- 3. 水系（黄河、汾河、渭河、伊洛、汉水） -->
+  <!-- 黄河主干（晋陕峡谷南下 -> 潼关90度东折 -> 三门峡 -> 洛阳北） -->
+  <path d="M 350 78 L 350 308 L 562 296" fill="none" stroke="#60a5fa" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="336" y="135" text-anchor="end" font-size="11.5" font-weight="bold" fill="#1d4ed8">黄河（南北向）</text>
+
+  <!-- 汾河 -->
+  <path d="M 435 88 Q 415 145 352 175" fill="none" stroke="#93c5fd" stroke-width="4"/>
+  <text x="448" y="106" font-size="11" fill="#1e40af">汾河（临汾曲村）</text>
+
+  <!-- 渭河 -->
+  <path d="M 62 298 Q 200 308 348 308" fill="none" stroke="#93c5fd" stroke-width="4.5"/>
+  <text x="172" y="324" text-anchor="middle" font-size="11" fill="#1e40af">渭河走廊</text>
+
+  <!-- 伊洛水 -->
+  <path d="M 465 350 Q 505 335 545 300" fill="none" stroke="#93c5fd" stroke-width="3.5"/>
+
+  <!-- 汉水 -->
+  <path d="M 65 522 Q 210 532 515 552" fill="none" stroke="#60a5fa" stroke-width="5"/>
+  <text x="375" y="536" font-size="11.5" font-weight="bold" fill="#1d4ed8">汉水（流向江汉楚地）→</text>
+
+  <!-- 三门峡暗礁与陕塬原点标记 -->
+  <circle cx="416" cy="304" r="6" fill="#b45309" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="416" y="295" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#991b1b">三门峡礁石/陕塬</text>
+
+  <!-- 分陕而治与山东山西双向射线（置于 y=364 独立干净横带） -->
+  <line x1="406" y1="364" x2="195" y2="364" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <line x1="426" y1="364" x2="556" y2="364" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowGold)"/>
+  <circle cx="416" cy="364" r="4" fill="#b45309"/>
+  <text x="296" y="378" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">← 陕塬以西=陕西 / 崤山以西=山西</text>
+  <text x="492" y="378" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">陕东 / 山东(关东) →</text>
+
+  <!-- 4. 本次自驾高速轨迹（白边衬底 + 醒目红线） -->
+  <path d="M 402 222 L 350 212 L 298 232 L 218 258 L 96 292 L 126 410 L 166 518" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 402 222 L 350 212 L 298 232 L 218 258 L 96 292 L 126 410 L 166 518" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowRed)"/>
+
+  <!-- 跨河与穿山路标胶囊 -->
+  <rect x="212" y="165" width="134" height="22" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="279" y="180" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b91c1c">G3511 临猗跨河（零河南）</text>
+
+  <rect x="28" y="432" width="184" height="22" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="120" y="447" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b91c1c">G85 穿秦岭 · 留坝张良庙歇脚</text>
+
+  <!-- 5. 城市节点锚点 -->
+  <!-- 停泊1：运城 -->
+  <circle cx="402" cy="222" r="7.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <rect x="414" y="196" width="136" height="44" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="482" y="214" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b91c1c">① 运城（停泊驻地）</text>
+  <text x="482" y="231" text-anchor="middle" font-size="10.5" fill="#374151">安邑夏墟 · 解州盐池</text>
+
+  <!-- 参照：洛阳 -->
+  <circle cx="516" cy="316" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="516" y="335" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">洛阳（成周）</text>
+  <text x="516" y="349" text-anchor="middle" font-size="10" fill="#78350f">何尊「宅兹中国」</text>
+
+  <!-- 路过：西安 -->
+  <circle cx="235" cy="292" r="4.5" fill="#4b5563"/>
+  <text x="235" y="282" text-anchor="middle" font-size="11.5" fill="#374151">西安（北侧掠过）</text>
+
+  <!-- 路过：宝鸡 -->
+  <circle cx="96" cy="292" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="96" y="274" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">宝鸡（转向南下）</text>
+  <text x="172" y="344" text-anchor="middle" font-size="10.5" fill="#4b5563">（周原 / 秦公墓已去过）</text>
+
+  <!-- 歇脚：留坝 -->
+  <circle cx="126" cy="410" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- 停泊2：汉中 -->
+  <circle cx="166" cy="518" r="7.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+  <rect x="64" y="534" width="214" height="46" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="171" y="553" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b91c1c">② 汉中（停泊驻地）</text>
+  <text x="171" y="571" text-anchor="middle" font-size="10.5" fill="#374151">秦取楚汉中郡 · 刘邦「汉王」户口本源头</text>
+
+  <!-- 6. 底部图例栏 -->
+  <line x1="30" y1="612" x2="550" y2="612" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="42" y1="634" x2="78" y2="634" stroke="#dc2626" stroke-width="3.6"/>
+  <circle cx="60" cy="634" r="4.5" fill="#dc2626"/>
+  <text x="86" y="638" font-size="11.5" fill="#111827">本次自驾动线（只驻运城、汉中两座地级市酒店，全程不经河南）</text>
+
+  <rect x="44" y="651" width="32" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="86" y="662" font-size="11.5" fill="#4b5563">东周核心「诸夏」盆地：车轮向西过黄河入秦，向南翻秦岭即出「中国」</text>
+</svg>
