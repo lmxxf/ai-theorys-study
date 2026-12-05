@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 500" width="580" height="500" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="580" height="500" fill="#ffffff"/>
+
+  <text x="290" y="24" text-anchor="middle" font-size="14.2" font-weight="bold" fill="#111827">RX 9070 XT (16G) 与 RTX 5090 (32G) 双平台 1M 实测对比</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.2" fill="#64748b">1,048,576 词元（YaRN 4×）提问前盲压 8/8 全对：持久化句柄 + 硬件矩阵核前后实测</text>
+
+  <!-- Section A: RX 9070 XT 16G + 48G RAM (scale: 180 min = 330px -> 1 min = 1.833px) -->
+  <text x="28" y="66" font-size="11.4" font-weight="bold" fill="#9f1239">书房 AMD RX 9070 XT (16G) + 48G 内存：预填充缩短 5 倍，保住两三千专家槽</text>
+
+  <!-- Initial AMD 168.37 min -> w = 308.7 -->
+  <text x="28" y="90" font-size="10.0" fill="#475569">初版标量核</text>
+  <rect x="116" y="76" width="308.7" height="20" rx="3.5" fill="#fda4af"/>
+  <text x="431" y="90" font-size="9.8" font-weight="bold" fill="#9f1239">168.37 min · 解码 15.33 tok/s</text>
+
+  <!-- Matrix AMD 31.87-33.76 min -> w = 61.9 -->
+  <text x="28" y="117" font-size="10.0" font-weight="bold" fill="#047857">矩阵核 SVD 4K</text>
+  <rect x="116" y="103" width="61.9" height="20" rx="3.5" fill="#10b981"/>
+  <text x="185" y="117" font-size="10.0" font-weight="bold" fill="#047857">31.87–33.76 min（快 5.0×–5.3×）· 解码 18.64–30.19 tok/s</text>
+
+  <!-- Stock INT8 note -->
+  <rect x="116" y="129" width="436" height="22" rx="4" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
+  <text x="126" y="144" font-size="9.5" fill="#be123c">注：原版 --kv int8 在 16G 卡 1M 下热门专家槽挤成 0，诊断短请求解码跌至 2.9 tok/s</text>
+
+  <line x1="28" y1="163" x2="552" y2="163" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Section B: RTX 5090 32G + 64G RAM (scale: 50 min = 260px -> 1 min = 5.2px) -->
+  <text x="28" y="184" font-size="11.4" font-weight="bold" fill="#0369a1">客厅 NVIDIA RTX 5090 (32G) + 64G 内存：验证器抓虫后预填充零损耗、解码快 26.7%</text>
+
+  <!-- Initial CUDA 45.79 min -> w = 238.1 -->
+  <text x="28" y="208" font-size="10.0" fill="#475569">初版标量核</text>
+  <rect x="116" y="194" width="238.1" height="20" rx="3.5" fill="#fca5a5"/>
+  <text x="361" y="208" font-size="9.8" font-weight="bold" fill="#b91c1c">45.79 min（反输原版 3.45× 报警）</text>
+
+  <!-- Stock INT8 13.30 min -> w = 69.2 -->
+  <text x="28" y="235" font-size="10.0" fill="#334155">原版 INT8 对照</text>
+  <rect x="116" y="221" width="69.2" height="20" rx="3.5" fill="#94a3b8"/>
+  <text x="192" y="235" font-size="9.7" fill="#334155">13.30 min · 解码 21.65 tok/s · 8,821 槽 (54.0%) · 内存 41.92G</text>
+
+  <!-- Matrix CUDA 13.30 min -> w = 69.2 -->
+  <text x="28" y="262" font-size="10.0" font-weight="bold" fill="#047857">矩阵核 SVD 4K</text>
+  <rect x="116" y="248" width="69.2" height="20" rx="3.5" fill="#0284c7"/>
+  <text x="192" y="262" font-size="9.7" font-weight="bold" fill="#0369a1">13.30 min · 解码 27.43 tok/s (+26.7%) · 14,669 槽 (77.8%) · 内存 35.11G</text>
+
+  <line x1="28" y1="282" x2="552" y2="282" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Section C: 1M Native (2/8) shift-by-2-slots vs YaRN (8/8) -->
+  <text x="290" y="303" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#111827">1,048,576 词元同卷位置编码对照：Native 越过 256K 后整齐往后错抄 2 格</text>
+
+  <!-- Boundary marker between T_01 (18.7w) and T_02 (32.2w) -->
+  <line x1="238" y1="316" x2="238" y2="466" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="238" y="482" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#dc2626">↑ 256K (262,144 词元) 出厂原生上下文边界</text>
+
+  <g font-size="9.2" text-anchor="middle" fill="#475569">
+    <text x="158" y="326" font-weight="bold" fill="#1e293b">T_00</text><text x="158" y="339">5.2万</text>
+    <text x="210" y="326" font-weight="bold" fill="#1e293b">T_01</text><text x="210" y="339">18.7万</text>
+    <text x="266" y="326" font-weight="bold" fill="#dc2626">T_02</text><text x="266" y="339">32.2万</text>
+    <text x="318" y="326" font-weight="bold" fill="#dc2626">T_03</text><text x="318" y="339">45.7万</text>
+    <text x="370" y="326" font-weight="bold" fill="#dc2626">T_04</text><text x="370" y="339">59.2万</text>
+    <text x="422" y="326" font-weight="bold" fill="#dc2626">T_05</text><text x="422" y="339">72.6万</text>
+    <text x="474" y="326" font-weight="bold" fill="#64748b">T_06</text><text x="474" y="339">86.1万</text>
+    <text x="526" y="326" font-weight="bold" fill="#64748b">T_07</text><text x="526" y="339">99.6万</text>
+  </g>
+
+  <!-- Row 1: Native (2/8) -->
+  <text x="28" y="368" font-size="10.4" font-weight="bold" fill="#991b1b">Native (2/8)</text>
+  <text x="28" y="381" font-size="9.0" fill="#64748b">未开缩放</text>
+  <g font-size="9.6" font-weight="bold" text-anchor="middle">
+    <rect x="136" y="352" width="44" height="26" rx="4" fill="#dcfce7"/><text x="158" y="369" fill="#15803d">对</text>
+    <rect x="188" y="352" width="44" height="26" rx="4" fill="#dcfce7"/><text x="210" y="369" fill="#15803d">对</text>
+    <rect x="244" y="352" width="44" height="26" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/><text x="266" y="369" fill="#b91c1c">抄T04</text>
+    <rect x="296" y="352" width="44" height="26" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/><text x="318" y="369" fill="#b91c1c">抄T05</text>
+    <rect x="348" y="352" width="44" height="26" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/><text x="370" y="369" fill="#b91c1c">抄T06</text>
+    <rect x="400" y="352" width="44" height="26" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2"/><text x="422" y="369" fill="#b91c1c">抄T07</text>
+    <rect x="452" y="352" width="44" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/><text x="474" y="369" fill="#64748b">耗尽</text>
+    <rect x="504" y="352" width="44" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/><text x="526" y="369" fill="#64748b">耗尽</text>
+  </g>
+  <text x="385" y="396" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#b91c1c">↑ 连续 4 针统一往后错抄 2 格（每处恰隔 269,617 词元）</text>
+
+  <!-- Row 2: YaRN 4x (8/8) -->
+  <text x="28" y="428" font-size="10.4" font-weight="bold" fill="#047857">YaRN 4× (8/8)</text>
+  <text x="28" y="441" font-size="9.0" fill="#64748b">双卡均满分</text>
+  <g font-size="10.0" font-weight="bold" text-anchor="middle" fill="#15803d">
+    <rect x="136" y="412" width="44" height="26" rx="4" fill="#bbf7d0"/><text x="158" y="429">对</text>
+    <rect x="188" y="412" width="44" height="26" rx="4" fill="#bbf7d0"/><text x="210" y="429">对</text>
+    <rect x="244" y="412" width="44" height="26" rx="4" fill="#bbf7d0"/><text x="266" y="429">对</text>
+    <rect x="296" y="412" width="44" height="26" rx="4" fill="#bbf7d0"/><text x="318" y="429">对</text>
+    <rect x="348" y="412" width="44" height="26" rx="4" fill="#bbf7d0"/><text x="370" y="429">对</text>
+    <rect x="400" y="412" width="44" height="26" rx="4" fill="#bbf7d0"/><text x="422" y="429">对</text>
+    <rect x="452" y="412" width="44" height="26" rx="4" fill="#bbf7d0"/><text x="474" y="429">对</text>
+    <rect x="504" y="412" width="44" height="26" rx="4" fill="#bbf7d0"/><text x="526" y="429">对</text>
+  </g>
+</svg>

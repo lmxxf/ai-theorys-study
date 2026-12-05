@@ -1,21 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
   <defs>
     <linearGradient id="bg391" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#140c14"/>
-      <stop offset="0.52" stop-color="#19162b"/>
-      <stop offset="1" stop-color="#091a24"/>
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="0.52" stop-color="#111827"/>
+      <stop offset="1" stop-color="#091d26"/>
     </linearGradient>
     <linearGradient id="accent391" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fb7185"/>
+      <stop offset="0" stop-color="#34d399"/>
       <stop offset="0.5" stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#fb7185"/>
     </linearGradient>
   </defs>
 
   <rect width="900" height="500" fill="url(#bg391)"/>
 
-  <!-- Subtle grid -->
-  <g stroke="#334155" stroke-width="0.6" opacity="0.30">
+  <g stroke="#334155" stroke-width="0.6" opacity="0.28">
     <line x1="0" y1="100" x2="900" y2="100"/>
     <line x1="0" y1="200" x2="900" y2="200"/>
     <line x1="0" y1="300" x2="900" y2="300"/>
@@ -26,56 +25,58 @@
   </g>
 
   <!-- Header -->
-  <text x="450" y="52" text-anchor="middle" font-size="27" font-weight="bold" fill="#f8fafc">16G 显存 + 48G 内存，一键跑通 1M 上下文</text>
-  <text x="450" y="82" text-anchor="middle" font-size="15.5" fill="#93c5fd">改造 Strata 实测 Qwen3.8-Flash-Next  ·  双头联合 SVD + QSA 稀疏免解压</text>
-  <rect x="180" y="96" width="540" height="3" rx="1.5" fill="url(#accent391)"/>
+  <text x="450" y="50" text-anchor="middle" font-size="26.5" font-weight="bold" fill="#f8fafc">N卡A卡三行命令跑通 1M 上下文</text>
+  <text x="450" y="80" text-anchor="middle" font-size="15" fill="#93c5fd">改造 Strata 双平台矩阵核  ·  QSA 稀疏 + 双头联合 SVD-INT8 (4K 段)</text>
+  <rect x="160" y="94" width="580" height="3" rx="1.5" fill="url(#accent391)"/>
 
-  <!-- Left Panel: Terminal 3-line one-click & Hardware -->
-  <g transform="translate(46, 124)">
-    <rect width="384" height="304" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
-    <circle cx="24" cy="22" r="5.5" fill="#fb7185"/>
-    <circle cx="42" cy="22" r="5.5" fill="#fbbf24"/>
-    <circle cx="60" cy="22" r="5.5" fill="#34d399"/>
-    <text x="202" y="26" text-anchor="middle" font-size="12" fill="#94a3b8">Windows 11 · RX 9070 XT (16GB) + 48GB RAM</text>
-    <line x1="0" y1="40" x2="384" y2="40" stroke="#334155" stroke-width="1"/>
+  <!-- Left Panel: One-Click Terminal for CUDA + ROCm -->
+  <g transform="translate(48, 120)">
+    <rect width="376" height="316" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="22" cy="22" r="5" fill="#fb7185"/>
+    <circle cx="38" cy="22" r="5" fill="#fbbf24"/>
+    <circle cx="54" cy="22" r="5" fill="#34d399"/>
+    <text x="206" y="26" text-anchor="middle" font-size="11.8" fill="#cbd5e1">自动识别 NVIDIA CUDA + AMD ROCm</text>
+    <line x1="0" y1="40" x2="376" y2="40" stroke="#334155" stroke-width="1"/>
 
-    <text x="24" y="70" font-size="13" font-weight="bold" fill="#38bdf8">&gt; git clone https://github.com/lmxxf/Strata.git</text>
-    <text x="24" y="96" font-size="13" font-weight="bold" fill="#38bdf8">&gt; cd Strata</text>
-    <text x="24" y="122" font-size="14" font-weight="bold" fill="#34d399">&gt; .\run-1m-16g.bat</text>
+    <text x="22" y="68" font-size="12.6" font-weight="bold" fill="#38bdf8">&gt; git clone https://github.com/lmxxf/Strata.git</text>
+    <text x="22" y="93" font-size="12.6" font-weight="bold" fill="#38bdf8">&gt; cd Strata</text>
+    <text x="22" y="118" font-size="13.5" font-weight="bold" fill="#34d399">&gt; .\run-1m-16g.bat</text>
 
-    <rect x="22" y="142" width="340" height="66" rx="7" fill="#132620" stroke="#10b981" stroke-width="1.2"/>
-    <text x="36" y="166" font-size="12.5" font-weight="bold" fill="#6ee7b7">READY  →  http://127.0.0.1:8080/v1</text>
-    <text x="36" y="190" font-size="11.8" fill="#e2e8f0">1M 主 KV 压至 3.83 GiB ｜ 保住 1,629 个 GPU 专家槽</text>
+    <rect x="20" y="136" width="336" height="68" rx="7" fill="#0d2821" stroke="#10b981" stroke-width="1.2"/>
+    <text x="34" y="159" font-size="12.4" font-weight="bold" fill="#6ee7b7">READY  →  http://127.0.0.1:8080/v1</text>
+    <text x="34" y="180" font-size="11.5" fill="#e2e8f0">1M 主 KV 压至 3.83 GiB · 提问前盲压「8 / 8」全对</text>
+    <text x="34" y="196" font-size="10.8" fill="#94a3b8">CUDA Tensor Core (mma) + RDNA4 WMMA 矩阵核</text>
 
-    <rect x="22" y="222" width="340" height="64" rx="7" fill="#26141c" stroke="#fb7185" stroke-width="1.1"/>
-    <text x="36" y="246" font-size="12.2" font-weight="bold" fill="#fda4af">附 ISTA-DASLab 同源量化选型对账：</text>
-    <text x="36" y="268" font-size="11.6" fill="#f1f5f9">日常短文单卡 27B IQ3_S (91.7)  vs  超长百万上下文 Strata</text>
+    <rect x="20" y="218" width="336" height="80" rx="7" fill="#1e1524" stroke="#f472b6" stroke-width="1.1"/>
+    <text x="34" y="241" font-size="12" font-weight="bold" fill="#fbcfe8">两个关键工程验证：</text>
+    <text x="34" y="263" font-size="11.3" fill="#f1f5f9">· 分段甜点：4K「8/8」→ 8K「5/8」→ 16K「0/8」</text>
+    <text x="34" y="284" font-size="11.3" fill="#fecdd3">· Native 不缩放：越过 256K 整齐错位 2 格「2/8」</text>
   </g>
 
-  <!-- Right Panel: 1M Benchmark & Shift-by-2 Discovery -->
-  <g transform="translate(458, 124)">
-    <rect width="396" height="304" rx="12" fill="#0d1b2a" stroke="#38bdf8" stroke-width="1.5"/>
-    <text x="198" y="32" text-anchor="middle" font-size="15" font-weight="bold" fill="#7dd3fc">1,048,576 词元提问前盲压真机验收</text>
+  <!-- Right Panel: Dual GPU 1M Showdown -->
+  <g transform="translate(442, 120)">
+    <!-- Card 1: AMD RX 9070 XT 16G -->
+    <rect x="0" y="0" width="410" height="150" rx="12" fill="#1b1320" stroke="#fb7185" stroke-width="1.5"/>
+    <rect x="16" y="14" width="172" height="24" rx="5" fill="#4c1d2f"/>
+    <text x="102" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#fda4af">AMD RX 9070 XT (16G)</text>
+    <text x="200" y="30" font-size="11.8" fill="#cbd5e1">+ 48G 内存 · 甜点卡起死回生</text>
 
-    <!-- Metric boxes -->
-    <rect x="22" y="50" width="170" height="72" rx="8" fill="#072922" stroke="#34d399" stroke-width="1.3"/>
-    <text x="107" y="76" text-anchor="middle" font-size="22" font-weight="bold" fill="#34d399">8 / 8 全对</text>
-    <text x="107" y="102" text-anchor="middle" font-size="12" fill="#a7f3d0">YaRN 4× · 解码 15.33 tok/s</text>
+    <text x="20" y="64" font-size="22" font-weight="bold" fill="#fb7185">预填充提速 5.0×–5.3×</text>
+    <text x="20" y="90" font-size="12.5" fill="#f8fafc">168.37 min  →  31.87–33.76 min (1M 8/8)</text>
+    <text x="20" y="114" font-size="12" fill="#fda4af">保住 2,391–3,699 个热门专家槽（原版 0 槽）</text>
+    <text x="20" y="136" font-size="12" font-weight="bold" fill="#6ee7b7">1M 解码跃升至 18.64–30.19 tok/s（原版诊断 2.9）</text>
 
-    <rect x="204" y="50" width="170" height="72" rx="8" fill="#132238" stroke="#60a5fa" stroke-width="1.2"/>
-    <text x="289" y="76" text-anchor="middle" font-size="19" font-weight="bold" fill="#93c5fd">9.45G / 44.4G</text>
-    <text x="289" y="102" text-anchor="middle" font-size="12" fill="#cbd5e1">GPU 计数 / 系统内存峰值</text>
+    <!-- Card 2: NVIDIA RTX 5090 32G -->
+    <rect x="0" y="166" width="410" height="150" rx="12" fill="#0b2220" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="16" y="180" width="176" height="24" rx="5" fill="#064e3b"/>
+    <text x="104" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#6ee7b7">NVIDIA RTX 5090 (32G)</text>
+    <text x="204" y="196" font-size="11.8" fill="#cbd5e1">+ 64G 内存 · 验证器零损耗反超</text>
 
-    <!-- Speed ladder -->
-    <rect x="22" y="138" width="352" height="64" rx="8" fill="#112236" stroke="#334155" stroke-width="1"/>
-    <text x="36" y="162" font-size="12.2" font-weight="bold" fill="#e2e8f0">长程梯度全满（8/8 解码速度）：</text>
-    <text x="36" y="186" font-size="11.6" fill="#7dd3fc">256K: 24.51  →  512K: 20.85  →  1M: 15.33 tok/s</text>
-
-    <!-- Native 2/8 contrast -->
-    <rect x="22" y="216" width="352" height="70" rx="8" fill="#2a121a" stroke="#f43f5e" stroke-width="1.2"/>
-    <text x="36" y="240" font-size="12.5" font-weight="bold" fill="#fda4af">同卷 Native 不缩放对照：暴跌至「2 / 8」</text>
-    <text x="36" y="264" font-size="11.6" fill="#fecdd3">256K 内前两针全对，越界后连续 4 针整齐往后错抄 2 格</text>
+    <text x="20" y="230" font-size="22" font-weight="bold" fill="#34d399">1M 解码 +26.7% · 省 6.8G 内存</text>
+    <text x="20" y="256" font-size="12.5" fill="#f8fafc">预填充 13.30 min 零损耗持平同机原版 INT8</text>
+    <text x="20" y="280" font-size="12" fill="#a7f3d0">多装 5,848 个专家槽（命中率 54.0% → 77.8%）</text>
+    <text x="20" y="302" font-size="12" font-weight="bold" fill="#7dd3fc">1M 解码 27.43 tok/s（原版 21.65）· 内存 35.11 GiB</text>
   </g>
 
-  <text x="450" y="468" text-anchor="middle" font-size="14" fill="#94a3b8">开源仓库 lmxxf/Strata  ·  No.391</text>
+  <text x="450" y="470" text-anchor="middle" font-size="13.8" fill="#94a3b8">开源仓库 lmxxf/Strata  ·  Qwen3.8-Flash-Next 百万上下文双平台实测  ·  No.391</text>
 </svg>

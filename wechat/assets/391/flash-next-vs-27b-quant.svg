@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 356" width="580" height="356" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 356" width="580" height="356" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
   <rect width="580" height="356" fill="#ffffff"/>
 
   <text x="290" y="25" text-anchor="middle" font-size="14.2" font-weight="bold" fill="#111827">同实验室（ISTA-DASLab）量化实测：48G 内存档跑分倒挂现象</text>
@@ -76,6 +76,6 @@
 
   <!-- Takeaway bottom strip -->
   <rect x="28" y="296" width="526" height="48" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="291" y="315" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#0f172a">选型分水岭：48G 内存压到 Q2_0（2.4 bpw）会伤细粒度专家代码精度（反输单卡 27B 2.63 分）</text>
-  <text x="291" y="334" text-anchor="middle" font-size="10.4" fill="#334155">短中程写代码直接用 16G 单卡跑 27B IQ3_S；啃几十万至百万词长项目才轮到 Strata + QSA 稀疏架构</text>
+  <text x="291" y="315" text-anchor="middle" font-size="10.6" font-weight="bold" fill="#0f172a">选型分水岭：48G 内存压到 Q2_0（2.4 bpw）会伤细粒度专家代码精度（反输单卡 27B 2.63 分）</text>
+  <text x="291" y="334" text-anchor="middle" font-size="10.2" fill="#334155">日常短文写代码直接用 16G 单卡跑 27B IQ3_S；处理几十万至百万词超长项目再上 Strata + QSA</text>
 </svg>
