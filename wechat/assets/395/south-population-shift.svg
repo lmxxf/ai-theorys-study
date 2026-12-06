@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 540" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <!-- 纯白背景（严格遵循微信竖屏单栏白底无外框规范） -->
+  <rect width="580" height="540" fill="#ffffff"/>
+
+  <!-- 标题区 -->
+  <text x="290" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">中国南北户口占比逆转与福建户数爆发时间轴</text>
+  <text x="290" y="54" text-anchor="middle" font-size="12.5" fill="#6b7280">数据来源：《汉书》《通典》《太平寰宇记》《元丰九域志》及《中国人口史》</text>
+
+  <!-- 上半部：历代南北户口占比 100% 堆叠横向条形图 -->
+  <text x="28" y="86" font-size="14" font-weight="bold" fill="#1f2937">一、全国南北在册户口比例演变</text>
+
+  <!-- 图例（右对齐，与左侧标题留足间距零重叠） -->
+  <rect x="378" y="74" width="12" height="12" rx="2" fill="#d1d5db"/>
+  <text x="395" y="85" font-size="12" fill="#374151">北方占比</text>
+  <rect x="466" y="74" width="12" height="12" rx="2" fill="#2563eb"/>
+  <text x="483" y="85" font-size="12" fill="#1d4ed8" font-weight="bold">南方占比</text>
+
+  <!-- 1. 西汉元始二年 (2 AD): 北 80% / 南 20% (总宽 380px, x=170..550) -->
+  <text x="28" y="118" font-size="13" font-weight="bold" fill="#111827">西汉元始二年</text>
+  <text x="28" y="134" font-size="11.5" fill="#6b7280">公元 2 年（1236万户）</text>
+  <rect x="170" y="105" width="304" height="28" rx="3" fill="#d1d5db"/>
+  <rect x="474" y="105" width="76" height="28" rx="3" fill="#3b82f6"/>
+  <text x="322" y="124" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#374151">北方约 80%</text>
+  <text x="512" y="124" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">20%</text>
+
+  <!-- 2. 盛唐天宝元年 (742 AD): 北 72% / 南 28% -->
+  <text x="28" y="168" font-size="13" font-weight="bold" fill="#111827">盛唐天宝年间</text>
+  <text x="28" y="184" font-size="11.5" fill="#6b7280">742–755 年（891万户）</text>
+  <rect x="170" y="155" width="274" height="28" rx="3" fill="#d1d5db"/>
+  <rect x="444" y="155" width="106" height="28" rx="3" fill="#3b82f6"/>
+  <text x="307" y="174" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#374151">北方约 72%</text>
+  <text x="497" y="174" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">约 28%</text>
+
+  <!-- 分水岭高亮带：安史之乱 (755) -> 五代十国 (907-979) -->
+  <rect x="28" y="196" width="522" height="28" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="289" y="215" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">755 安史之乱北人南迁 → 907–979 五代十国南方各国深耕水利海港</text>
+
+  <!-- 3. 五代末/宋初太平兴国 (980 AD): 北 50% / 南 50% -->
+  <text x="28" y="251" font-size="13" font-weight="bold" fill="#111827">五代末 / 宋初</text>
+  <text x="28" y="267" font-size="11.5" fill="#6b7280">980 年前后（650万户）</text>
+  <rect x="170" y="238" width="190" height="28" rx="3" fill="#d1d5db"/>
+  <rect x="360" y="238" width="190" height="28" rx="3" fill="#2563eb"/>
+  <text x="265" y="257" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#374151">北方约 50%</text>
+  <text x="455" y="257" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">南方约 50%（追平反超）</text>
+
+  <!-- 4. 北宋元丰六年 (1083 AD): 北 40% / 南 60% -->
+  <text x="28" y="301" font-size="13" font-weight="bold" fill="#111827">北宋元丰六年</text>
+  <text x="28" y="317" font-size="11.5" fill="#6b7280">1083 年（1721万户）</text>
+  <rect x="170" y="288" width="152" height="28" rx="3" fill="#d1d5db"/>
+  <rect x="322" y="288" width="228" height="28" rx="3" fill="#1d4ed8"/>
+  <text x="246" y="307" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#374151">北方约 40%</text>
+  <text x="436" y="307" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ffffff">南方约 60%（格局定型）</text>
+
+  <!-- 分隔细线 -->
+  <line x1="28" y1="338" x2="552" y2="338" stroke="#e5e7eb" stroke-width="1.2"/>
+
+  <!-- 下半部：南方腹地开发标本——福建全境在册户数跃迁柱状图 -->
+  <text x="28" y="364" font-size="14" font-weight="bold" fill="#1f2937">二、深山腹地开发标本：福建全境在册户数三级跳</text>
+
+  <!-- 坐标基线 y=492 -->
+  <line x1="65" y1="492" x2="545" y2="492" stroke="#9ca3af" stroke-width="1.5"/>
+
+  <!-- 柱1：西汉（仅冶县1驻点，约0） -->
+  <rect x="92" y="488" width="68" height="4" rx="1" fill="#9ca3af"/>
+  <text x="126" y="480" text-anchor="middle" font-size="12" font-weight="bold" fill="#4b5563">仅 1 驻点</text>
+  <text x="126" y="511" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#111827">西汉元始</text>
+  <text x="126" y="527" text-anchor="middle" font-size="11" fill="#6b7280">会稽郡冶县</text>
+
+  <!-- 柱2：盛唐天宝（约12万户，高 14px） -->
+  <rect x="212" y="478" width="68" height="14" rx="2" fill="#60a5fa"/>
+  <text x="246" y="470" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e40af">约 12 万户</text>
+  <text x="246" y="511" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#111827">盛唐天宝</text>
+  <text x="246" y="527" text-anchor="middle" font-size="11" fill="#6b7280">占全国不足 2%</text>
+
+  <!-- 柱3：五代闽国后/宋初太平兴国（46.8万户，高 52px） -->
+  <rect x="332" y="440" width="68" height="52" rx="2" fill="#d97706"/>
+  <text x="366" y="431" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">46.8 万户</text>
+  <text x="366" y="415" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">闽国开荒翻4倍</text>
+  <text x="366" y="511" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#111827">五代末/宋初</text>
+  <text x="366" y="527" text-anchor="middle" font-size="11" fill="#6b7280">全国总户反降期</text>
+
+  <!-- 柱4：北宋元丰六年（104.4万户，高 115px） -->
+  <rect x="452" y="377" width="68" height="115" rx="2" fill="#1d4ed8"/>
+  <text x="486" y="368" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">104.4 万户</text>
+  <text x="486" y="511" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#111827">北宋元丰</text>
+  <text x="486" y="527" text-anchor="middle" font-size="11" fill="#6b7280">并网运营兑现期</text>
+</svg>
