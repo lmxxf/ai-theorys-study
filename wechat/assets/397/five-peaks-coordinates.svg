@@ -1,71 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 385" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 390" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
   <defs>
     <marker id="gRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
     </marker>
   </defs>
 
   <!-- 纯白底 -->
-  <rect width="580" height="385" fill="#ffffff"/>
+  <rect width="580" height="390" fill="#ffffff"/>
 
   <!-- 标题 -->
-  <text x="290" y="28" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#111827">「五岳」真实经纬度准星：西安在西岳墙外 120 公里</text>
-  <text x="290" y="49" text-anchor="middle" font-size="12" fill="#4b5563">以洛阳—中岳嵩山 (113.0°E, 34.5°N) 为原点画出的「中原」四方界碑</text>
+  <text x="290" y="28" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#111827">「五岳」的河洛视角：为什么华山在西安东边却叫西岳？</text>
+  <text x="290" y="49" text-anchor="middle" font-size="11.8" fill="#4b5563">《史记·封禅书》：「三代之君皆在河洛之间，故嵩高为中岳……秦都咸阳，则五岳皆并在东方」</text>
 
-  <!-- 坐标网格框 -->
-  <rect x="20" y="64" width="540" height="306" rx="8" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.2"/>
+  <!-- 方位示意框（注明方位关系示意） -->
+  <rect x="18" y="64" width="544" height="310" rx="8" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.2"/>
 
-  <!-- 中原核心圈（华山以东大平原） -->
-  <rect x="208" y="104" width="336" height="238" rx="10" fill="#fef3c7" fill-opacity="0.55" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,4"/>
-  <text x="442" y="238" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">华山以东大平原</text>
-  <text x="442" y="255" text-anchor="middle" font-size="10.5" fill="#b45309">（延续三千年的中原粮赋与人口母体）</text>
+  <!-- 河洛中心与华山以东传统五岳圈 -->
+  <rect x="206" y="102" width="340" height="246" rx="10" fill="#fef3c7" fill-opacity="0.5" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="454" y="238" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#92400e">华山以东：河洛与东方平原</text>
+  <text x="454" y="255" text-anchor="middle" font-size="10.2" fill="#b45309">（秦都咸阳后「五岳四渎皆并在东方」）</text>
 
-  <!-- 北纬 34.5° 水平准星线 与 东经 113.0° 垂直准星线 -->
-  <line x1="36" y1="216" x2="546" y2="216" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,4"/>
-  <text x="538" y="208" text-anchor="end" font-size="10" font-weight="bold" fill="#6b7280">北纬 34.5°N 纬线</text>
+  <!-- 参考方位线（非等比例地图投影，标示相对方位） -->
+  <line x1="36" y1="214" x2="546" y2="214" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="4,4"/>
+  <text x="538" y="206" text-anchor="end" font-size="9.8" fill="#6b7280">约北纬 34.5° 东西向（方位示意）</text>
 
-  <line x1="336" y1="74" x2="336" y2="360" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,4"/>
-  <text x="344" y="356" text-anchor="start" font-size="10" font-weight="bold" fill="#6b7280">东经 113.0°E 经线</text>
+  <line x1="348" y1="74" x2="348" y2="362" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="4,4"/>
 
-  <!-- 古北岳恒山（河北曲阳） -->
-  <polygon points="362,108 352,126 372,126" fill="#2563eb"/>
-  <text x="362" y="86" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">古北岳恒山 · 河北曲阳 (38.9°N, 114.7°E)</text>
-  <text x="362" y="100" text-anchor="middle" font-size="9.8" fill="#1e3a8a">汉至明祭祀1600年，清顺治改山西浑源</text>
+  <!-- 古北岳恒山（大茂山 / 曲阳北岳庙） -->
+  <polygon points="374,108 364,126 384,126" fill="#2563eb"/>
+  <text x="374" y="86" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#1e40af">古北岳恒山 · 大茂山 / 曲阳祭祀</text>
+  <text x="374" y="100" text-anchor="middle" font-size="9.6" fill="#1e3a8a">汉以来沿用千余年，清顺治十七年(1660)改祀山西浑源</text>
 
   <!-- 东岳泰山 -->
-  <polygon points="468,160 457,180 479,180" fill="#047857"/>
-  <text x="468" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">东岳泰山 (117.1°E, 36.3°N)</text>
-  <text x="468" y="194" text-anchor="middle" font-size="10" fill="#047857">华北平原东缘界碑</text>
+  <polygon points="476,158 465,178 487,178" fill="#047857"/>
+  <text x="476" y="150" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#065f46">东岳泰山 (36.3°N, 117.1°E)</text>
+  <text x="476" y="192" text-anchor="middle" font-size="9.8" fill="#047857">东方岱岳</text>
 
-  <!-- 中岳嵩山 + 洛阳（原点） -->
-  <circle cx="336" cy="216" r="8" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
-  <text x="336" y="188" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">中岳嵩山 · 洛阳</text>
-  <text x="336" y="203" text-anchor="middle" font-size="10" fill="#78350f">(113.0°E, 34.5°N 天下之中)</text>
+  <!-- 洛阳 与 中岳嵩山（分点标示，拉开与华山文字间距） -->
+  <circle cx="326" cy="210" r="4.8" fill="#78350f"/>
+  <text x="322" y="198" text-anchor="end" font-size="10.5" font-weight="bold" fill="#78350f">洛阳(河洛)</text>
 
-  <!-- 西岳华山（西墙界碑） -->
-  <polygon points="208,200 196,226 220,226" fill="#dc2626"/>
-  <line x1="208" y1="104" x2="208" y2="342" stroke="#dc2626" stroke-width="2.2"/>
-  <text x="208" y="173" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">西岳华山</text>
-  <text x="208" y="188" text-anchor="middle" font-size="10" fill="#991b1b">(110.1°E, 34.5°N)</text>
-  <text x="208" y="242" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b91c1c">中原西极界墙</text>
+  <circle cx="358" cy="214" r="7.5" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+  <text x="382" y="183" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">中岳嵩山</text>
+  <text x="382" y="198" text-anchor="middle" font-size="9.6" fill="#78350f">(登封 · 约34.5°N, 113.0°E)</text>
 
-  <!-- 西安（被挡在西岳墙外 120 km） -->
-  <circle cx="100" cy="220" r="6.5" fill="#1f2937"/>
-  <rect x="34" y="234" width="136" height="54" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
-  <text x="102" y="253" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#312e81">西安（长安）</text>
-  <text x="102" y="269" text-anchor="middle" font-size="10.5" fill="#3730a3">在西岳以西 120 公里</text>
-  <text x="102" y="283" text-anchor="middle" font-size="10" font-weight="bold" fill="#4338ca">被五岳划在西墙之外</text>
-  <line x1="110" y1="216" x2="194" y2="216" stroke="#4f46e5" stroke-width="1.8"/>
-  <text x="152" y="209" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#4338ca">← 120 km →</text>
+  <!-- 西岳华山 -->
+  <polygon points="208,198 196,224 220,224" fill="#dc2626"/>
+  <text x="208" y="170" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b91c1c">西岳华山</text>
+  <text x="208" y="184" text-anchor="middle" font-size="9.5" fill="#991b1b">(约34.5°N, 110.1°E)</text>
+  <text x="228" y="241" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#b91c1c">河洛视角的西方之岳</text>
 
-  <!-- 汉代古南岳（江北安徽天柱山 30.7°N）-> 隋代南推衡山 (27.3°N) -->
-  <polygon points="438,274 430,288 446,288" fill="#d97706" opacity="0.75"/>
-  <text x="448" y="305" text-anchor="middle" font-size="9.5" fill="#92400e">汉古南岳·天柱山 (30.7°N 江北)</text>
-  <path d="M 424 283 Q 385 298 346 315" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#gRed)"/>
+  <!-- 西安 / 咸阳（在西岳以西约 120 km，框略窄不碰右侧文字） -->
+  <circle cx="92" cy="218" r="6.5" fill="#1f2937"/>
+  <rect x="26" y="232" width="136" height="58" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="94" y="251" text-anchor="middle" font-size="12" font-weight="bold" fill="#312e81">西安 / 咸阳（关中）</text>
+  <text x="94" y="267" text-anchor="middle" font-size="10" fill="#3730a3">在西岳华山以西约 120 km</text>
+  <text x="94" y="282" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#4338ca">五岳命名并未随迁都重排</text>
+  <line x1="102" y1="214" x2="194" y2="214" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="148" y="207" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#4338ca">← 约 120 km →</text>
+
+  <!-- 汉代南岳（安徽天柱山 30.7°N）-> 隋代南岳（湖南衡山 27.3°N） -->
+  <polygon points="442,276 434,290 450,290" fill="#d97706" opacity="0.8"/>
+  <text x="448" y="305" text-anchor="middle" font-size="9.5" fill="#92400e">汉武帝礼南岳·安徽天柱山 (约30.7°N 江北)</text>
+  <path d="M 428 286 Q 392 302 356 318" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#gRed)"/>
 
   <!-- 南岳衡山 -->
-  <polygon points="330,310 320,330 340,330" fill="#b45309"/>
-  <text x="268" y="315" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">南岳衡山 (27.3°N)</text>
-  <text x="268" y="329" text-anchor="middle" font-size="9.2" fill="#78350f">隋跨江南推 400km</text>
+  <polygon points="342,312 332,332 352,332" fill="#b45309"/>
+  <text x="274" y="318" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#92400e">南岳衡山 (约27.3°N)</text>
+  <text x="274" y="333" text-anchor="middle" font-size="9.4" fill="#78350f">隋开皇九年(589)跨江南移祀所</text>
 </svg>

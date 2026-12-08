@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 340" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 355" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
   <defs>
     <marker id="gRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
@@ -7,43 +7,57 @@
   </defs>
 
   <!-- 纯白底 -->
-  <rect width="580" height="340" fill="#ffffff"/>
+  <rect width="580" height="355" fill="#ffffff"/>
 
   <!-- 标题 -->
-  <text x="290" y="28" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#111827">为什么墙外的西安成了五朝古都？——「单向防盗门高地」</text>
-  <text x="290" y="49" text-anchor="middle" font-size="12" fill="#4b5563">东西向海拔与地形剖面：关中高台俯冲大平原（高屋建瓴），退守一夫当关</text>
+  <text x="290" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#111827">关中盆地与河洛、东方平原的攻守阶梯关系示意</text>
+  <text x="290" y="48" text-anchor="middle" font-size="11.8" fill="#4b5563">四塞盆地作后方粮仓 + 潼关崤函山地咽喉 + 河洛盆地与东方广袤平原</text>
 
-  <!-- 剖面背景框 -->
-  <rect x="20" y="64" width="540" height="256" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- 背景框 -->
+  <rect x="18" y="62" width="544" height="274" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
 
-  <!-- 西侧：关中渭河平原高台（海拔 400-500m） -->
-  <path d="M 34 186 L 228 186 L 244 278 L 34 278 Z" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
-  <text x="131" y="208" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#312e81">关中平原高台（西安）</text>
-  <text x="131" y="226" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#4338ca">海拔 400–500 米</text>
-  <text x="131" y="244" text-anchor="middle" font-size="10.5" fill="#3730a3">四塞封闭盆地 · 自给自足养兵</text>
-  <text x="131" y="261" text-anchor="middle" font-size="10.5" fill="#3730a3">打输关门回血，东方联军啃不动</text>
+  <!-- 第1阶：关中渭河盆地（约 400-500m） -->
+  <rect x="30" y="176" width="142" height="114" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <text x="101" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="#312e81">① 关中盆地</text>
+  <text x="101" y="215" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#4338ca">(丰镐/咸阳/长安 · 约400m+)</text>
+  <text x="101" y="234" text-anchor="middle" font-size="9.8" fill="#3730a3">被山带河 · 四塞以为固</text>
+  <text x="101" y="250" text-anchor="middle" font-size="9.8" fill="#3730a3">内部沃野自给养兵</text>
+  <text x="101" y="266" text-anchor="middle" font-size="9.8" fill="#3730a3">不利时退守关隘休整</text>
 
-  <!-- 中间锁喉阀门：华山 2154m 绝壁 + 风陵渡黄河拐弯 = 潼关/函谷关窄缝 -->
-  <polygon points="228,186 260,106 296,236 244,236" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
-  <text x="182" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">西岳华山绝壁 (2154m) ▶</text>
-  <rect x="214" y="178" width="96" height="38" rx="5" fill="#991b1b"/>
-  <text x="262" y="194" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">风陵渡黄河急拐</text>
-  <text x="262" y="209" text-anchor="middle" font-size="10" fill="#fef2f2">+ 潼关/函谷窄门</text>
+  <!-- 第2阶：风陵渡 + 华山北麓 + 崤函山地峡谷走廊（咽喉阀门！） -->
+  <path d="M 176 290 L 176 146 L 202 122 L 236 144 L 266 132 L 288 206 L 288 290 Z" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="232" y="114" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#991b1b">② 潼关—崤函峡谷走廊</text>
+  <text x="232" y="168" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#7f1d1d">北临黄河急拐</text>
+  <text x="232" y="184" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#7f1d1d">南倚华山北壁</text>
+  <text x="232" y="202" text-anchor="middle" font-size="9.5" fill="#991b1b">东接两百里崤山函谷窄道</text>
+  <rect x="186" y="216" width="92" height="24" rx="4" fill="#991b1b"/>
+  <text x="232" y="232" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">攻守咽喉「防盗门」</text>
 
-  <!-- 东侧：河南华北冲积大平原（海拔 50-100m） -->
-  <path d="M 296 236 L 546 236 L 546 278 L 244 278 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="424" y="255" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">中原冲积大平原（洛阳 / 郑州 / 安阳）</text>
-  <text x="424" y="272" text-anchor="middle" font-size="10.5" fill="#78350f">海拔仅 50–100 米 · 富庶产粮但一马平川无险可守</text>
+  <!-- 第3阶：洛阳伊洛盆地（约 120-170m） -->
+  <rect x="292" y="206" width="112" height="84" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="348" y="227" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#854d0e">③ 洛阳河洛盆地</text>
+  <text x="348" y="244" text-anchor="middle" font-size="10" font-weight="bold" fill="#a16207">(海拔约 120–170m)</text>
+  <text x="348" y="261" text-anchor="middle" font-size="9.6" fill="#713f12">三代「河洛之间」</text>
+  <text x="348" y="276" text-anchor="middle" font-size="9.6" fill="#713f12">成周 / 东都漕运枢纽</text>
 
-  <!-- 高屋建瓴单向俯冲大箭头 -->
-  <path d="M 148 170 Q 262 56 426 224" fill="none" stroke="#dc2626" stroke-width="3.2" marker-end="url(#gRed)"/>
+  <!-- 第4阶：豫东与华北大平原（约 50-100m） -->
+  <rect x="408" y="232" width="142" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="479" y="252" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#92400e">④ 豫东与华北大平原</text>
+  <text x="479" y="268" text-anchor="middle" font-size="9.8" fill="#78350f">(约 50–100m · 人口粮赋重镇)</text>
+  <text x="479" y="282" text-anchor="middle" font-size="9.5" fill="#92400e">开阔富庶、四战之地</text>
 
-  <rect x="316" y="88" width="226" height="76" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
-  <text x="429" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">「高屋建瓴」连续俯冲吞并中原：</text>
-  <text x="429" y="126" text-anchor="middle" font-size="10.5" fill="#374151">① 周武王东出灭商　② 秦出函谷灭六国</text>
-  <text x="429" y="142" text-anchor="middle" font-size="10.5" fill="#374151">③ 刘邦出关灭项羽　④ 西魏北周隋唐平关东</text>
-  <text x="429" y="157" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">赢家定都西安握修史权，粮赋底盘仍在华山以东</text>
+  <!-- 战略东出弧线（避开所有文本框！） -->
+  <path d="M 102 168 Q 225 62 346 196" fill="none" stroke="#dc2626" stroke-width="2.8" marker-end="url(#gRed)"/>
+  <path d="M 358 196 Q 418 176 472 224" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#gRed)"/>
 
-  <!-- 底部坐标尺标注 -->
-  <text x="290" y="303" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">西（关中高地） ◀────────────── 潼关防盗门 ──────────────▶ 东（中原平原）</text>
+  <!-- 右上战略题注框（置于 x=316 y=72，不遮挡箭头） -->
+  <rect x="316" y="72" width="232" height="84" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="432" y="91" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#b91c1c">《史记》田肯：「居高屋之上建瓴水」</text>
+  <text x="432" y="108" text-anchor="middle" font-size="9.8" fill="#374151">• 周东出克商 → 营洛阳成周镇东方</text>
+  <text x="432" y="123" text-anchor="middle" font-size="9.8" fill="#374151">• 秦据崤函东出兼并 → 刘邦据关中争天下</text>
+  <text x="432" y="138" text-anchor="middle" font-size="9.8" fill="#374151">• 西魏—北周—隋唐自关陇东进再造一统</text>
+  <text x="432" y="151" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">打天下借关中形胜，治天下倚河洛与东方赋税</text>
+
+  <!-- 底部方向轴 -->
+  <text x="290" y="318" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#334155">西（关中大本营） ◀──── 崤函关隘走廊 ────▶ 东（河洛中心与东方平原）</text>
 </svg>
