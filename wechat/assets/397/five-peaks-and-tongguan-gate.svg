@@ -17,9 +17,9 @@
   <rect x="24" y="64" width="532" height="302" rx="8" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.2"/>
 
   <!-- 中原核心圈（华山以东大平原） -->
-  <rect x="208" y="102" width="330" height="232" rx="10" fill="#fef3c7" fill-opacity="0.55" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,4"/>
-  <text x="442" y="256" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">华山以东大平原</text>
-  <text x="442" y="273" text-anchor="middle" font-size="10.5" fill="#b45309">（延续三千年的中原粮赋与人口母体）</text>
+  <rect x="208" y="102" width="334" height="236" rx="10" fill="#fef3c7" fill-opacity="0.55" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="442" y="236" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">华山以东大平原</text>
+  <text x="442" y="253" text-anchor="middle" font-size="10.5" fill="#b45309">（延续三千年的中原粮赋与人口母体）</text>
 
   <!-- 北纬 34.5° 水平准星线 与 东经 113.0° 垂直准星线 -->
   <line x1="40" y1="214" x2="544" y2="214" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4,4"/>
@@ -30,13 +30,13 @@
 
   <!-- 古北岳恒山（河北曲阳，置于上方居中偏右，不与泰山重叠） -->
   <polygon points="362,106 352,124 372,124" fill="#2563eb"/>
-  <text x="362" y="85" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">古北岳恒山 · 河北曲阳 (114.7°E)</text>
+  <text x="362" y="85" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">古北岳恒山 · 河北曲阳 (38.9°N, 114.7°E)</text>
   <text x="362" y="99" text-anchor="middle" font-size="9.8" fill="#1e3a8a">汉至明祭祀1600年，清顺治改山西浑源</text>
 
-  <!-- 东岳泰山（置于右侧偏下 y=156，彻底错开北岳） -->
-  <polygon points="486,158 475,178 497,178" fill="#047857"/>
-  <text x="486" y="151" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">东岳泰山 (117.1°E)</text>
-  <text x="486" y="192" text-anchor="middle" font-size="10" fill="#047857">华北平原东缘界碑</text>
+  <!-- 东岳泰山（置于右侧偏下 y=156，完全在虚线框内） -->
+  <polygon points="468,158 457,178 479,178" fill="#047857"/>
+  <text x="468" y="151" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">东岳泰山 (117.1°E, 36.3°N)</text>
+  <text x="468" y="192" text-anchor="middle" font-size="10" fill="#047857">华北平原东缘界碑</text>
 
   <!-- 中岳嵩山 + 洛阳（原点） -->
   <circle cx="336" cy="214" r="8" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
@@ -59,9 +59,15 @@
   <line x1="112" y1="214" x2="194" y2="214" stroke="#4f46e5" stroke-width="1.8"/>
   <text x="153" y="207" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#4338ca">← 120 km →</text>
 
-  <!-- 南岳衡山 -->
+  <!-- 汉代古南岳（江北安徽天柱山 30.7°N）-> 隋代南推衡山 (27.3°N) -->
+  <polygon points="436,272 428,286 444,286" fill="#d97706" opacity="0.7"/>
+  <text x="446" y="316" text-anchor="middle" font-size="9.5" fill="#92400e">汉古南岳·天柱山 (30.7°N 江北)</text>
+  <path d="M 424 282 Q 385 298 346 314" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#gRed)"/>
+
+  <!-- 南岳衡山（文字置于 x=208 红竖线与 x=330 三角之间，绝不压线） -->
   <polygon points="330,308 320,328 340,328" fill="#b45309"/>
-  <text x="312" y="323" text-anchor="end" font-size="12" font-weight="bold" fill="#92400e">南岳衡山 (112.7°E)</text>
+  <text x="268" y="313" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">南岳衡山 (27.3°N)</text>
+  <text x="268" y="327" text-anchor="middle" font-size="9.2" fill="#78350f">隋跨江南推 400km</text>
 
   <!-- ================= 分隔线 ================= -->
   <line x1="24" y1="384" x2="556" y2="384" stroke="#d1d5db" stroke-width="1.2"/>
