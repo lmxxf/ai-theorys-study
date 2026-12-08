@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <marker id="covArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b1a1a"/>
+    </marker>
+    <marker id="covArrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b6a18"/>
+    </marker>
+  </defs>
+
+  <!-- 旅行杂谈专属羊皮纸底色 -->
+  <rect width="800" height="600" fill="#f4ecd8"/>
+
+  <!-- 标题区 -->
+  <text x="400" y="50" text-anchor="middle" font-size="28.5" font-weight="bold" fill="#2b2b2b">从运城过黄河到「西岳华山」：商朝疆域与中原原点</text>
+  <text x="400" y="80" text-anchor="middle" font-size="16.5" fill="#555555">为什么商文明止步运城铜盐边界，而「西岳」把西安划在中原西墙之外？</text>
+  <line x1="70" y1="98" x2="730" y2="98" stroke="#aaa08a" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- 东半幅：华山以东 · 商代铜盐大网与三千年中原母体（金红暖底） -->
+  <rect x="370" y="122" width="372" height="378" rx="8" fill="#fff8e6" stroke="#c19a32" stroke-width="2.5"/>
+  <text x="556" y="152" text-anchor="middle" font-size="18" font-weight="bold" fill="#8b6a18">华山以东 · 延续三千年的「中原」母体</text>
+  <text x="556" y="174" text-anchor="middle" font-size="12.5" fill="#6b5b35">五岳原点：洛阳—中岳嵩山 (113.0°E, 34.5°N)</text>
+
+  <!-- 商文明三向动脉卡片 -->
+  <rect x="394" y="192" width="324" height="84" rx="6" fill="#f7ecec" stroke="#8b1a1a" stroke-width="1.8"/>
+  <text x="556" y="216" text-anchor="middle" font-size="15" font-weight="bold" fill="#8b1a1a">近年十大考古拼出的商帝国真实版图</text>
+  <text x="556" y="238" text-anchor="middle" font-size="12.5" fill="#333333">核心：郑州商城（金覆面）— 安阳殷墟（王陵围沟）</text>
+  <text x="556" y="258" text-anchor="middle" font-size="12.5" fill="#333333">东抵济南大辛庄与渤海煮盐 · 南插武汉盘龙城运江南铜</text>
+
+  <!-- 运城殷商西土卡片 -->
+  <rect x="394" y="290" width="324" height="84" rx="6" fill="#ffffff" stroke="#c19a32" stroke-width="1.8"/>
+  <text x="556" y="314" text-anchor="middle" font-size="15" font-weight="bold" fill="#8b6a18">西界终点站：山西运城「殷商西土」</text>
+  <text x="556" y="336" text-anchor="middle" font-size="11.8" fill="#333333">垣曲/东下冯商城 + 闻喜酒务头大墓，守中条山铜与解州盐</text>
+  <text x="556" y="356" text-anchor="middle" font-size="12" fill="#8b1a1a">拿完运城铜盐，商朝城址在黄河风陵渡戛然而止</text>
+
+  <!-- 五岳十字与粮赋基本盘卡片 -->
+  <rect x="394" y="388" width="324" height="88" rx="6" fill="#ffffff" stroke="#c19a32" stroke-width="1.8"/>
+  <text x="556" y="412" text-anchor="middle" font-size="15" font-weight="bold" fill="#2b2b2b">为什么汉唐定都长安，仍认华山做「西岳」？</text>
+  <text x="556" y="434" text-anchor="middle" font-size="12.5" fill="#333333">嵩山与华山同卡北纬 34.5°，衡山对齐东经 113°</text>
+  <text x="556" y="454" text-anchor="middle" font-size="12.5" fill="#333333">全国七成粮赋人口在大平原：洛阳称东都，长安称西京</text>
+
+  <!-- 中轴天堑：黄河风陵渡 90 度急拐 + 西岳华山绝壁 -->
+  <path d="M 344 120 L 344 498" fill="none" stroke="#7fa3c4" stroke-width="11" stroke-linecap="round" opacity="0.7"/>
+  <rect x="304" y="246" width="80" height="106" rx="6" fill="#8b1a1a"/>
+  <text x="344" y="274" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">风陵渡</text>
+  <text x="344" y="296" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffd966">西岳华山</text>
+  <text x="344" y="318" text-anchor="middle" font-size="11.5" fill="#f7ecec">潼关窄门</text>
+  <text x="344" y="338" text-anchor="middle" font-size="11" fill="#ffd966">中原西墙</text>
+
+  <!-- 西半幅：华山以西 · 西安关中高地（冷蓝底） -->
+  <rect x="58" y="122" width="236" height="378" rx="8" fill="#eef3f7" stroke="#2b5a8b" stroke-width="2.5"/>
+  <text x="176" y="152" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#2b5a8b">西岳墙外 · 关中突袭高地</text>
+  <text x="176" y="174" text-anchor="middle" font-size="12.5" fill="#3a6b9c">西安在西岳华山以西 120 公里</text>
+
+  <rect x="76" y="196" width="200" height="82" rx="6" fill="#ffffff" stroke="#7fa3c4" stroke-width="1.5"/>
+  <text x="176" y="220" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#2b5a8b">商代城址图上的「纯白区」</text>
+  <text x="176" y="242" text-anchor="middle" font-size="12" fill="#444444">西安关中无商王朝直辖夯土城</text>
+  <text x="176" y="261" text-anchor="middle" font-size="12" fill="#444444">西端宝鸡周原孕育先周「周方」</text>
+
+  <rect x="76" y="294" width="200" height="90" rx="6" fill="#ffffff" stroke="#2b5a8b" stroke-width="1.5"/>
+  <text x="176" y="318" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#8b1a1a">海拔 400–500m 单向防盗门</text>
+  <text x="176" y="340" text-anchor="middle" font-size="11.5" fill="#444444">开门俯冲 50m 平原（高屋建瓴）</text>
+  <text x="176" y="359" text-anchor="middle" font-size="11.5" fill="#444444">战败退关回血，门外联军啃不动</text>
+
+  <rect x="76" y="400" width="200" height="76" rx="6" fill="#f7ecec" stroke="#8b1a1a" stroke-width="1.5"/>
+  <text x="176" y="424" text-anchor="middle" font-size="14" font-weight="bold" fill="#8b1a1a">四度出关吞并中原握修史权</text>
+  <text x="176" y="445" text-anchor="middle" font-size="12" fill="#333333">周灭商 → 秦灭六国</text>
+  <text x="176" y="463" text-anchor="middle" font-size="12" fill="#333333">汉定三秦 → 西魏北周隋唐</text>
+
+  <!-- 俯冲箭头（从西向东越过华山防盗门） -->
+  <path d="M 278 390 Q 344 362 390 388" fill="none" stroke="#8b1a1a" stroke-width="3.5" marker-end="url(#covArrRed)"/>
+
+  <!-- 底部金句与期号 -->
+  <text x="400" y="546" text-anchor="middle" font-size="19" font-weight="bold" fill="#2b2b2b">打天下靠西岳墙外的高地俯冲，坐天下终归华山以东的中原底盘</text>
+  <text x="400" y="582" text-anchor="middle" font-size="14" fill="#888888" font-style="italic">No.397</text>
+</svg>
