@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 462" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <!-- 纯白底适配手机竖屏 -->
+  <rect width="580" height="462" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="290" y="26" text-anchor="middle" font-size="16.2" font-weight="bold" fill="#111827">电脑「字体下拉框」背后的两千年读写载体省力演化</text>
+  <text x="290" y="45" text-anchor="middle" font-size="11.2" fill="#4b5563">隶书、楷体、宋体并非文人画出来的花体，而是每一次读写载体升级逼出的效率工具</text>
+
+  <!-- 第 1 站：竹木简牍 → 隶书 -->
+  <rect x="18" y="60" width="544" height="86" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- 左侧几何示意：窄竹简 + 圆弧掰直 -->
+  <rect x="30" y="70" width="24" height="66" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <line x1="30" y1="82" x2="54" y2="82" stroke="#d97706" stroke-width="0.8"/>
+  <line x1="30" y1="124" x2="54" y2="124" stroke="#d97706" stroke-width="0.8"/>
+  <!-- 篆书圆弧 -->
+  <path d="M 68 112 C 68 82, 98 82, 98 112" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="83" y="130" text-anchor="middle" font-size="9.5" fill="#64748b">篆书圆弧</text>
+  <!-- 箭头 -->
+  <path d="M 106 98 L 122 98" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="122,94 129,98 122,102" fill="#475569"/>
+  <!-- 隶书扁平方折 -->
+  <path d="M 136 90 L 178 90 M 142 90 L 142 114 L 174 114" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linecap="square"/>
+  <text x="157" y="130" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b45309">隶书扁平方折</text>
+  <!-- 右侧说明 -->
+  <text x="198" y="83" font-size="12.6" font-weight="bold" fill="#1e293b">① 战国秦汉 · 竹木简牍 →「隶书」</text>
+  <text x="198" y="103" font-size="10.8" fill="#334155">在窄长竹简上画小篆圆弧极慢；基层书佐刀笔吏为应付</text>
+  <text x="198" y="120" font-size="10.8" fill="#334155">海量行政公文，把圆转弧线掰直成扁平方折，大幅提速。</text>
+
+  <!-- 第 2 站：纸张毛笔 → 楷书 -->
+  <rect x="18" y="156" width="544" height="86" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- 左侧几何示意：蚕头燕尾 → 利落平直收笔 -->
+  <!-- 隶书蚕头燕尾笔画 -->
+  <path d="M 34 184 C 30 184, 30 191, 37 190 L 76 188 L 92 179 L 86 193 Z" fill="#94a3b8"/>
+  <text x="62" y="224" text-anchor="middle" font-size="9.5" fill="#64748b">挑蚕头燕尾</text>
+  <path d="M 98 190 L 114 190" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="114,186 121,190 114,194" fill="#475569"/>
+  <!-- 楷书平直顿收笔画 -->
+  <rect x="128" y="186" width="48" height="5.5" rx="2" fill="#1d4ed8"/>
+  <rect x="150" y="172" width="5.5" height="36" rx="2" fill="#1d4ed8"/>
+  <text x="152" y="224" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1d4ed8">楷书去燕尾</text>
+  <!-- 右侧说明 -->
+  <text x="198" y="179" font-size="12.6" font-weight="bold" fill="#1e293b">② 汉末魏晋隋唐 · 纸张普及 →「楷体」</text>
+  <text x="198" y="199" font-size="10.8" fill="#334155">宽幅纸张取代窄竹简后，日常连续手写嫌汉隶一笔一顿</text>
+  <text x="198" y="216" font-size="10.8" fill="#334155">挑“蚕头燕尾”过于累赘，砍掉装饰波磔演变为利落楷书。</text>
+
+  <!-- 第 3 站：雕版木纹 → 宋体 -->
+  <rect x="18" y="252" width="544" height="96" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <!-- 左侧几何示意：横向木纹雕版 + 横细竖粗三角顿角 -->
+  <rect x="27" y="264" width="158" height="72" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <!-- 水平木纤维纹理线 -->
+  <line x1="31" y1="274" x2="181" y2="274" stroke="#fcd34d" stroke-width="1"/>
+  <line x1="31" y1="286" x2="181" y2="286" stroke="#fcd34d" stroke-width="1"/>
+  <line x1="31" y1="298" x2="181" y2="298" stroke="#fcd34d" stroke-width="1"/>
+  <line x1="31" y1="310" x2="181" y2="310" stroke="#fcd34d" stroke-width="1"/>
+  <line x1="31" y1="322" x2="181" y2="322" stroke="#fcd34d" stroke-width="1"/>
+  <!-- 宋体几何结构：顺横木纹极细横画 + 右端三角防崩顿角 + 逆竖木纹粗竖画 -->
+  <line x1="48" y1="286" x2="156" y2="286" stroke="#991b1b" stroke-width="2.0"/>
+  <polygon points="150,286 158,278 163,286" fill="#991b1b"/>
+  <rect x="97" y="270" width="10" height="46" fill="#991b1b"/>
+  <text x="106" y="330" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#991b1b">顺横纹刻细+顿角 · 逆竖纹留粗</text>
+  <!-- 右侧说明 -->
+  <text x="198" y="275" font-size="12.6" font-weight="bold" fill="#92400e">③ 两宋至明 · 梨枣木雕版印刷 →「宋体」</text>
+  <text x="198" y="295" font-size="10.8" fill="#78350f">刻刀顺水平木纹刻横画极省力（末端顿出小三角防木丝</text>
+  <text x="198" y="312" font-size="10.8" fill="#78350f">崩裂），垂直切断木纹刻竖画必须留粗防刷墨折断——</text>
+  <text x="198" y="329" font-size="10.8" font-weight="bold" fill="#991b1b">纯正的刻刀力学工程产物，今天却与「幼圆」并列。</text>
+
+  <!-- 第 4 站：大模型 → 数字翰林院 -->
+  <rect x="18" y="358" width="544" height="90" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <!-- 左侧几何示意：3个因果判断节点 → AI整理成文 -->
+  <circle cx="48" cy="382" r="6" fill="#1d4ed8"/>
+  <circle cx="48" cy="403" r="6" fill="#1d4ed8"/>
+  <circle cx="48" cy="424" r="6" fill="#1d4ed8"/>
+  <line x1="54" y1="382" x2="96" y2="401" stroke="#3b82f6" stroke-width="1.4"/>
+  <line x1="54" y1="403" x2="96" y2="403" stroke="#3b82f6" stroke-width="1.4"/>
+  <line x1="54" y1="424" x2="96" y2="405" stroke="#3b82f6" stroke-width="1.4"/>
+  <rect x="96" y="388" width="38" height="30" rx="4" fill="#2563eb"/>
+  <text x="115" y="407" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">AI</text>
+  <line x1="134" y1="403" x2="150" y2="403" stroke="#1e40af" stroke-width="1.6"/>
+  <rect x="150" y="378" width="30" height="48" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="1.4"/>
+  <line x1="156" y1="388" x2="174" y2="388" stroke="#1e40af" stroke-width="1.5"/>
+  <line x1="156" y1="398" x2="174" y2="398" stroke="#60a5fa" stroke-width="1.5"/>
+  <line x1="156" y1="408" x2="174" y2="408" stroke="#60a5fa" stroke-width="1.5"/>
+  <line x1="156" y1="418" x2="170" y2="418" stroke="#60a5fa" stroke-width="1.5"/>
+  <!-- 右侧说明 -->
+  <text x="198" y="381" font-size="12.6" font-weight="bold" fill="#1e40af">④ 2026 年 · 大模型协作 → 普通人的「数字翰林院」</text>
+  <text x="198" y="401" font-size="10.8" fill="#1e3a8a">人定因果方向与验收，把翻典籍、排单线程段落的苦力</text>
+  <text x="198" y="418" font-size="10.8" fill="#1e3a8a">交给硅基工具——昔日帝王与高层配专职大秘的特权普及，</text>
+  <text x="198" y="435" font-size="10.8" font-weight="bold" fill="#991b1b">旧时代人肉笔杆子却搬出「认知外包」大帽子吓唬普通人。</text>
+</svg>
