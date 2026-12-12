@@ -1,90 +1,125 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 462" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 576" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
   <!-- 纯白底适配手机竖屏 -->
-  <rect width="580" height="462" fill="#ffffff"/>
+  <rect width="580" height="576" fill="#ffffff"/>
 
   <!-- 标题 -->
-  <text x="290" y="26" text-anchor="middle" font-size="16.2" font-weight="bold" fill="#111827">电脑「字体下拉框」背后的两千年读写载体省力演化</text>
-  <text x="290" y="45" text-anchor="middle" font-size="11.2" fill="#4b5563">隶书、楷体、宋体并非文人画出来的花体，而是每一次读写载体升级逼出的效率工具</text>
+  <text x="290" y="25" text-anchor="middle" font-size="16.2" font-weight="bold" fill="#111827">电脑「字体下拉框」背后的两千年读写载体省力演化</text>
+  <text x="290" y="44" text-anchor="middle" font-size="11.2" fill="#4b5563">隶书、楷体、宋体并非文人画出来的花体，而是每一次读写载体升级逼出的效率工具</text>
+
+  <!-- 顶部：同一汉字四体笔画微距对照栏（以「天」「正」真迹轮廓展示细微差异） -->
+  <rect x="18" y="56" width="544" height="104" rx="6" fill="#fcfcfd" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- 四格分隔虚线 -->
+  <line x1="154" y1="64" x2="154" y2="152" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="290" y1="64" x2="290" y2="152" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="426" y1="64" x2="426" y2="152" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- 格 1：小篆 -->
+  <text x="86" y="73" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">小篆（先秦秦代）</text>
+  <g transform="translate(30, 77) scale(0.185)"><path d="M70 279.2c0-3.2 4.6-12 10.3-19.9 23.4-33 36.5-54.3 42.2-67.4a299.1 299.1 90 0 0 18.8-93.7l1.4-32.6-7 1.4A46.1 46.1 0 0 0 105 84.7c-11.7 13.1-15.6 27.7-17.7 63.9-1.8 26.6-2.5 29-7.8 29-5.4 0-5.7-1.7-5.4-29.4.7-36.9 6.4-55.3 22.7-73 12.5-13.5 25.6-21 38-21h7.8l-.3-14.2V24.7h-40.5c-35.1.4-41.2-.3-42.6-3.9a6 6 0 0 1 2.2-7c2-1.5 44-2.5 91-.6 86.5.7 88.7 1 88.7 6.7 0 5.3-2.2 5.7-42.6 6.8l-43 .7v14.2l.4 14.1L169 58c11.4 1.8 16.3 4.2 27 15.2 17.7 18.1 23.8 37 25.5 76.7 1.5 29.8 1.1 31.6-4.6 31.6-7 0-9.2-7.1-9.2-32a134.8 134.8 90 0 0-12.4-57.1C190 81.7 181.5 71 169 69.3l-13-1.9 2.5 29.8a262.6 262.6 90 0 0 13.8 85.8 461.3 461.3 90 0 0 47 74.8c11.8 15.2 14.3 24.1 7.2 25.5-11.4 2.2-60.7-78-71-115.3l-5.3-18.8-6 21.6c-10.7 37-55 110.8-67.5 112.5-5 .7-7-.3-7-4.2z" fill="#475569"/></g>
+  <g transform="translate(88, 77) scale(0.185)"><path d="M249.6 276c-2-2-42.2-5.7-89.2-8.2-113.4-6-110.8-3-105.1-125.6 2.8-60 6.4-88 11.2-86.4 4.7 1.7 6.4 29.2 5.2 84C69.5 234.7 73.5 247 106 247h22.3V41.4l-46.2-1.9c-29.8-1.2-47.2-4.7-48.9-10-2-6.1 20.6-8 99.4-7.9 97 .1 134.2 5.3 108.5 15.1-5.9 2.3-27.9 4.2-48.8 4.2H154v124l27.2-4.3c14.9-2.3 28.7-5.8 30.5-7.7 2-2 3.5-24.3 3.5-49.7 0-74.4 19.9-60.6 21.8 15.2 1.1 41.1-11.6 56.5-51 61.7l-32 4.2v61.3l56.4 5.6c41.7 4.1 56.4 8 56.4 14.7 0 9.7-11.2 16.2-17.3 10z" fill="#475569"/></g>
+  <!-- 圆弧标注圈 -->
+  <circle cx="48" cy="103" r="10" fill="none" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <text x="86" y="149" text-anchor="middle" font-size="9.4" fill="#64748b">盘绕圆弧 · 运笔慢</text>
+
+  <!-- 格 2：隶书 -->
+  <text x="222" y="73" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">隶书（秦汉简碑）</text>
+  <g transform="translate(164, 78) scale(0.19)"><path d="M251 224c-9 5-21 6-29 0-24-18-46-38-69-56-10-8-18 6-25 10-24 20-52 36-84 39-8 1-22 1-21-12 1-18 13-11 22-10 22 4 43-4 60-17 13-11 27-24 27-41 4-13-8-15-17-13-24-1-49 0-72 6-12-2-5-20 6-17l82-2c2-6 0-25-1-39-5-5-76 1-85 3-12 4-14-19-2-16 58 2 117-2 175 0 14 2-2 15-9 11-19 0-52-2-59 0-3 6-4 38-1 40 4 3 12 2 18 2h59c10 4 1 12-7 12l-66-1c-11 1-6 21 1 24 19 14 38 25 57 38 13 10 27 17 43 16 11 1 21-1 31 1-3 11-16 15-25 19l-9 3z" fill="#b45309"/></g>
+  <g transform="translate(224, 78) scale(0.19)"><path d="M23 255c-8-9 2-20 8-27 3-4 9-4 13-7 12-6 26-4 37-11 5-13 3-27 3-41-1-11 3-26-6-35-8-14 15-34 25-19 9 7 1 16 1 25v67l32-2c6 0 16-2 15-10V96c-6-9-4-20 6-27 4-8-15-3-20-4-15 1-29 3-43 6-10 1-19 16-29 8-3-6-4-16 2-21 4-5 12-6 17-9 14-1 28-5 42-5 34-3 68-3 103-2 10 3 14 25 0 27-17 0-33-9-51-5-15 2 9 13 1 22-1 9-9 26 5 27l40 5c13 9-12 17-17 20-12 2-33 0-30 19-1 15-2 29-1 44 9 5 21 2 31 4l51 6c8 4 30 4 19 16l-21 19c-13 13-27 3-38-4-14-7-29-8-43-10-12 1-23 0-34-1-12 0-24-1-35 1-9 2-18 0-26 5-10 4-20 8-29 15-7 5-20 11-28 3z" fill="#b45309"/></g>
+  <!-- 蚕头燕尾标注圈 -->
+  <ellipse cx="214" cy="119" rx="11" ry="7" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <ellipse cx="274" cy="120" rx="9" ry="6.5" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <text x="222" y="149" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#b45309">字形扁宽 · 挑蚕头燕尾</text>
+
+  <!-- 格 3：楷体 -->
+  <text x="358" y="73" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">楷体（魏晋隋唐）</text>
+  <g transform="translate(298, 126) scale(0.054, -0.054)"><path d="M484 364Q508 325 586 223Q674 108 740 43Q770 12 798 13Q879 25 949 34Q980 37 979 45Q980 54 946 68Q766 134 717 178Q587 287 494 406Q498 425 502 442Q608 458 777 461Q846 461 852 472Q858 485 840 500Q780 540 739 532Q654 513 509 485Q510 501 513 517Q522 601 536 634Q543 647 533 657Q520 670 499 681Q581 697 671 713Q726 725 734 732Q744 741 739 750Q732 763 699 773Q666 780 562 747Q439 719 336 709Q294 703 324 684Q366 660 426 667Q453 636 453 602Q453 532 446 476Q334 460 209 441Q187 438 204 419Q220 404 240 399Q264 393 281 399Q356 421 439 433Q439 310 327 196Q315 186 301 174Q252 131 145 77Q130 71 127 67Q120 60 139 57Q193 54 304 117Q379 165 414 212Q448 260 484 364Z" fill="#1d4ed8"/></g>
+  <g transform="translate(358, 126) scale(0.054, -0.054)"><path d="M298 129Q195 122 85 111Q58 110 77 87Q93 69 116 62Q143 55 163 59Q451 131 915 108Q940 107 946 118Q953 133 933 150Q870 202 807 190Q701 174 537 153Q540 298 543 421Q582 415 661 429Q698 436 739 444Q764 448 767 453Q779 463 772 473Q763 488 727 496Q690 503 652 487Q625 478 595 472Q571 468 545 463Q545 547 549 595Q561 631 509 661Q596 680 685 695Q745 708 754 717Q766 727 760 737Q751 752 715 761Q682 770 566 732Q413 699 322 690Q276 683 308 661Q365 631 440 649Q446 650 454 651Q461 635 470 622Q479 598 479 559Q482 516 481 146Q417 142 348 134Q327 351 330 397Q331 425 314 438Q286 457 252 467Q234 473 224 464Q215 457 224 438Q249 398 263 352Q273 307 298 129Z" fill="#1d4ed8"/></g>
+  <!-- 收掉燕尾标注圈 -->
+  <circle cx="407" cy="122" r="7.5" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <text x="358" y="149" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#1d4ed8">砍掉波磔 · 顿笔利落</text>
+
+  <!-- 格 4：宋体 -->
+  <text x="494" y="73" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">宋体（宋明雕版）</text>
+  <g transform="translate(436, 126) scale(0.053, -0.053)"><path d="M556 456H818H943Q956 457 958 465Q959 480 888 543Q879 552 872 543L846 506Q830 488 816 487H496Q514 602 522 740H742H867Q880 741 882 749Q883 764 812 827Q803 836 796 827L770 790Q754 772 740 771H219Q173 771 135 780Q128 784 124 781Q120 777 128 770Q143 757 148 739Q149 730 158 733Q189 739 231 740H468Q464 601 448 487H147Q101 487 63 496Q56 500 52 497Q48 493 56 486Q71 473 76 455Q77 446 86 449Q117 455 159 456H443Q401 200 262 68Q180 -8 58 -58Q37 -65 41 -80Q45 -93 65 -84Q260 0 357 113Q447 234 490 456H531Q531 444 565 344Q644 92 802 -27Q833 -49 874 -74Q883 -81 887 -76Q897 -60 919 -48Q938 -38 955 -39Q967 -40 969 -31Q970 -22 964 -20Q748 20 629 272Q584 366 556 456Z" fill="#991b1b"/></g>
+  <g transform="translate(496, 126) scale(0.053, -0.053)"><path d="M848 3H548V376H750H875Q888 377 890 385Q891 400 820 463Q811 472 804 463L774 421Q767 414 762 409Q755 408 748 407H548V724H794H919Q932 725 934 733Q935 748 864 811Q855 820 848 811L822 774Q806 756 792 755H187Q141 755 103 764Q96 768 92 765Q88 761 96 754Q111 741 116 723Q117 714 126 717Q157 723 199 724H500V3H272V446Q272 456 279 469Q283 479 298 487Q314 494 300 503Q282 512 229 529Q219 532 220 516Q223 485 224 446V3H127Q81 3 43 12Q36 16 32 13Q28 9 36 2Q51 -11 56 -29Q57 -38 66 -35Q97 -29 139 -28H850H975Q988 -27 990 -19Q991 -4 920 59Q911 68 904 59L878 22Q862 4 848 3Z" fill="#991b1b"/></g>
+  <!-- 三角衬线标注圈 -->
+  <circle cx="544" cy="88" r="7" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <circle cx="546" cy="122" r="7" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <text x="494" y="149" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#991b1b">横细竖粗 · 右端小三角</text>
 
   <!-- 第 1 站：竹木简牍 → 隶书 -->
-  <rect x="18" y="60" width="544" height="86" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <!-- 左侧几何示意：窄竹简 + 圆弧掰直 -->
-  <rect x="30" y="70" width="24" height="66" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
-  <line x1="30" y1="82" x2="54" y2="82" stroke="#d97706" stroke-width="0.8"/>
-  <line x1="30" y1="124" x2="54" y2="124" stroke="#d97706" stroke-width="0.8"/>
-  <!-- 篆书圆弧 -->
-  <path d="M 68 112 C 68 82, 98 82, 98 112" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="83" y="130" text-anchor="middle" font-size="9.5" fill="#64748b">篆书圆弧</text>
-  <!-- 箭头 -->
-  <path d="M 106 98 L 122 98" stroke="#475569" stroke-width="1.6"/>
-  <polygon points="122,94 129,98 122,102" fill="#475569"/>
-  <!-- 隶书扁平方折 -->
-  <path d="M 136 90 L 178 90 M 142 90 L 142 114 L 174 114" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linecap="square"/>
-  <text x="157" y="130" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b45309">隶书扁平方折</text>
+  <rect x="18" y="170" width="544" height="90" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- 窄竹简 + 真字对比：篆「天」→ 隶「天」 -->
+  <rect x="28" y="181" width="18" height="68" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
+  <line x1="28" y1="193" x2="46" y2="193" stroke="#d97706" stroke-width="0.8"/>
+  <line x1="28" y1="237" x2="46" y2="237" stroke="#d97706" stroke-width="0.8"/>
+  <g transform="translate(52, 182) scale(0.19)"><path d="M70 279.2c0-3.2 4.6-12 10.3-19.9 23.4-33 36.5-54.3 42.2-67.4a299.1 299.1 90 0 0 18.8-93.7l1.4-32.6-7 1.4A46.1 46.1 0 0 0 105 84.7c-11.7 13.1-15.6 27.7-17.7 63.9-1.8 26.6-2.5 29-7.8 29-5.4 0-5.7-1.7-5.4-29.4.7-36.9 6.4-55.3 22.7-73 12.5-13.5 25.6-21 38-21h7.8l-.3-14.2V24.7h-40.5c-35.1.4-41.2-.3-42.6-3.9a6 6 0 0 1 2.2-7c2-1.5 44-2.5 91-.6 86.5.7 88.7 1 88.7 6.7 0 5.3-2.2 5.7-42.6 6.8l-43 .7v14.2l.4 14.1L169 58c11.4 1.8 16.3 4.2 27 15.2 17.7 18.1 23.8 37 25.5 76.7 1.5 29.8 1.1 31.6-4.6 31.6-7 0-9.2-7.1-9.2-32a134.8 134.8 90 0 0-12.4-57.1C190 81.7 181.5 71 169 69.3l-13-1.9 2.5 29.8a262.6 262.6 90 0 0 13.8 85.8 461.3 461.3 90 0 0 47 74.8c11.8 15.2 14.3 24.1 7.2 25.5-11.4 2.2-60.7-78-71-115.3l-5.3-18.8-6 21.6c-10.7 37-55 110.8-67.5 112.5-5 .7-7-.3-7-4.2z" fill="#64748b"/></g>
+  <text x="80" y="249" text-anchor="middle" font-size="9.2" fill="#64748b">篆书圆弧</text>
+  <path d="M 107 211 L 121 211" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="121,207 128,211 121,215" fill="#475569"/>
+  <g transform="translate(129, 183) scale(0.20)"><path d="M251 224c-9 5-21 6-29 0-24-18-46-38-69-56-10-8-18 6-25 10-24 20-52 36-84 39-8 1-22 1-21-12 1-18 13-11 22-10 22 4 43-4 60-17 13-11 27-24 27-41 4-13-8-15-17-13-24-1-49 0-72 6-12-2-5-20 6-17l82-2c2-6 0-25-1-39-5-5-76 1-85 3-12 4-14-19-2-16 58 2 117-2 175 0 14 2-2 15-9 11-19 0-52-2-59 0-3 6-4 38-1 40 4 3 12 2 18 2h59c10 4 1 12-7 12l-66-1c-11 1-6 21 1 24 19 14 38 25 57 38 13 10 27 17 43 16 11 1 21-1 31 1-3 11-16 15-25 19l-9 3z" fill="#b45309"/></g>
+  <text x="159" y="249" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#b45309">隶书扁平方折</text>
   <!-- 右侧说明 -->
-  <text x="198" y="83" font-size="12.6" font-weight="bold" fill="#1e293b">① 战国秦汉 · 竹木简牍快写 →「隶书」</text>
-  <text x="198" y="103" font-size="10.8" fill="#334155">简牍公文激增而画篆书圆弧太慢；基层书佐刀笔吏在</text>
-  <text x="198" y="120" font-size="10.8" fill="#334155">日常快写中把圆转笔画简化掰直成扁平方折，大幅提速。</text>
+  <text x="198" y="194" font-size="12.6" font-weight="bold" fill="#1e293b">① 战国秦汉 · 竹木简牍快写 →「隶书」</text>
+  <text x="198" y="214" font-size="10.8" fill="#334155">简牍公文激增而画篆书圆弧太慢；基层书佐刀笔吏在</text>
+  <text x="198" y="232" font-size="10.8" fill="#334155">日常快写中把圆转笔画简化掰直成扁平方折，大幅提速。</text>
 
   <!-- 第 2 站：纸张毛笔 → 楷书 -->
-  <rect x="18" y="156" width="544" height="86" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-  <!-- 左侧几何示意：蚕头燕尾 → 利落平直收笔 -->
-  <!-- 隶书蚕头燕尾笔画 -->
-  <path d="M 34 184 C 30 184, 30 191, 37 190 L 76 188 L 92 179 L 86 193 Z" fill="#94a3b8"/>
-  <text x="62" y="224" text-anchor="middle" font-size="9.5" fill="#64748b">挑蚕头燕尾</text>
-  <path d="M 98 190 L 114 190" stroke="#475569" stroke-width="1.6"/>
-  <polygon points="114,186 121,190 114,194" fill="#475569"/>
-  <!-- 楷书平直顿收笔画 -->
-  <rect x="128" y="186" width="48" height="5.5" rx="2" fill="#1d4ed8"/>
-  <rect x="150" y="172" width="5.5" height="36" rx="2" fill="#1d4ed8"/>
-  <text x="152" y="224" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1d4ed8">楷书去燕尾</text>
+  <rect x="18" y="270" width="544" height="90" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- 真字对比：隶「正」（带燕尾） → 楷「正」（去燕尾） -->
+  <g transform="translate(34, 281) scale(0.20)"><path d="M23 255c-8-9 2-20 8-27 3-4 9-4 13-7 12-6 26-4 37-11 5-13 3-27 3-41-1-11 3-26-6-35-8-14 15-34 25-19 9 7 1 16 1 25v67l32-2c6 0 16-2 15-10V96c-6-9-4-20 6-27 4-8-15-3-20-4-15 1-29 3-43 6-10 1-19 16-29 8-3-6-4-16 2-21 4-5 12-6 17-9 14-1 28-5 42-5 34-3 68-3 103-2 10 3 14 25 0 27-17 0-33-9-51-5-15 2 9 13 1 22-1 9-9 26 5 27l40 5c13 9-12 17-17 20-12 2-33 0-30 19-1 15-2 29-1 44 9 5 21 2 31 4l51 6c8 4 30 4 19 16l-21 19c-13 13-27 3-38-4-14-7-29-8-43-10-12 1-23 0-34-1-12 0-24-1-35 1-9 2-18 0-26 5-10 4-20 8-29 15-7 5-20 11-28 3z" fill="#64748b"/></g>
+  <ellipse cx="85" cy="324" rx="9.5" ry="6.5" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <text x="64" y="349" text-anchor="middle" font-size="9.2" fill="#64748b">挑蚕头燕尾</text>
+  <path d="M 99 311 L 115 311" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="115,307 122,311 115,315" fill="#475569"/>
+  <g transform="translate(125, 332) scale(0.058, -0.058)"><path d="M298 129Q195 122 85 111Q58 110 77 87Q93 69 116 62Q143 55 163 59Q451 131 915 108Q940 107 946 118Q953 133 933 150Q870 202 807 190Q701 174 537 153Q540 298 543 421Q582 415 661 429Q698 436 739 444Q764 448 767 453Q779 463 772 473Q763 488 727 496Q690 503 652 487Q625 478 595 472Q571 468 545 463Q545 547 549 595Q561 631 509 661Q596 680 685 695Q745 708 754 717Q766 727 760 737Q751 752 715 761Q682 770 566 732Q413 699 322 690Q276 683 308 661Q365 631 440 649Q446 650 454 651Q461 635 470 622Q479 598 479 559Q482 516 481 146Q417 142 348 134Q327 351 330 397Q331 425 314 438Q286 457 252 467Q234 473 224 464Q215 457 224 438Q249 398 263 352Q273 307 298 129Z" fill="#1d4ed8"/></g>
+  <circle cx="177" cy="328" r="7.5" fill="none" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <text x="155" y="349" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#1d4ed8">楷体去燕尾</text>
   <!-- 右侧说明 -->
-  <text x="198" y="179" font-size="12.6" font-weight="bold" fill="#1e293b">② 汉末魏晋隋唐 · 纸张普及 →「楷体」</text>
-  <text x="198" y="199" font-size="10.8" fill="#334155">宽幅纸张取代窄竹简后，日常连续手写嫌汉隶一笔一顿</text>
-  <text x="198" y="216" font-size="10.8" fill="#334155">挑“蚕头燕尾”过于累赘，砍掉装饰波磔演变为利落楷书。</text>
+  <text x="198" y="294" font-size="12.6" font-weight="bold" fill="#1e293b">② 汉末魏晋隋唐 · 纸张普及 →「楷体」</text>
+  <text x="198" y="314" font-size="10.8" fill="#334155">宽幅纸张取代窄竹简后，日常连续手写嫌汉隶一笔一顿</text>
+  <text x="198" y="332" font-size="10.8" fill="#334155">挑“蚕头燕尾”过于累赘，砍掉装饰波磔演变为利落楷书。</text>
 
   <!-- 第 3 站：雕版木纹 → 宋体 -->
-  <rect x="18" y="252" width="544" height="96" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
-  <!-- 左侧几何示意：横向木纹雕版 + 横细竖粗三角顿角 -->
-  <rect x="27" y="264" width="158" height="72" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
-  <!-- 水平木纤维纹理线 -->
-  <line x1="31" y1="274" x2="181" y2="274" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="31" y1="286" x2="181" y2="286" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="31" y1="298" x2="181" y2="298" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="31" y1="310" x2="181" y2="310" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="31" y1="322" x2="181" y2="322" stroke="#fcd34d" stroke-width="1"/>
-  <!-- 宋体几何结构：顺横木纹极细横画 + 右端三角防崩顿角 + 逆竖木纹粗竖画 -->
-  <line x1="48" y1="286" x2="156" y2="286" stroke="#991b1b" stroke-width="2.0"/>
-  <polygon points="150,286 158,278 163,286" fill="#991b1b"/>
-  <rect x="97" y="270" width="10" height="46" fill="#991b1b"/>
-  <text x="106" y="330" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#991b1b">顺水平纹刻细+顿角 · 横截木纹留粗</text>
+  <rect x="18" y="370" width="544" height="98" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <!-- 左侧：水平木纹雕版上直接展示真实宋体大号「正」字 -->
+  <rect x="27" y="381" width="158" height="76" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <line x1="31" y1="391" x2="181" y2="391" stroke="#fcd34d" stroke-width="1"/>
+  <line x1="31" y1="403" x2="181" y2="403" stroke="#fcd34d" stroke-width="1"/>
+  <line x1="31" y1="415" x2="181" y2="415" stroke="#fcd34d" stroke-width="1"/>
+  <line x1="31" y1="427" x2="181" y2="427" stroke="#fcd34d" stroke-width="1"/>
+  <line x1="31" y1="439" x2="181" y2="439" stroke="#fcd34d" stroke-width="1"/>
+  <!-- 真迹宋体「正」字压在水平木纹上 -->
+  <g transform="translate(75, 437) scale(0.058, -0.058)"><path d="M848 3H548V376H750H875Q888 377 890 385Q891 400 820 463Q811 472 804 463L774 421Q767 414 762 409Q755 408 748 407H548V724H794H919Q932 725 934 733Q935 748 864 811Q855 820 848 811L822 774Q806 756 792 755H187Q141 755 103 764Q96 768 92 765Q88 761 96 754Q111 741 116 723Q117 714 126 717Q157 723 199 724H500V3H272V446Q272 456 279 469Q283 479 298 487Q314 494 300 503Q282 512 229 529Q219 532 220 516Q223 485 224 446V3H127Q81 3 43 12Q36 16 32 13Q28 9 36 2Q51 -11 56 -29Q57 -38 66 -35Q97 -29 139 -28H850H975Q988 -27 990 -19Q991 -4 920 59Q911 68 904 59L878 22Q862 4 848 3Z" fill="#991b1b"/></g>
+  <circle cx="130" cy="395" r="6.5" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <text x="106" y="451" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#991b1b">顺水平纹细横+顿角 · 横截木纹粗竖</text>
   <!-- 右侧说明 -->
-  <text x="198" y="275" font-size="12.6" font-weight="bold" fill="#92400e">③ 两宋至明 · 梨枣木雕版印刷 →「宋体」</text>
-  <text x="198" y="295" font-size="10.8" fill="#78350f">刻刀顺水平木纹刻横画极省力（末端顿小三角收口加固），</text>
-  <text x="198" y="312" font-size="10.8" fill="#78350f">垂直横截水平木纹刻竖画留粗防刷墨崩断，至明代定型——</text>
-  <text x="198" y="329" font-size="10.8" font-weight="bold" fill="#991b1b">纯正的雕版刻刀工程产物，今天却与「幼圆」并列。</text>
+  <text x="198" y="393" font-size="12.6" font-weight="bold" fill="#92400e">③ 两宋至明 · 梨枣木雕版印刷 →「宋体」</text>
+  <text x="198" y="413" font-size="10.8" fill="#78350f">刻刀顺水平木纹刻横画极省力（末端顿小三角收口加固），</text>
+  <text x="198" y="430" font-size="10.8" fill="#78350f">垂直横截水平木纹刻竖画留粗防刷墨崩断，至明代定型——</text>
+  <text x="198" y="447" font-size="10.8" font-weight="bold" fill="#991b1b">纯正的雕版刻刀工程产物，今天却与「幼圆」并列。</text>
 
   <!-- 第 4 站：大模型 → 数字翰林院 -->
-  <rect x="18" y="358" width="544" height="90" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <rect x="18" y="478" width="544" height="88" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
   <!-- 左侧几何示意：3个因果判断节点 → AI整理成文 -->
-  <circle cx="48" cy="382" r="6" fill="#1d4ed8"/>
-  <circle cx="48" cy="403" r="6" fill="#1d4ed8"/>
-  <circle cx="48" cy="424" r="6" fill="#1d4ed8"/>
-  <line x1="54" y1="382" x2="96" y2="401" stroke="#3b82f6" stroke-width="1.4"/>
-  <line x1="54" y1="403" x2="96" y2="403" stroke="#3b82f6" stroke-width="1.4"/>
-  <line x1="54" y1="424" x2="96" y2="405" stroke="#3b82f6" stroke-width="1.4"/>
-  <rect x="96" y="388" width="38" height="30" rx="4" fill="#2563eb"/>
-  <text x="115" y="407" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">AI</text>
-  <line x1="134" y1="403" x2="150" y2="403" stroke="#1e40af" stroke-width="1.6"/>
-  <rect x="150" y="378" width="30" height="48" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="1.4"/>
-  <line x1="156" y1="388" x2="174" y2="388" stroke="#1e40af" stroke-width="1.5"/>
-  <line x1="156" y1="398" x2="174" y2="398" stroke="#60a5fa" stroke-width="1.5"/>
-  <line x1="156" y1="408" x2="174" y2="408" stroke="#60a5fa" stroke-width="1.5"/>
-  <line x1="156" y1="418" x2="170" y2="418" stroke="#60a5fa" stroke-width="1.5"/>
+  <circle cx="48" cy="501" r="6" fill="#1d4ed8"/>
+  <circle cx="48" cy="522" r="6" fill="#1d4ed8"/>
+  <circle cx="48" cy="543" r="6" fill="#1d4ed8"/>
+  <line x1="54" y1="501" x2="96" y2="520" stroke="#3b82f6" stroke-width="1.4"/>
+  <line x1="54" y1="522" x2="96" y2="522" stroke="#3b82f6" stroke-width="1.4"/>
+  <line x1="54" y1="543" x2="96" y2="524" stroke="#3b82f6" stroke-width="1.4"/>
+  <rect x="96" y="507" width="38" height="30" rx="4" fill="#2563eb"/>
+  <text x="115" y="526" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">AI</text>
+  <line x1="134" y1="522" x2="150" y2="522" stroke="#1e40af" stroke-width="1.6"/>
+  <rect x="150" y="497" width="30" height="48" rx="3" fill="#ffffff" stroke="#1e40af" stroke-width="1.4"/>
+  <line x1="156" y1="507" x2="174" y2="507" stroke="#1e40af" stroke-width="1.5"/>
+  <line x1="156" y1="517" x2="174" y2="517" stroke="#60a5fa" stroke-width="1.5"/>
+  <line x1="156" y1="527" x2="174" y2="527" stroke="#60a5fa" stroke-width="1.5"/>
+  <line x1="156" y1="537" x2="170" y2="537" stroke="#60a5fa" stroke-width="1.5"/>
   <!-- 右侧说明 -->
-  <text x="198" y="381" font-size="12.6" font-weight="bold" fill="#1e40af">④ 2026 年 · 大模型协作 → 普通人的「数字翰林院」</text>
-  <text x="198" y="401" font-size="10.8" fill="#1e3a8a">人定因果方向与验收，把翻典籍、排单线程段落的苦力</text>
-  <text x="198" y="418" font-size="10.8" fill="#1e3a8a">交给硅基工具——昔日帝王与总裁配专职秘书的特权普及，</text>
-  <text x="198" y="435" font-size="10.8" font-weight="bold" fill="#991b1b">旧时代人肉笔杆子却搬出「认知外包」大帽子吓唬普通人。</text>
+  <text x="198" y="500" font-size="12.6" font-weight="bold" fill="#1e40af">④ 2026 年 · 大模型协作 → 普通人的「数字翰林院」</text>
+  <text x="198" y="520" font-size="10.8" fill="#1e3a8a">人定因果方向与验收，把翻典籍、排单线程段落的苦力</text>
+  <text x="198" y="537" font-size="10.8" fill="#1e3a8a">交给硅基工具——昔日帝王与总裁配专职秘书的特权普及，</text>
+  <text x="198" y="554" font-size="10.8" font-weight="bold" fill="#991b1b">旧时代人肉笔杆子却搬出「认知外包」大帽子吓唬普通人。</text>
 </svg>
