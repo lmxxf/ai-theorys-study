@@ -5,7 +5,7 @@
   <text x="290" y="42" text-anchor="middle" font-size="10.2" fill="#64748b">256K / 512K / 1,048,576 词元（YaRN 4×）提问前盲压全部 8/8 满分</text>
 
   <!-- Section A: RX 9070 XT 16G + 48G RAM (scale: 35 min = 210px -> 1 min = 6.0px) -->
-  <text x="28" y="65" font-size="11.4" font-weight="bold" fill="#9f1239">书房 AMD RX 9070 XT (16G) + 48G 内存：1M 主 KV 压至 3.83G，半小时读完百万词</text>
+  <text x="28" y="65" font-size="11.4" font-weight="bold" fill="#9f1239">书房 AMD RX 9070 XT (16G) + 48G 内存：1M 主 KV 压至 3.83G，32–34 分钟读完（两轮区间）</text>
 
   <text x="28" y="88" font-size="10.0" fill="#334155">256K (8/8)</text>
   <rect x="108" y="74" width="40.0" height="19" rx="3.5" fill="#34d399"/>
@@ -20,12 +20,12 @@
   <text x="312" y="138" font-size="9.8" font-weight="bold" fill="#047857">31.87–33.76 min · 解码 18.64–30.19 tok/s</text>
 
   <rect x="108" y="149" width="444" height="21" rx="4" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
-  <text x="118" y="163" font-size="9.4" fill="#be123c">对照：原版 --kv int8 在 16G 卡 1M 下专家缓存显存挤成 0 GiB，诊断短请求解码跌至 2.9 tok/s</text>
+  <text x="118" y="163" font-size="9.4" fill="#be123c">对照：原版 --kv int8 在 16G 卡 1M 下专家缓存挤成 0 GiB（0G 专家缓存诊断配置下短请求跌至 2.9 tok/s）</text>
 
   <line x1="28" y1="181" x2="552" y2="181" stroke="#e2e8f0" stroke-width="1.2"/>
 
   <!-- Section B: RTX 5090 32G + 64G RAM (1M comparison, scale: 15 min = 105px -> 1 min = 7.0px) -->
-  <text x="28" y="201" font-size="11.4" font-weight="bold" fill="#0369a1">客厅 NVIDIA RTX 5090 (32G) + 64G 内存：1M 预填充零损耗持平，解码提速 26.7%</text>
+  <text x="28" y="201" font-size="11.4" font-weight="bold" fill="#0369a1">客厅 NVIDIA RTX 5090 (32G) + 64G 内存：1M 预填充耗时持平，解码提速 26.7%</text>
 
   <text x="28" y="225" font-size="10.0" fill="#334155">原版 INT8 1M</text>
   <rect x="108" y="211" width="93.1" height="20" rx="3.5" fill="#94a3b8"/>
@@ -40,7 +40,7 @@
   <line x1="28" y1="290" x2="552" y2="290" stroke="#e2e8f0" stroke-width="1.2"/>
 
   <!-- Section C: 1M Native (2/8) shift-by-2-slots vs YaRN (8/8) -->
-  <text x="290" y="311" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#111827">1,048,576 词元同卷位置编码对照：Native 越过 256K 后整齐往后错抄 2 格</text>
+  <text x="290" y="311" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#111827">Flash-Next 1,048,576 词元同卷位置对照：Native 越过 256K 后连续 4 针错抄 2 格</text>
 
   <!-- Boundary marker between T_01 (18.7w) and T_02 (32.2w) -->
   <line x1="238" y1="324" x2="238" y2="474" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
