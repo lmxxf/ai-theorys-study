@@ -25,8 +25,8 @@
   </g>
 
   <!-- Header -->
-  <text x="450" y="50" text-anchor="middle" font-size="26.5" font-weight="bold" fill="#f8fafc">N卡A卡三行命令跑通 1M 上下文</text>
-  <text x="450" y="80" text-anchor="middle" font-size="15" fill="#93c5fd">改造 Strata 双平台矩阵核  ·  QSA 稀疏 + 双头联合 SVD-INT8 (4K 段)</text>
+  <text x="450" y="50" text-anchor="middle" font-size="26" font-weight="bold" fill="#f8fafc">改造 Strata：16G 显存跑通 1M 上下文</text>
+  <text x="450" y="80" text-anchor="middle" font-size="14.8" fill="#93c5fd">Qwen3.8-Flash-Next  ·  N 卡 A 卡双平台三行命令一键部署</text>
   <rect x="160" y="94" width="580" height="3" rx="1.5" fill="url(#accent391)"/>
 
   <!-- Left Panel: One-Click Terminal for CUDA + ROCm -->
@@ -59,10 +59,10 @@
     <rect x="0" y="0" width="410" height="150" rx="12" fill="#1b1320" stroke="#fb7185" stroke-width="1.5"/>
     <rect x="16" y="14" width="172" height="24" rx="5" fill="#4c1d2f"/>
     <text x="102" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#fda4af">AMD RX 9070 XT (16G)</text>
-    <text x="200" y="30" font-size="11.8" fill="#cbd5e1">+ 48G 内存 · 甜点卡起死回生</text>
+    <text x="200" y="30" font-size="11.8" fill="#cbd5e1">+ 48G 内存 · 甜点卡跑穿 1M</text>
 
-    <text x="20" y="64" font-size="22" font-weight="bold" fill="#fb7185">预填充提速 5.0×–5.3×</text>
-    <text x="20" y="90" font-size="12.5" fill="#f8fafc">168.37 min  →  31.87–33.76 min (1M 8/8)</text>
+    <text x="20" y="64" font-size="22" font-weight="bold" fill="#fb7185">1M 预填充 31.9–33.8 min</text>
+    <text x="20" y="90" font-size="12.5" fill="#f8fafc">256K 仅 6.4m · 512K 13.8m · 1M 盲压「8/8」</text>
     <text x="20" y="114" font-size="12" fill="#fda4af">主 KV 省 8.8G → 专家缓存留 3.08–4.76 GiB（原版 0G）</text>
     <text x="20" y="136" font-size="12" font-weight="bold" fill="#6ee7b7">1M 解码跃升至 18.64–30.19 tok/s（原版诊断 2.9）</text>
 
@@ -70,7 +70,7 @@
     <rect x="0" y="166" width="410" height="150" rx="12" fill="#0b2220" stroke="#34d399" stroke-width="1.5"/>
     <rect x="16" y="180" width="176" height="24" rx="5" fill="#064e3b"/>
     <text x="104" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#6ee7b7">NVIDIA RTX 5090 (32G)</text>
-    <text x="204" y="196" font-size="11.8" fill="#cbd5e1">+ 64G 内存 · 验证器零损耗反超</text>
+    <text x="204" y="196" font-size="11.8" fill="#cbd5e1">+ 64G 内存 · 零损耗反超原版</text>
 
     <text x="20" y="230" font-size="22" font-weight="bold" fill="#34d399">1M 解码 +26.7% · 省 6.8G 内存</text>
     <text x="20" y="256" font-size="12.5" fill="#f8fafc">预填充 13.30 min 零损耗持平同机原版 INT8</text>
