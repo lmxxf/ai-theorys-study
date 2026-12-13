@@ -63,7 +63,7 @@
 
     <text x="20" y="64" font-size="22" font-weight="bold" fill="#fb7185">预填充提速 5.0×–5.3×</text>
     <text x="20" y="90" font-size="12.5" fill="#f8fafc">168.37 min  →  31.87–33.76 min (1M 8/8)</text>
-    <text x="20" y="114" font-size="12" fill="#fda4af">保住 2,391–3,699 个热门专家槽（原版 0 槽）</text>
+    <text x="20" y="114" font-size="12" fill="#fda4af">主 KV 省 8.8G → 专家缓存留 3.08–4.76 GiB（原版 0G）</text>
     <text x="20" y="136" font-size="12" font-weight="bold" fill="#6ee7b7">1M 解码跃升至 18.64–30.19 tok/s（原版诊断 2.9）</text>
 
     <!-- Card 2: NVIDIA RTX 5090 32G -->
@@ -74,7 +74,7 @@
 
     <text x="20" y="230" font-size="22" font-weight="bold" fill="#34d399">1M 解码 +26.7% · 省 6.8G 内存</text>
     <text x="20" y="256" font-size="12.5" fill="#f8fafc">预填充 13.30 min 零损耗持平同机原版 INT8</text>
-    <text x="20" y="280" font-size="12" fill="#a7f3d0">多装 5,848 个专家槽（命中率 54.0% → 77.8%）</text>
+    <text x="20" y="280" font-size="12" fill="#a7f3d0">多腾出 7.53 GiB 显存装专家（命中率 54.0% → 77.8%）</text>
     <text x="20" y="302" font-size="12" font-weight="bold" fill="#7dd3fc">1M 解码 27.43 tok/s（原版 21.65）· 内存 35.11 GiB</text>
   </g>
 

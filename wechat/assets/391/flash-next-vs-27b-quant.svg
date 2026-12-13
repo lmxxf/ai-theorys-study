@@ -77,5 +77,5 @@
   <!-- Takeaway bottom strip -->
   <rect x="28" y="296" width="526" height="48" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="291" y="315" text-anchor="middle" font-size="10.6" font-weight="bold" fill="#0f172a">选型分水岭：48G 内存压到 Q2_0（2.4 bpw）会伤细粒度专家代码精度（反输单卡 27B 2.63 分）</text>
-  <text x="291" y="334" text-anchor="middle" font-size="10.2" fill="#334155">日常短文写代码直接用 16G 单卡跑 27B IQ3_S；处理几十万至百万词超长项目再上 Strata + QSA</text>
+  <text x="291" y="334" text-anchor="middle" font-size="10.0" fill="#334155">短文直接单卡跑 27B IQ3_S；1M 超长文因 27B 全量注意力太慢（5090 需 55m），靠 Strata + QSA 破局</text>
 </svg>
