@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <defs>
+    <linearGradient id="bg401" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="0.55" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#062028"/>
+    </linearGradient>
+    <linearGradient id="emeraldGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <marker id="covArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="500" fill="url(#bg401)"/>
+
+  <!-- Subtle background grid lines -->
+  <line x1="0" y1="100" x2="900" y2="100" stroke="#1e293b" stroke-width="1"/>
+  <line x1="0" y1="400" x2="900" y2="400" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Top Tag & Issue Number -->
+  <rect x="48" y="34" width="236" height="30" rx="15" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="166" y="54" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6ee7b7">Strata × 家用 NVMe 实测</text>
+  <text x="852" y="55" text-anchor="end" font-size="15" font-weight="bold" fill="#64748b">No. 401</text>
+
+  <!-- Main Title -->
+  <text x="48" y="106" font-size="33" font-weight="bold" fill="#f8fafc">把 1M 上下文 KV 挪进家用 SSD，反而更快？</text>
+  <text x="48" y="142" font-size="18.5" fill="#94a3b8">复现并改造 MiniMax MFlashKV：双头 SVD 扇区打包、13 段 CUDA 图与显存分时复用</text>
+
+  <!-- Center Visual Schematic: NVMe SSD <-> Pinned Staging <-> GPU VRAM Swap -->
+  <!-- Left Box: NVMe SSD -->
+  <rect x="48" y="176" width="228" height="196" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="162" y="206" text-anchor="middle" font-size="18" font-weight="bold" fill="#38bdf8">本地 NVMe 固态硬盘</text>
+  <text x="162" y="230" text-anchor="middle" font-size="13" fill="#94a3b8">4,096 B 物理扇区（12 词/块）</text>
+
+  <rect x="68" y="246" width="188" height="34" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1"/>
+  <text x="162" y="268" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#e0f2fe">SVD 潜坐标 4.01 GiB</text>
+
+  <rect x="68" y="290" width="188" height="34" rx="6" fill="#1e293b"/>
+  <text x="162" y="312" text-anchor="middle" font-size="12.5" fill="#cbd5e1">QD32 随机读 214.7 μs</text>
+
+  <text x="162" y="352" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#38bdf8">预填充文档 KV 读盘 = 0</text>
+
+  <!-- Arrow 1 -->
+  <line x1="282" y1="274" x2="330" y2="274" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#covArr)"/>
+  <text x="306" y="262" text-anchor="middle" font-size="11.5" fill="#7dd3fc">IOCP</text>
+
+  <!-- Middle Box: Pinned RAM & 13-Piece Graph -->
+  <rect x="336" y="196" width="186" height="156" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="429" y="226" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#fbbf24">37.3 MiB 内存月台</text>
+  <text x="429" y="250" text-anchor="middle" font-size="12.5" fill="#fde68a">绕过系统缓存直通传输</text>
+  <line x1="356" y1="268" x2="502" y2="268" stroke="#334155" stroke-width="1"/>
+  <text x="429" y="294" text-anchor="middle" font-size="15" font-weight="bold" fill="#f8fafc">13 段 CUDA 子图</text>
+  <text x="429" y="318" text-anchor="middle" font-size="12" fill="#94a3b8">消除 WDDM 发核开销</text>
+  <text x="429" y="338" text-anchor="middle" font-size="12" fill="#ef4444">跨层预取实测：负收益</text>
+
+  <!-- Arrow 2 -->
+  <line x1="528" y1="274" x2="576" y2="274" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#covArr)"/>
+  <text x="552" y="262" text-anchor="middle" font-size="11.5" fill="#6ee7b7">按需</text>
+
+  <!-- Right Box: 16G GPU VRAM Time-Multiplexing -->
+  <rect x="582" y="176" width="270" height="196" rx="12" fill="#062c24" stroke="#10b981" stroke-width="2.0"/>
+  <text x="717" y="206" text-anchor="middle" font-size="18" font-weight="bold" fill="#34d399">16G 显存预算 · 分时变身</text>
+
+  <rect x="602" y="222" width="230" height="34" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+  <text x="717" y="244" text-anchor="middle" font-size="13" fill="#a7f3d0">常驻基底 0.42G + 热池 512M (90.7%)</text>
+
+  <rect x="602" y="266" width="230" height="52" rx="6" fill="url(#emeraldGlow)"/>
+  <text x="717" y="289" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#022c22">热门专家扩至 6.17 GiB</text>
+  <text x="717" y="309" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#064e3b">多腾出 +2.98 GiB · 命中率 36.7%</text>
+
+  <text x="717" y="352" text-anchor="middle" font-size="17" font-weight="bold" fill="#6ee7b7">1M 解码 +17.6% 至 +31.2%</text>
+
+  <!-- Bottom Golden Takeaway -->
+  <text x="450" y="446" text-anchor="middle" font-size="17" font-weight="bold" fill="#e2e8f0">「大块预填充借槽零读盘，逐词解码归还 3 GiB 喂饱高频专家——极简关预取反而最快」</text>
+  <text x="450" y="474" text-anchor="middle" font-size="13" fill="#64748b">靳岩岩的 AI 学习笔记 · 1M 八针盲压全员 8/8 满分 · 958.5 万浮点 0-bit diff 门禁</text>
+</svg>
