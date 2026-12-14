@@ -21,27 +21,26 @@
   <line x1="0" y1="400" x2="900" y2="400" stroke="#1e293b" stroke-width="1"/>
 
   <!-- Top Tag & Issue Number -->
-  <rect x="48" y="34" width="236" height="30" rx="15" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
-  <text x="166" y="54" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6ee7b7">Strata × 家用 NVMe 实测</text>
+  <rect x="48" y="34" width="268" height="30" rx="15" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="182" y="54" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6ee7b7">Strata v0.2 × RX 9070 XT 16G 实测</text>
   <text x="852" y="55" text-anchor="end" font-size="15" font-weight="bold" fill="#64748b">No. 401</text>
 
   <!-- Main Title -->
   <text x="48" y="106" font-size="33" font-weight="bold" fill="#f8fafc">把 1M 上下文 KV 挪进家用 SSD，反而更快？</text>
-  <text x="48" y="142" font-size="18.5" fill="#94a3b8">复现并改造 MiniMax MFlashKV：双头 SVD 扇区打包、13 段 CUDA 图与显存分时复用</text>
+  <text x="48" y="142" font-size="18.5" fill="#94a3b8">复现改造 MiniMax MFlashKV：SVD 扇区打包、13 段分段图、分时复用与预取祛魅</text>
 
-  <!-- Center Visual Schematic: NVMe SSD <-> Pinned Staging <-> GPU VRAM Swap -->
   <!-- Left Box: NVMe SSD -->
   <rect x="48" y="176" width="228" height="196" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
   <text x="162" y="206" text-anchor="middle" font-size="18" font-weight="bold" fill="#38bdf8">本地 NVMe 固态硬盘</text>
   <text x="162" y="230" text-anchor="middle" font-size="13" fill="#94a3b8">4,096 B 物理扇区（12 词元/块）</text>
 
   <rect x="68" y="246" width="188" height="34" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1"/>
-  <text x="162" y="268" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#e0f2fe">SVD 潜坐标 4.01 GiB</text>
+  <text x="162" y="268" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#e0f2fe">SVD 潜坐标 3.41 GiB</text>
 
   <rect x="68" y="290" width="188" height="34" rx="6" fill="#1e293b"/>
-  <text x="162" y="312" text-anchor="middle" font-size="12.5" fill="#cbd5e1">QD32 随机读 214.7 μs</text>
+  <text x="162" y="312" text-anchor="middle" font-size="12.5" fill="#cbd5e1">QD64 达 14.1 万 IOPS</text>
 
-  <text x="162" y="352" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#38bdf8">预填充文档 KV 读盘 = 0</text>
+  <text x="162" y="352" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#38bdf8">1M 文档预填充 KV 读盘 = 0</text>
 
   <!-- Arrow 1 -->
   <line x1="282" y1="274" x2="330" y2="274" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#covArr)"/>
@@ -52,28 +51,28 @@
   <text x="429" y="226" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#fbbf24">37.3 MiB 内存月台</text>
   <text x="429" y="250" text-anchor="middle" font-size="12.5" fill="#fde68a">绕过系统缓存直通传输</text>
   <line x1="356" y1="268" x2="502" y2="268" stroke="#334155" stroke-width="1"/>
-  <text x="429" y="294" text-anchor="middle" font-size="15" font-weight="bold" fill="#f8fafc">13 段 CUDA 子图</text>
-  <text x="429" y="318" text-anchor="middle" font-size="12" fill="#94a3b8">消除 WDDM 发核开销</text>
-  <text x="429" y="338" text-anchor="middle" font-size="12" fill="#ef4444">跨层预取实测：负收益</text>
+  <text x="429" y="294" text-anchor="middle" font-size="15" font-weight="bold" fill="#f8fafc">13 段 GPU 子图</text>
+  <text x="429" y="318" text-anchor="middle" font-size="12" fill="#94a3b8">CUDA &amp; AMD HIP 双端通吃</text>
+  <text x="429" y="338" text-anchor="middle" font-size="12" fill="#ef4444">跨层预取：读盘 2.66× 反慢 21%</text>
 
   <!-- Arrow 2 -->
   <line x1="528" y1="274" x2="576" y2="274" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#covArr)"/>
   <text x="552" y="262" text-anchor="middle" font-size="11.5" fill="#6ee7b7">按需</text>
 
-  <!-- Right Box: 16G GPU VRAM Time-Multiplexing -->
+  <!-- Right Box: 16G RX 9070 XT Time-Multiplexing -->
   <rect x="582" y="176" width="270" height="196" rx="12" fill="#062c24" stroke="#10b981" stroke-width="2.0"/>
-  <text x="717" y="206" text-anchor="middle" font-size="18" font-weight="bold" fill="#34d399">16G 显存预算 · 分时变身</text>
+  <text x="717" y="206" text-anchor="middle" font-size="18" font-weight="bold" fill="#34d399">物理 16G 显存 · 分时变身</text>
 
   <rect x="602" y="222" width="230" height="34" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
-  <text x="717" y="244" text-anchor="middle" font-size="13" fill="#a7f3d0">常驻基底 0.42G + 热池 512M (90.7%)</text>
+  <text x="717" y="244" text-anchor="middle" font-size="13" fill="#a7f3d0">常驻基底 0.42G + 热池 512M (90.8%)</text>
 
   <rect x="602" y="266" width="230" height="52" rx="6" fill="url(#emeraldGlow)"/>
-  <text x="717" y="289" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#022c22">热门专家扩至 6.17 GiB</text>
-  <text x="717" y="309" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#064e3b">多腾出 +2.98 GiB · 命中率 36.7%</text>
+  <text x="717" y="289" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#022c22">热门专家扩至 7.72 GiB</text>
+  <text x="717" y="309" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#064e3b">多腾 +2.97 GiB · 命中率 36.9%→50.1%</text>
 
-  <text x="717" y="352" text-anchor="middle" font-size="17" font-weight="bold" fill="#6ee7b7">1M 解码 +17.6% 至 +31.2%</text>
+  <text x="717" y="352" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#6ee7b7">1M 解码 23.31 tok/s（全显存 28.60）</text>
 
   <!-- Bottom Golden Takeaway -->
-  <text x="450" y="446" text-anchor="middle" font-size="17" font-weight="bold" fill="#e2e8f0">「大块预填充借槽零读盘，逐词元解码归还 3 GiB 喂饱高频专家——极简关预取反而最快」</text>
-  <text x="450" y="474" text-anchor="middle" font-size="13" fill="#64748b">靳岩岩的 AI 学习笔记 · 1M 八针盲压全员 8/8 满分 · 958.5 万浮点 0-bit diff 门禁</text>
+  <text x="450" y="446" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#e2e8f0">「家用台式机挪 SSD 不会比全显存更快，但能零预填充损耗多腾 3 GiB 日常保底显存」</text>
+  <text x="450" y="474" text-anchor="middle" font-size="13" fill="#64748b">靳岩岩的 AI 学习笔记 · 1M 八针盲压全员 8/8 满分 · 双平台 958.5 万浮点 0-bit diff 门禁</text>
 </svg>

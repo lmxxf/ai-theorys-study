@@ -1,55 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 398" width="580" height="398" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
-  <rect width="580" height="398" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 392" width="580" height="392" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="580" height="392" fill="#ffffff"/>
 
-  <text x="290" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">1M 上下文显存分时复用：消除 340.5 GiB 读盘并保住解码加速</text>
-  <text x="290" y="42" text-anchor="middle" font-size="10.3" fill="#64748b">按「新增词元 ≥ 4,096」动态借还 2.98 GiB 显存，兼顾预填充零读盘与解码高专家命中</text>
+  <text x="290" y="24" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#111827">RX 9070 XT (16G) 显存分时复用：1M 文档零读盘与解码天平实测</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.2" fill="#64748b">按「新增词元 ≥ 4,096」动态借还 2.97 GiB 显存：预填充几乎无损，解码保住 23.31 tok/s 流畅线</text>
 
   <!-- Panel 1: Phase lifecycle diagram -->
   <rect x="20" y="56" width="242" height="94" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
   <text x="141" y="75" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#1d4ed8">阶段 A：长文档预填充（≥ 4,096 词元）</text>
   <text x="141" y="94" text-anchor="middle" font-size="9.4" fill="#1e293b">向专家池借出显存，3.41G 潜坐标全驻显存</text>
-  <text x="141" y="111" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">文档 KV 读盘量 = 0 GiB（消除循环淘汰）</text>
+  <text x="141" y="111" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">文档 KV 读盘量 = 0 GiB（根除跨层踩踏）</text>
   <text x="141" y="128" text-anchor="middle" font-size="8.9" fill="#475569">每满 4K 段后台异步顺序写盘并预热热池</text>
 
   <text x="290" y="95" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#d97706">SEAL</text>
   <text x="290" y="111" text-anchor="middle" font-size="14" font-weight="bold" fill="#d97706">→</text>
-  <text x="290" y="126" text-anchor="middle" font-size="8.4" fill="#b45309">2.8s 回填</text>
+  <text x="290" y="126" text-anchor="middle" font-size="8.4" fill="#b45309">1.17s 回填</text>
 
   <rect x="318" y="56" width="242" height="94" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
   <text x="439" y="75" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#047857">阶段 B：逐词元解码与追问（&lt; 4,096 词元）</text>
-  <text x="439" y="94" text-anchor="middle" font-size="9.4" fill="#1e293b">原地归还显存，专家缓存扩至 6.17 GiB</text>
-  <text x="439" y="111" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">13 段 CUDA 子图 + 512 MiB 热池按需直读</text>
-  <text x="439" y="128" text-anchor="middle" font-size="8.9" fill="#475569">66 词元提问仅读 146 MiB，多轮零切换秒回</text>
+  <text x="439" y="94" text-anchor="middle" font-size="9.4" fill="#1e293b">原地归还显存，专家缓存扩至 7.72 GiB</text>
+  <text x="439" y="111" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">13 段 hipGraph + 512 MiB 热池按需直读</text>
+  <text x="439" y="128" text-anchor="middle" font-size="8.9" fill="#475569">66 词元提问仅读 148 MiB，多轮零切换秒回</text>
 
   <line x1="20" y1="164" x2="560" y2="164" stroke="#e2e8f0" stroke-width="1.2"/>
 
   <!-- Panel 2: 1M Prefill Time Bar Chart -->
-  <text x="22" y="185" font-size="11.2" font-weight="bold" fill="#0f172a">1M 预填充耗时对比（越短越快，单位：分钟）</text>
+  <text x="22" y="185" font-size="11.2" font-weight="bold" fill="#0f172a">1. 1M 预填充总耗时对比（含 SEAL 与 1.17s 切换回填，越短越快）</text>
 
-  <text x="22" y="209" font-size="10" fill="#334155">全显存 SVD 基线</text>
-  <rect x="148" y="196" width="210" height="19" rx="3" fill="#94a3b8"/>
-  <text x="366" y="210" font-size="9.8" font-weight="bold" fill="#334155">21.05 min（0 GiB 读盘）</text>
+  <text x="22" y="210" font-size="10" fill="#334155">全显存 SVD 基线</text>
+  <rect x="156" y="197" width="202" height="20" rx="3" fill="#94a3b8"/>
+  <text x="366" y="211" font-size="9.8" font-weight="bold" fill="#334155">32.66 min（1,959.81 s）</text>
 
-  <text x="22" y="236" font-size="10" fill="#991b1b">纯流式 13 段图 SSD</text>
-  <rect x="148" y="223" width="250" height="19" rx="3" fill="#fca5a5" stroke="#dc2626" stroke-width="1"/>
-  <text x="406" y="237" font-size="9.8" font-weight="bold" fill="#991b1b">25.03 min（读 340.5 GiB）</text>
+  <text x="22" y="239" font-size="10" font-weight="bold" fill="#0369a1">分时复用 --kv-ssd</text>
+  <rect x="156" y="226" width="205" height="20" rx="3" fill="#38bdf8" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="369" y="240" font-size="9.8" font-weight="bold" fill="#0369a1">33.09 min（1,985.25 s，仅差 +1.30%）</text>
 
-  <text x="22" y="263" font-size="10" font-weight="bold" fill="#065f46">分时复用 SVD-SSD</text>
-  <rect x="148" y="250" width="212" height="19" rx="3" fill="#34d399" stroke="#059669" stroke-width="1.2"/>
-  <text x="368" y="264" font-size="9.8" font-weight="bold" fill="#065f46">21.28 min（追回 225 秒）</text>
-
-  <line x1="20" y1="283" x2="560" y2="283" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="20" y1="262" x2="560" y2="262" stroke="#e2e8f0" stroke-width="1.2"/>
 
   <!-- Panel 3: 1M Decode Speed Bar Chart -->
-  <text x="22" y="304" font-size="11.2" font-weight="bold" fill="#0f172a">1M 逐词元解码速度对比（越长越快，八针盲压均 8/8 且 120 词元逐字一致）</text>
+  <text x="22" y="284" font-size="11.2" font-weight="bold" fill="#0f172a">2. 1M 逐词元解码速度对比（越长越快，八针盲压均 8/8 且 120 词元逐字一致）</text>
 
-  <text x="22" y="329" font-size="10" fill="#334155">全显存 SVD 基线</text>
-  <rect x="148" y="316" width="198" height="20" rx="3" fill="#94a3b8"/>
-  <text x="354" y="330" font-size="9.8" font-weight="bold" fill="#334155">12.02 tok/s（专家 3.19 GiB）</text>
+  <text x="22" y="311" font-size="10" fill="#334155">全显存 SVD（清场）</text>
+  <rect x="156" y="298" width="236" height="21" rx="3" fill="#94a3b8"/>
+  <text x="400" y="312" font-size="9.8" font-weight="bold" fill="#334155">28.60 tok/s（专家 4.75 GiB / 36.9%）</text>
 
-  <text x="22" y="358" font-size="10" font-weight="bold" fill="#065f46">分时复用 SVD-SSD</text>
-  <rect x="148" y="345" width="233" height="20" rx="3" fill="#10b981" stroke="#047857" stroke-width="1.2"/>
-  <text x="389" y="359" font-size="9.8" font-weight="bold" fill="#065f46">14.13 tok/s（+17.6%，6.17 GiB）</text>
+  <text x="22" y="341" font-size="10" font-weight="bold" fill="#065f46">分时复用 --kv-ssd</text>
+  <rect x="156" y="328" width="192" height="21" rx="3" fill="#10b981" stroke="#047857" stroke-width="1.2"/>
+  <text x="356" y="342" font-size="9.8" font-weight="bold" fill="#065f46">23.31 tok/s（-18.5%，专家 7.72 GiB / 50.1%）</text>
 
-  <text x="290" y="385" text-anchor="middle" font-size="9.3" fill="#64748b">同二进制阶段 3 配对实测（55e1b36063）；阶段 4 同版三组串测中 1M 分时复用对比全显存为 14.50 对 11.05 tok/s（+31.2%）</text>
+  <text x="290" y="376" text-anchor="middle" font-size="9.2" fill="#64748b">裁决：满血台式机上 SSD 不会比清场全显存更快，但以 18.5% 折损换回近 3 GiB 日常桌面共存安全余量</text>
 </svg>

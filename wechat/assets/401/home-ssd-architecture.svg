@@ -11,7 +11,7 @@
   </defs>
 
   <text x="290" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">家用无直连环境下 SVD-FlashKV 的扇区打包与显存腾挪架构</text>
-  <text x="290" y="42" text-anchor="middle" font-size="10.4" fill="#64748b">1M 上下文（16G 等效显存预算）：潜坐标挪入 SSD，腾出 2.98 GiB 显存扩充热门专家</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.4" fill="#64748b">1M 上下文（物理 16 GB RX 9070 XT）：潜坐标挪入 SSD，多腾出 2.97 GiB 显存扩充热门专家</text>
 
   <!-- Panel 1: 4KiB Physical Sector Layout -->
   <text x="26" y="66" font-size="11.2" font-weight="bold" fill="#0f172a">1. 单个 4,096 B 物理扇区对齐结构（双头 SVD 每词元 290 B，12 词元 = 3 个 QSA 微块永不跨界）</text>
@@ -31,12 +31,12 @@
   <line x1="26" y1="123" x2="554" y2="123" stroke="#e2e8f0" stroke-width="1.2"/>
 
   <!-- Panel 2: Two-hop DMA Data Path -->
-  <text x="26" y="143" font-size="11.2" font-weight="bold" fill="#0f172a">2. 无 GPUDirect 直连的两跳异步数据流（绕过操作系统文件缓存，零系统内存污染）</text>
+  <text x="26" y="143" font-size="11.2" font-weight="bold" fill="#0f172a">2. 无显卡直连的两跳异步数据流（绕过操作系统文件缓存，零系统内存污染）</text>
 
   <rect x="26" y="154" width="148" height="62" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
   <text x="100" y="175" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#1e293b">本地 NVMe 固态硬盘</text>
   <text x="100" y="191" text-anchor="middle" font-size="9.3" fill="#475569">1M 潜坐标文件 4.01 GiB</text>
-  <text x="100" y="205" text-anchor="middle" font-size="9.0" fill="#0284c7">QD32 整批中位 214.7 μs</text>
+  <text x="100" y="205" text-anchor="middle" font-size="9.0" fill="#0284c7">QD32 整批中位 251.9 μs</text>
 
   <line x1="176" y1="185" x2="214" y2="185" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arrBlue)"/>
   <text x="195" y="177" text-anchor="middle" font-size="8.6" fill="#0369a1">IOCP 直读</text>
@@ -51,33 +51,33 @@
 
   <rect x="406" y="154" width="148" height="62" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
   <text x="480" y="175" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#065f46">显存 12 层共享热池</text>
-  <text x="480" y="191" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#047857">512 MiB（1M 命中 90.7%）</text>
+  <text x="480" y="191" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#047857">512 MiB（1M 命中 90.8%）</text>
   <text x="480" y="205" text-anchor="middle" font-size="8.8" fill="#065f46">常驻段基底 0.42 GiB</text>
 
   <line x1="26" y1="230" x2="554" y2="230" stroke="#e2e8f0" stroke-width="1.2"/>
 
   <!-- Panel 3: 1M Decode VRAM Zero-Sum Tradeoff -->
-  <text x="26" y="251" font-size="11.2" font-weight="bold" fill="#0f172a">3. 1M 解码阶段显存零和博弈对照（16G 等效预算下，省出的显存直接喂饱高频专家）</text>
+  <text x="26" y="251" font-size="11.2" font-weight="bold" fill="#0f172a">3. 1M 解码阶段显存划分对照（物理 16 GB RX 9070 XT，省出的显存直接扩充高频专家）</text>
 
-  <text x="26" y="273" font-size="10.2" font-weight="bold" fill="#475569">全显存 SVD-INT8：主 KV 占 3.83 GiB → 热门专家仅剩 3.19 GiB（专家命中率 23.7%，11.05–12.02 tok/s）</text>
-  <rect x="26" y="281" width="132" height="30" rx="4" fill="#cbd5e1"/>
-  <text x="92" y="300" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">骨架+1.5G 索引</text>
+  <text x="26" y="273" font-size="10.1" font-weight="bold" fill="#475569">全显存 SVD-INT8：主 KV 占 3.83 GiB → 热门专家 4.75 GiB（3,690 槽 / 命中率 36.9%，28.60 tok/s）</text>
+  <rect x="26" y="281" width="128" height="30" rx="4" fill="#cbd5e1"/>
+  <text x="90" y="300" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#334155">骨架+1.5G 索引</text>
 
-  <rect x="160" y="281" width="194" height="30" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.3"/>
-  <text x="257" y="300" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#0369a1">基底 0.42G + 潜坐标 3.41G</text>
+  <rect x="156" y="281" width="174" height="30" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.3"/>
+  <text x="243" y="300" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">基底 0.42G + 潜坐标 3.41G</text>
 
-  <rect x="356" y="281" width="198" height="30" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1.3"/>
-  <text x="455" y="300" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#92400e">GPU 热门专家 3.19 GiB</text>
+  <rect x="332" y="281" width="222" height="30" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1.3"/>
+  <text x="443" y="300" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#92400e">GPU 热门专家 4.75 GiB</text>
 
-  <text x="26" y="334" font-size="10.2" font-weight="bold" fill="#065f46">分时复用 SVD-SSD：潜坐标留 0.5G 热池 → 热门专家扩至 6.17 GiB（专家命中率 36.7%，14.13–14.50 tok/s）</text>
-  <rect x="26" y="342" width="132" height="30" rx="4" fill="#cbd5e1"/>
-  <text x="92" y="361" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">骨架+1.5G 索引</text>
+  <text x="26" y="334" font-size="10.1" font-weight="bold" fill="#065f46">分时复用 --kv-ssd：潜坐标留 0.5G 热池 → 热门专家扩至 7.72 GiB（5,999 槽 / 命中率 50.1%，23.31 tok/s）</text>
+  <rect x="26" y="342" width="128" height="30" rx="4" fill="#cbd5e1"/>
+  <text x="90" y="361" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#334155">骨架+1.5G 索引</text>
 
-  <rect x="160" y="342" width="66" height="30" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.3"/>
-  <text x="193" y="361" text-anchor="middle" font-size="9.0" font-weight="bold" fill="#0369a1">0.42+0.5G</text>
+  <rect x="156" y="342" width="62" height="30" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.3"/>
+  <text x="187" y="361" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#0369a1">0.42+0.5G</text>
 
-  <rect x="228" y="342" width="326" height="30" rx="4" fill="#a7f3d0" stroke="#059669" stroke-width="1.6"/>
-  <text x="391" y="361" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#065f46">GPU 热门专家缓存 6.17 GiB（+2.98 GiB 显存）</text>
+  <rect x="220" y="342" width="334" height="30" rx="4" fill="#a7f3d0" stroke="#059669" stroke-width="1.6"/>
+  <text x="387" y="361" text-anchor="middle" font-size="10.1" font-weight="bold" fill="#065f46">GPU 热门专家缓存 7.72 GiB（+2.97 GiB / +2,309 槽）</text>
 
-  <text x="290" y="397" text-anchor="middle" font-size="9.6" fill="#64748b">注：宽度按关键显存分项示意；实测平台为 Windows 11 + RTX 5090（预留锁死 16G 等效预算）+ 20 GiB 内存专家预算</text>
+  <text x="290" y="397" text-anchor="middle" font-size="9.4" fill="#64748b">实测平台：Windows 11 + Core Ultra 7 270K Plus + RX 9070 XT 16 GB + 48 GB 内存（20 GiB 内存专家预算）</text>
 </svg>
