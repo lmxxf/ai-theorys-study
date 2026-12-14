@@ -6,7 +6,7 @@
 
   <!-- Panel 1: Phase lifecycle diagram -->
   <rect x="20" y="56" width="242" height="94" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
-  <text x="141" y="75" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#1d4ed8">阶段 A：长文档预填充（≥ 4,096 词）</text>
+  <text x="141" y="75" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#1d4ed8">阶段 A：长文档预填充（≥ 4,096 词元）</text>
   <text x="141" y="94" text-anchor="middle" font-size="9.4" fill="#1e293b">向专家池借出显存，3.41G 潜坐标全驻显存</text>
   <text x="141" y="111" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">文档 KV 读盘量 = 0 GiB（消除循环淘汰）</text>
   <text x="141" y="128" text-anchor="middle" font-size="8.9" fill="#475569">每满 4K 段后台异步顺序写盘并预热热池</text>
@@ -16,10 +16,10 @@
   <text x="290" y="126" text-anchor="middle" font-size="8.4" fill="#b45309">2.8s 回填</text>
 
   <rect x="318" y="56" width="242" height="94" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-  <text x="439" y="75" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#047857">阶段 B：逐词解码与追问（&lt; 4,096 词）</text>
+  <text x="439" y="75" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#047857">阶段 B：逐词元解码与追问（&lt; 4,096 词元）</text>
   <text x="439" y="94" text-anchor="middle" font-size="9.4" fill="#1e293b">原地归还显存，专家缓存扩至 6.17 GiB</text>
   <text x="439" y="111" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">13 段 CUDA 子图 + 512 MiB 热池按需直读</text>
-  <text x="439" y="128" text-anchor="middle" font-size="8.9" fill="#475569">66 词提问仅读 146 MiB，多轮零切换秒回</text>
+  <text x="439" y="128" text-anchor="middle" font-size="8.9" fill="#475569">66 词元提问仅读 146 MiB，多轮零切换秒回</text>
 
   <line x1="20" y1="164" x2="560" y2="164" stroke="#e2e8f0" stroke-width="1.2"/>
 
@@ -41,7 +41,7 @@
   <line x1="20" y1="283" x2="560" y2="283" stroke="#e2e8f0" stroke-width="1.2"/>
 
   <!-- Panel 3: 1M Decode Speed Bar Chart -->
-  <text x="22" y="304" font-size="11.2" font-weight="bold" fill="#0f172a">1M 逐词解码速度对比（越长越快，八针盲压均 8/8 且 120 词逐字一致）</text>
+  <text x="22" y="304" font-size="11.2" font-weight="bold" fill="#0f172a">1M 逐词元解码速度对比（越长越快，八针盲压均 8/8 且 120 词元逐字一致）</text>
 
   <text x="22" y="329" font-size="10" fill="#334155">全显存 SVD 基线</text>
   <rect x="148" y="316" width="198" height="20" rx="3" fill="#94a3b8"/>

@@ -33,7 +33,7 @@
   <!-- Left Box: NVMe SSD -->
   <rect x="48" y="176" width="228" height="196" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
   <text x="162" y="206" text-anchor="middle" font-size="18" font-weight="bold" fill="#38bdf8">本地 NVMe 固态硬盘</text>
-  <text x="162" y="230" text-anchor="middle" font-size="13" fill="#94a3b8">4,096 B 物理扇区（12 词/块）</text>
+  <text x="162" y="230" text-anchor="middle" font-size="13" fill="#94a3b8">4,096 B 物理扇区（12 词元/块）</text>
 
   <rect x="68" y="246" width="188" height="34" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1"/>
   <text x="162" y="268" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#e0f2fe">SVD 潜坐标 4.01 GiB</text>
@@ -74,6 +74,6 @@
   <text x="717" y="352" text-anchor="middle" font-size="17" font-weight="bold" fill="#6ee7b7">1M 解码 +17.6% 至 +31.2%</text>
 
   <!-- Bottom Golden Takeaway -->
-  <text x="450" y="446" text-anchor="middle" font-size="17" font-weight="bold" fill="#e2e8f0">「大块预填充借槽零读盘，逐词解码归还 3 GiB 喂饱高频专家——极简关预取反而最快」</text>
+  <text x="450" y="446" text-anchor="middle" font-size="17" font-weight="bold" fill="#e2e8f0">「大块预填充借槽零读盘，逐词元解码归还 3 GiB 喂饱高频专家——极简关预取反而最快」</text>
   <text x="450" y="474" text-anchor="middle" font-size="13" fill="#64748b">靳岩岩的 AI 学习笔记 · 1M 八针盲压全员 8/8 满分 · 958.5 万浮点 0-bit diff 门禁</text>
 </svg>
