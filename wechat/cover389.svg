@@ -48,7 +48,7 @@
     <rect x="35" y="85" width="194" height="13" rx="4" fill="#0f172a" opacity="0.55"/>
     <circle cx="43" cy="91.5" r="2.6" fill="#ffffff"/>
     <text x="50" y="94" font-size="7.2" font-weight="bold" fill="#ffffff">Finder  File  View  Safari</text>
-    <text x="223" y="94" text-anchor="end" font-size="6.8" fill="#e2e8f0">Dec 2</text>
+    <text x="223" y="94" text-anchor="end" font-size="6.8" fill="#e2e8f0">Dec 15</text>
     <!-- Hills & Golden Gate Bridge in background -->
     <path d="M34,178 Q78,158 124,175 T230,168 L230,226 L34,226 Z" fill="#1f2937" opacity="0.78"/>
     <rect x="174" y="108" width="6" height="68" fill="#dc2626"/>
@@ -63,7 +63,7 @@
     <text x="116" y="116" text-anchor="middle" font-size="7" font-weight="bold" fill="#334155">Safari · apple.com.cn</text>
     <!-- Terminal overlay badge -->
     <rect x="54" y="128" width="116" height="34" rx="3" fill="#1e293b"/>
-    <text x="60" y="141" font-size="6.8" fill="#38bdf8">droid@Mac ~ % zsh</text>
+    <text x="60" y="141" font-size="6.8" fill="#38bdf8">droid@Mac % zsh</text>
     <text x="60" y="154" font-size="6.8" fill="#4ade80">Finder + Network OK</text>
     <text x="112" y="182" text-anchor="middle" font-size="8" font-weight="bold" fill="#0f172a">macOS 27.2 Aqua</text>
     <!-- Bottom Glass Dock -->
@@ -78,16 +78,16 @@
 
     <!-- Inside phone stack badges -->
     <rect x="36" y="242" width="192" height="44" rx="6" fill="#062822" stroke="#34d399" stroke-width="1.2"/>
-    <text x="132" y="260" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#6ee7b7">Adreno 830 显卡直通 (ID 6850)</text>
-    <text x="132" y="276" text-anchor="middle" font-size="9.5" fill="#a7f3d0">512MB 显存池 + Turnip + udmabuf</text>
+    <text x="132" y="260" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#6ee7b7">Adreno 830 图形加速 (ID 6850)</text>
+    <text x="132" y="276" text-anchor="middle" font-size="9.5" fill="#a7f3d0">512 MiB 显存池 + Turnip + udmabuf</text>
 
     <rect x="36" y="296" width="192" height="44" rx="6" fill="#0c243c" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="132" y="314" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#7dd3fc">2MB 保鲜池 + nproc_guard</text>
-    <text x="132" y="330" text-anchor="middle" font-size="9.5" fill="#bae6fd">根治隔夜 -6 死锁 · 开机持久自启</text>
+    <text x="132" y="314" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#7dd3fc">2 MiB 大页池 + nproc_guard</text>
+    <text x="132" y="330" text-anchor="middle" font-size="9.5" fill="#bae6fd">修复 -6 计数漂移 · 开机持久自启</text>
 
     <rect x="36" y="350" width="192" height="54" rx="6" fill="#2a1215" stroke="#f87171" stroke-width="1.1"/>
-    <text x="132" y="370" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#fca5a5">对比 ★6,559 套壳仓 xnulinux</text>
-    <text x="132" y="388" text-anchor="middle" font-size="9.3" fill="#fecaca">Bot 刷 147 PR · 软渲染仅 9–23 fps</text>
+    <text x="132" y="370" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#fca5a5">对比 ★6,559 双内核仓 xnulinux</text>
+    <text x="132" y="388" text-anchor="middle" font-size="9.3" fill="#fecaca">Bot 提 42 PR · 早期运行走 CPU 渲染</text>
   </g>
 
   <!-- Right Main Typography -->
@@ -95,17 +95,17 @@
     <rect x="0" y="0" width="292" height="34" rx="17" fill="#1e293b" stroke="#fbbf24" stroke-width="1.3"/>
     <text x="146" y="22" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fcd34d">极客真机实战 · 骁龙 8 Elite 跑苹果桌面</text>
 
-    <text x="0" y="84" font-size="31" font-weight="bold" fill="#ffffff">看穿 6,500 星套壳噱头</text>
+    <text x="0" y="84" font-size="31" font-weight="bold" fill="#ffffff">看穿 6,500 星双内核噱头</text>
     <text x="0" y="132" font-size="30" font-weight="bold" fill="url(#accent389)">一加 13 跑通并开源 macOS 套件</text>
 
-    <text x="0" y="178" font-size="16.5" fill="#cbd5e1">挖出 ★65 上游真神，根治隔夜死锁并开源 macos-on-snapdragon</text>
+    <text x="0" y="178" font-size="16.2" fill="#cbd5e1">挖出 ★65 上游真神，修复长期运行故障并开源 macos-on-snapdragon</text>
 
     <line x1="0" y1="204" x2="512" y2="204" stroke="#334155" stroke-width="1.2"/>
 
-    <text x="0" y="242" font-size="14" fill="#94a3b8">• 百倍倒挂：机器人刷 PR 套壳获 6,559 星，上游真仓仅 65 颗星</text>
-    <text x="0" y="276" font-size="14" fill="#94a3b8">• 桌面直通：4KB 页 XNU + Turnip 显卡加速，267 帧采样破锁进 Aqua</text>
-    <text x="0" y="310" font-size="14" fill="#94a3b8">• 隔夜破案：揪出 UID 进程计数 -6 下溢与 EL2 二级页表 2MB 硬门槛</text>
-    <text x="0" y="344" font-size="14" fill="#fbbf24">• 一键开源：零死机 2MB 保鲜池 + Auto-KABI 驱动审计构建套件上线</text>
+    <text x="0" y="242" font-size="14" fill="#94a3b8">• 约百倍倒挂：双内核仓获 6,559 星，上游 macOS-DroidVM 仅 65 星</text>
+    <text x="0" y="276" font-size="14" fill="#94a3b8">• 桌面加速：4KB 页 XNU + Turnip 驱动，267 次采样破锁进 Aqua</text>
+    <text x="0" y="310" font-size="14" fill="#94a3b8">• 长期排障：修复 UID 进程计数 -6 漂移与 EL2 页表映射压力</text>
+    <text x="0" y="344" font-size="14" fill="#fbbf24">• 一键开源：用户态 2 MiB 大页池 + Auto-KABI 驱动审计套件上线</text>
 
     <text x="512" y="402" text-anchor="end" font-size="13" font-weight="bold" fill="#64748b">No.389</text>
   </g>
