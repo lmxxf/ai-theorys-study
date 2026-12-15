@@ -82,11 +82,11 @@
     <text x="132" y="276" text-anchor="middle" font-size="9.5" fill="#a7f3d0">512MB 显存池 + Turnip + udmabuf</text>
 
     <rect x="36" y="296" width="192" height="44" rx="6" fill="#0c243c" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="132" y="314" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#7dd3fc">Gunyah 6核 + 100% 2MB 大页</text>
-    <text x="132" y="330" text-anchor="middle" font-size="9.5" fill="#bae6fd">BTF 树外编 .ko + gVisor 用户态联网</text>
+    <text x="132" y="314" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#7dd3fc">2MB 保鲜池 + nproc_guard</text>
+    <text x="132" y="330" text-anchor="middle" font-size="9.5" fill="#bae6fd">根治隔夜 -6 死锁 · 开机持久自启</text>
 
     <rect x="36" y="350" width="192" height="54" rx="6" fill="#2a1215" stroke="#f87171" stroke-width="1.1"/>
-    <text x="132" y="370" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#fca5a5">对比 ★4,842 套壳仓 xnulinux</text>
+    <text x="132" y="370" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#fca5a5">对比 ★6,559 套壳仓 xnulinux</text>
     <text x="132" y="388" text-anchor="middle" font-size="9.3" fill="#fecaca">Bot 刷 147 PR · 软渲染仅 9–23 fps</text>
   </g>
 
@@ -95,17 +95,17 @@
     <rect x="0" y="0" width="292" height="34" rx="17" fill="#1e293b" stroke="#fbbf24" stroke-width="1.3"/>
     <text x="146" y="22" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#fcd34d">极客真机实战 · 骁龙 8 Elite 跑苹果桌面</text>
 
-    <text x="0" y="84" font-size="31" font-weight="bold" fill="#ffffff">看穿 4,800 星套壳噱头</text>
-    <text x="0" y="132" font-size="30" font-weight="bold" fill="url(#accent389)">在一加 13 跑通 macOS 27.2</text>
+    <text x="0" y="84" font-size="31" font-weight="bold" fill="#ffffff">看穿 6,500 星套壳噱头</text>
+    <text x="0" y="132" font-size="30" font-weight="bold" fill="url(#accent389)">一加 13 跑通并开源 macOS 套件</text>
 
-    <text x="0" y="178" font-size="17" fill="#cbd5e1">挖出 ★43 上游真神 DroidVM，免刷分区跑通显卡加速与联网</text>
+    <text x="0" y="178" font-size="16.5" fill="#cbd5e1">挖出 ★65 上游真神，根治隔夜死锁并开源 macos-on-snapdragon</text>
 
     <line x1="0" y1="204" x2="512" y2="204" stroke="#334155" stroke-width="1.2"/>
 
-    <text x="0" y="242" font-size="14" fill="#94a3b8">• 开源祛魅：10 天 147 个机器人 PR 套壳双内核，上游真仓仅 43 颗星</text>
-    <text x="0" y="276" font-size="14" fill="#94a3b8">• 四层图纸：xnu-12377 适配 4KB 页 + Turnip 桥接苹果闭源 Metal</text>
-    <text x="0" y="310" font-size="14" fill="#94a3b8">• 内存破案：BTF 树外编模块 + 原生规整零风险聚出 100% 2MB 大页</text>
-    <text x="0" y="344" font-size="14" fill="#fbbf24">• 桌面闭环：267 帧采样破锁进 Aqua，512MB 池跑通 Finder 与 Safari</text>
+    <text x="0" y="242" font-size="14" fill="#94a3b8">• 百倍倒挂：机器人刷 PR 套壳获 6,559 星，上游真仓仅 65 颗星</text>
+    <text x="0" y="276" font-size="14" fill="#94a3b8">• 桌面直通：4KB 页 XNU + Turnip 显卡加速，267 帧采样破锁进 Aqua</text>
+    <text x="0" y="310" font-size="14" fill="#94a3b8">• 隔夜破案：揪出 UID 进程计数 -6 下溢与 EL2 二级页表 2MB 硬门槛</text>
+    <text x="0" y="344" font-size="14" fill="#fbbf24">• 一键开源：零死机 2MB 保鲜池 + Auto-KABI 驱动审计构建套件上线</text>
 
     <text x="512" y="402" text-anchor="end" font-size="13" font-weight="bold" fill="#64748b">No.389</text>
   </g>

@@ -5,7 +5,7 @@
   <text x="290" y="43" text-anchor="middle" font-size="10.8" fill="#64748b">同样跑 arm64 苹果桌面生态，分水岭全在页表开销与图形渲染通道</text>
 
   <!-- Section A: xnulinux detour -->
-  <text x="20" y="67" font-size="12" font-weight="bold" fill="#b91c1c">① 4,800 星 xnulinux 路线：Linux 内核模块套壳 + 软渲染回拷</text>
+  <text x="20" y="67" font-size="12" font-weight="bold" fill="#b91c1c">① 6,559 星 xnulinux 路线：Linux 内核模块套壳 + 软渲染回拷</text>
   <rect x="20" y="75" width="540" height="72" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
 
   <rect x="32" y="86" width="144" height="50" rx="4" fill="#fee2e2" stroke="#f87171"/>
@@ -27,7 +27,7 @@
   <line x1="20" y1="163" x2="560" y2="163" stroke="#e2e8f0" stroke-width="1"/>
 
   <!-- Section B: DroidVM 4-layer stack on OnePlus 13 -->
-  <text x="20" y="184" font-size="12" font-weight="bold" fill="#0f766e">② 43 星 macOS-DroidVM 路线：一加 13 芯片级虚拟化 + Adreno 830 直通</text>
+  <text x="20" y="184" font-size="12" font-weight="bold" fill="#0f766e">② 65 星 macOS-DroidVM 路线：一加 13 芯片级虚拟化 + Adreno 830 直通</text>
 
   <!-- Layer 4: Guest Userland & Metal-to-Vulkan -->
   <rect x="20" y="194" width="540" height="82" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
@@ -67,8 +67,8 @@
   <rect x="20" y="396" width="540" height="82" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
   <text x="32" y="415" font-size="11" font-weight="bold" fill="#0369a1">第 2 层 · 手机 Android 15 宿主监视器与树外内核模块（免刷任何分区）</text>
   <rect x="32" y="424" width="246" height="44" rx="4" fill="#e0f2fe" stroke="#0ea5e9"/>
-  <text x="155" y="442" text-anchor="middle" font-size="10" font-weight="bold" fill="#0c4a6e">Linux 原生规整大页 + gunyah_host_share</text>
-  <text x="155" y="458" text-anchor="middle" font-size="9.2" fill="#0369a1">100% 连续 2MB 大页覆盖（6 vCPU 留 2 核合成）</text>
+  <text x="155" y="442" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#0c4a6e">2MB 保鲜池 + nproc_guard + share</text>
+  <text x="155" y="458" text-anchor="middle" font-size="9.1" fill="#0369a1">根治隔夜 -6 死锁与碎片（6 vCPU 分核）</text>
   <rect x="290" y="424" width="258" height="44" rx="4" fill="#e0f2fe" stroke="#0ea5e9"/>
   <text x="419" y="442" text-anchor="middle" font-size="10" font-weight="bold" fill="#0c4a6e">crosvm (67KB 垫片) + drm2kgsl + udmabuf</text>
   <text x="419" y="458" text-anchor="middle" font-size="9.2" fill="#0369a1">配 512 MiB 显存池 + 1024 MiB 零拷贝显示缓冲</text>
