@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 426" width="580" height="426" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="580" height="426" fill="#ffffff"/>
+
+  <text x="290" y="24" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#111827">意外收获：从预取时钟排查到 INT8 索引压缩，16G 卡冲上 32 tok/s</text>
+  <text x="290" y="42" text-anchor="middle" font-size="10.0" fill="#64748b">顺手修掉初版 SSD 多余拷贝，并将 12 层常驻 QSA 索引从 FP32 压为 INT8（省 1.04 GiB 显存）</text>
+
+  <!-- Panel 1: Hardware clock breakdown & Indexer quantization -->
+  <text x="24" y="66" font-size="11.2" font-weight="bold" fill="#0f172a">1. 为什么多查一遍目录比等 SSD 还贵？图内时钟分析与 INT8 索引减负（1M 上下文）</text>
+
+  <rect x="24" y="76" width="256" height="94" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
+  <text x="152" y="95" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#c2410c">图内 100 MHz 时钟破案（初版预取/词）</text>
+  <text x="152" y="114" text-anchor="middle" font-size="9.5" fill="#1e293b">前台实际等 SSD 读盘：总共仅 3.10 ms</text>
+  <text x="152" y="132" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#dc2626">额外扫 1.50G 索引+TopK：7.20 ms</text>
+  <text x="152" y="150" text-anchor="middle" font-size="9.3" fill="#7c2d12">缺页标记回传：4.17 ms → 顺手修掉多余拷贝</text>
+
+  <rect x="300" y="76" width="256" height="94" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="428" y="95" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#047857">QSA 索引器对称量化（--idx-int8）</text>
+  <text x="428" y="114" text-anchor="middle" font-size="9.5" fill="#1e293b">每 4 词元块：512 B (FP32) → 132 B (-74.2%)</text>
+  <text x="428" y="132" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#059669">12 层常驻：1.50 GiB → 0.387 GiB</text>
+  <text x="428" y="150" text-anchor="middle" font-size="9.3" fill="#065f46">净释放 +1.04G 喂专家 · Top-512 重合 99.06%</text>
+
+  <line x1="24" y1="184" x2="556" y2="184" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Panel 2: Stepwise 1M Decode Speed Progression on RX 9070 XT 16G -->
+  <text x="24" y="205" font-size="11.2" font-weight="bold" fill="#0f172a">2. 书房物理 16 GB RX 9070 XT 百万词元（1M）解码速度阶梯实测（均 8/8 满分、输出一致）</text>
+
+  <!-- SSD track -->
+  <text x="24" y="228" font-size="10.2" font-weight="bold" fill="#0369a1">固态硬盘分时复用线（--kv-ssd，1M 预填充 0 读盘）：累计提速 +22.5%，追平初版全显存</text>
+
+  <text x="28" y="250" font-size="9.5" fill="#475569">初版 --kv-ssd (FP32 索引)</text>
+  <rect x="172" y="237" width="138" height="18" rx="3" fill="#94a3b8"/>
+  <text x="317" y="250" font-size="9.5" font-weight="bold" fill="#475569">23.31 tok/s（专家 7.72G / 50.1%）</text>
+
+  <text x="28" y="274" font-size="9.5" fill="#0369a1">修掉拷贝后 --kv-ssd</text>
+  <rect x="172" y="261" width="148" height="18" rx="3" fill="#38bdf8"/>
+  <text x="327" y="274" font-size="9.5" font-weight="bold" fill="#0369a1">24.93 tok/s（FP32 索引，0-bit diff）</text>
+
+  <text x="28" y="298" font-size="9.5" font-weight="bold" fill="#047857">--kv-ssd + --idx-int8</text>
+  <rect x="172" y="285" width="170" height="18" rx="3" fill="#10b981" stroke="#047857" stroke-width="1.1"/>
+  <text x="349" y="298" font-size="9.5" font-weight="bold" fill="#047857">28.56 tok/s（专家 8.76G / 56.0%）</text>
+
+  <!-- Full VRAM track -->
+  <text x="24" y="329" font-size="10.2" font-weight="bold" fill="#0f172a">全显存主线（默认全驻 VRAM）：单开 --idx-int8 直接吃满红利，冲破 32 tok/s</text>
+
+  <text x="28" y="352" font-size="9.5" fill="#334155">全显存 SVD (FP32 索引)</text>
+  <rect x="172" y="339" width="171" height="19" rx="3" fill="#64748b"/>
+  <text x="350" y="352" font-size="9.5" font-weight="bold" fill="#334155">28.70 tok/s（专家 4.75G，预填充 32.87m）</text>
+
+  <text x="28" y="378" font-size="9.5" font-weight="bold" fill="#b45309">全显存 SVD + --idx-int8</text>
+  <rect x="172" y="365" width="190" height="19" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+  <text x="369" y="378" font-size="9.6" font-weight="bold" fill="#b45309">31.99 tok/s（+11.5%，预填充省 38s）</text>
+
+  <text x="290" y="408" text-anchor="middle" font-size="9.2" fill="#64748b">Strata v0.2 已合入 Windows CUDA &amp; AMD HIP 双端：标准台式机开 --idx-int8 最快，吃紧环境叠 --kv-ssd</text>
+</svg>

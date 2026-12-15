@@ -5,9 +5,9 @@
       <stop offset="0.55" stop-color="#0f172a"/>
       <stop offset="1" stop-color="#062028"/>
     </linearGradient>
-    <linearGradient id="emeraldGlow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#10b981"/>
-      <stop offset="1" stop-color="#38bdf8"/>
+    <linearGradient id="amberGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#10b981"/>
     </linearGradient>
     <marker id="covArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
@@ -18,61 +18,62 @@
 
   <!-- Subtle background grid lines -->
   <line x1="0" y1="100" x2="900" y2="100" stroke="#1e293b" stroke-width="1"/>
-  <line x1="0" y1="400" x2="900" y2="400" stroke="#1e293b" stroke-width="1"/>
+  <line x1="0" y1="406" x2="900" y2="406" stroke="#1e293b" stroke-width="1"/>
 
   <!-- Top Tag & Issue Number -->
-  <rect x="48" y="34" width="268" height="30" rx="15" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
-  <text x="182" y="54" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6ee7b7">Strata v0.2 × RX 9070 XT 16G 实测</text>
-  <text x="852" y="55" text-anchor="end" font-size="15" font-weight="bold" fill="#64748b">No. 401</text>
+  <rect x="48" y="32" width="292" height="30" rx="15" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="194" y="52" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#6ee7b7">Strata v0.2 × RX 9070 XT 16G 实测</text>
+  <text x="852" y="53" text-anchor="end" font-size="15" font-weight="bold" fill="#64748b">No. 401</text>
 
   <!-- Main Title -->
-  <text x="48" y="106" font-size="33" font-weight="bold" fill="#f8fafc">把 1M 上下文 KV 挪进家用 SSD，反而更快？</text>
-  <text x="48" y="142" font-size="18.5" fill="#94a3b8">复现改造 MiniMax MFlashKV：SVD 扇区打包、13 段分段图、分时复用与预取祛魅</text>
+  <text x="48" y="104" font-size="32.5" font-weight="bold" fill="#f8fafc">复现 MFlashKV：把 KV 挪进家用 SSD 真能更快？</text>
+  <text x="48" y="140" font-size="18" fill="#94a3b8">标准台式机挪 SSD 与预取双双祛魅，顺着硬件时钟却意外解锁 INT8 索引大提速</text>
 
-  <!-- Left Box: NVMe SSD -->
-  <rect x="48" y="176" width="228" height="196" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
-  <text x="162" y="206" text-anchor="middle" font-size="18" font-weight="bold" fill="#38bdf8">本地 NVMe 固态硬盘</text>
-  <text x="162" y="230" text-anchor="middle" font-size="13" fill="#94a3b8">4,096 B 物理扇区（12 词元/块）</text>
+  <!-- Left Box: NVMe SSD & Time-Multiplexing -->
+  <rect x="48" y="172" width="232" height="204" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="164" y="202" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#38bdf8">家用 SSD 扇区按需引擎</text>
+  <text x="164" y="225" text-anchor="middle" font-size="12.5" fill="#94a3b8">12 词元装 4 KiB · 无缓冲 IOCP</text>
 
-  <rect x="68" y="246" width="188" height="34" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1"/>
-  <text x="162" y="268" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#e0f2fe">SVD 潜坐标 3.41 GiB</text>
+  <rect x="66" y="240" width="196" height="34" rx="6" fill="#0c4a6e" stroke="#0284c7" stroke-width="1"/>
+  <text x="164" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#e0f2fe">4,096 词元显存分时复用</text>
 
-  <rect x="68" y="290" width="188" height="34" rx="6" fill="#1e293b"/>
-  <text x="162" y="312" text-anchor="middle" font-size="12.5" fill="#cbd5e1">QD64 达 14.1 万 IOPS</text>
+  <rect x="66" y="284" width="196" height="34" rx="6" fill="#1e293b"/>
+  <text x="164" y="306" text-anchor="middle" font-size="12.5" fill="#7dd3fc">1M 文档预填充 KV 读盘 = 0</text>
 
-  <text x="162" y="352" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#38bdf8">1M 文档预填充 KV 读盘 = 0</text>
+  <text x="164" y="352" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fca5a5">满宽台式机初版：23.31 tok/s (-18.5%)</text>
 
   <!-- Arrow 1 -->
-  <line x1="282" y1="274" x2="330" y2="274" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#covArr)"/>
-  <text x="306" y="262" text-anchor="middle" font-size="11.5" fill="#7dd3fc">IOCP</text>
+  <line x1="286" y1="274" x2="328" y2="274" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#covArr)"/>
+  <text x="307" y="262" text-anchor="middle" font-size="11" fill="#7dd3fc">追查</text>
 
-  <!-- Middle Box: Pinned RAM & 13-Piece Graph -->
-  <rect x="336" y="196" width="186" height="156" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.6"/>
-  <text x="429" y="226" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#fbbf24">37.3 MiB 内存月台</text>
-  <text x="429" y="250" text-anchor="middle" font-size="12.5" fill="#fde68a">绕过系统缓存直通传输</text>
-  <line x1="356" y1="268" x2="502" y2="268" stroke="#334155" stroke-width="1"/>
-  <text x="429" y="294" text-anchor="middle" font-size="15" font-weight="bold" fill="#f8fafc">13 段 GPU 子图</text>
-  <text x="429" y="318" text-anchor="middle" font-size="12" fill="#94a3b8">CUDA &amp; AMD HIP 双端通吃</text>
-  <text x="429" y="338" text-anchor="middle" font-size="12" fill="#ef4444">跨层预取：读盘 2.66× 反慢 21%</text>
+  <!-- Middle Box: Prefetch Clock Autopsy -->
+  <rect x="334" y="186" width="204" height="176" rx="12" fill="#111827" stroke="#ef4444" stroke-width="1.6"/>
+  <text x="436" y="216" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#f87171">跨层预取 · 时钟破案</text>
+  <text x="436" y="240" text-anchor="middle" font-size="12.5" fill="#fecaca">离线重合 79.5% → 真机反慢 21%</text>
+  <line x1="354" y1="256" x2="518" y2="256" stroke="#334155" stroke-width="1"/>
+  <text x="436" y="280" text-anchor="middle" font-size="12.5" fill="#cbd5e1">热池截走 90.7% 好猜常客</text>
+  <text x="436" y="304" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fbbf24">前台等盘仅 3.1ms vs 扫目录 7.2ms</text>
+  <text x="436" y="330" text-anchor="middle" font-size="12" fill="#94a3b8">修掉拷贝瑕疵，揪出 FP32 索引包袱</text>
 
   <!-- Arrow 2 -->
-  <line x1="528" y1="274" x2="576" y2="274" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#covArr)"/>
-  <text x="552" y="262" text-anchor="middle" font-size="11.5" fill="#6ee7b7">按需</text>
+  <line x1="544" y1="274" x2="586" y2="274" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#covArr)"/>
+  <text x="565" y="262" text-anchor="middle" font-size="11" fill="#6ee7b7">解锁</text>
 
-  <!-- Right Box: 16G RX 9070 XT Time-Multiplexing -->
-  <rect x="582" y="176" width="270" height="196" rx="12" fill="#062c24" stroke="#10b981" stroke-width="2.0"/>
-  <text x="717" y="206" text-anchor="middle" font-size="18" font-weight="bold" fill="#34d399">物理 16G 显存 · 分时变身</text>
+  <!-- Right Box: Two Unexpected Optimizations -->
+  <rect x="592" y="172" width="260" height="204" rx="12" fill="#062c24" stroke="#10b981" stroke-width="2.0"/>
+  <text x="722" y="202" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#34d399">意外解锁引擎通用加速</text>
 
-  <rect x="602" y="222" width="230" height="34" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
-  <text x="717" y="244" text-anchor="middle" font-size="13" fill="#a7f3d0">常驻基底 0.42G + 热池 512M (90.8%)</text>
+  <rect x="604" y="218" width="236" height="32" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+  <text x="722" y="239" text-anchor="middle" font-size="12.2" fill="#a7f3d0">修掉初版多余拷贝：SSD 达 24.93 tok/s</text>
 
-  <rect x="602" y="266" width="230" height="52" rx="6" fill="url(#emeraldGlow)"/>
-  <text x="717" y="289" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#022c22">热门专家扩至 7.72 GiB</text>
-  <text x="717" y="309" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#064e3b">多腾 +2.97 GiB · 命中率 36.9%→50.1%</text>
+  <rect x="604" y="258" width="236" height="34" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+  <text x="722" y="280" text-anchor="middle" font-size="11.8" fill="#fde68a">INT8 索引：1.50G→0.39G (重合 99.1%)</text>
 
-  <text x="717" y="352" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#6ee7b7">1M 解码 23.31 tok/s（全显存 28.60）</text>
+  <rect x="604" y="302" width="236" height="58" rx="6" fill="url(#amberGold)"/>
+  <text x="722" y="325" text-anchor="middle" font-size="15.2" font-weight="bold" fill="#022c22">1M 全显存冲上 31.99 tok/s</text>
+  <text x="722" y="347" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#064e3b">1M SSD 追平至 28.56 tok/s (专家 8.76G)</text>
 
   <!-- Bottom Golden Takeaway -->
-  <text x="450" y="446" text-anchor="middle" font-size="16.5" font-weight="bold" fill="#e2e8f0">「家用台式机挪 SSD 不会比全显存更快，但能零预填充损耗多腾 3 GiB 日常保底显存」</text>
-  <text x="450" y="474" text-anchor="middle" font-size="13" fill="#64748b">靳岩岩的 AI 学习笔记 · 1M 八针盲压全员 8/8 满分 · 双平台 958.5 万浮点 0-bit diff 门禁</text>
+  <text x="450" y="446" text-anchor="middle" font-size="16" font-weight="bold" fill="#e2e8f0">「负结果不挽尊，深挖到底往往藏着真金矿：一句“索引凭什么用 FP32”把 16G 卡推上 32 tok/s」</text>
+  <text x="450" y="474" text-anchor="middle" font-size="13" fill="#64748b">靳岩岩的 AI 学习笔记 · Windows CUDA &amp; AMD HIP 双平台 · 1M 八针盲压全员 8/8 满分</text>
 </svg>
