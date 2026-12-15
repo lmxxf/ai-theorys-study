@@ -58,7 +58,7 @@
   <line x1="22" y1="260" x2="558" y2="260" stroke="#e2e8f0" stroke-width="1.2"/>
 
   <!-- Section 2: 2-Layer Lookahead Pipeline -->
-  <text x="22" y="280" font-size="11.0" font-weight="bold" fill="#0f172a">3. 后 66 层“提前两层下单”流水线（靠中间 3 段计算藏住读盘，续训 420B 词元禁本层补读）</text>
+  <text x="22" y="280" font-size="11.0" font-weight="bold" fill="#0f172a">3. 后 66 层“提前两层下单”流水线（靠中间 3 段计算藏住读盘，规则定死禁本层补读）</text>
 
   <!-- Main compute timeline row -->
   <rect x="22" y="294" width="84" height="36" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
@@ -88,7 +88,7 @@
 
   <rect x="474" y="290" width="84" height="44" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
   <text x="516" y="308" text-anchor="middle" font-size="9.3" font-weight="bold" fill="#065f46">第 ℓ 层 MSA2</text>
-  <text x="516" y="324" text-anchor="middle" font-size="8.3" font-weight="bold" fill="#047857">零等待直吃热池</text>
+  <text x="516" y="324" text-anchor="middle" font-size="8.3" font-weight="bold" fill="#047857">取数重叠直吃热池</text>
 
   <!-- Async SSD lookahead branch below -->
   <path d="M 118 316 L 118 376 L 142 376" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#mArrOrange)"/>
@@ -107,5 +107,5 @@
 
   <path d="M 468 376 L 516 376 L 516 338" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#mArrGreen)"/>
 
-  <text x="290" y="426" text-anchor="middle" font-size="9.0" fill="#64748b">代价：第 ℓ 层不许重选补单，未重训模型 32K 检索从 81.8% 崩至 32.8%，须续训 4,200 亿词元适应盲点菜</text>
+  <text x="290" y="426" text-anchor="middle" font-size="9.0" fill="#64748b">代价：未重训早期 32K 检索从 81.8% 崩至 32.8%（表 4），须在后期检查点分阶段续训 4,200 亿词元适应</text>
 </svg>

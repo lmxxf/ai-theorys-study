@@ -54,5 +54,5 @@
   <rect x="172" y="371" width="116" height="17" rx="3" fill="#fca5a5" stroke="#dc2626" stroke-width="1"/>
   <text x="295" y="384" font-size="9.8" font-weight="bold" fill="#991b1b">18.44 tok/s（再慢 -20.9%，读盘 2.66×）</text>
 
-  <text x="290" y="403" text-anchor="middle" font-size="9.2" fill="#64748b">结论：不改主干权重的精确模式下，关闭预测预取、靠共享热池 + 13 段子图按需合并直读为最优解</text>
+  <text x="290" y="403" text-anchor="middle" font-size="9.2" fill="#64748b">结论：不改主干权重的精确模式下，默认关闭跨层投影预取、靠共享热池 + 13 段子图按需直读更为稳妥</text>
 </svg>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 426" width="580" height="426" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
   <rect width="580" height="426" fill="#ffffff"/>
 
-  <text x="290" y="24" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#111827">意外收获：从预取时钟排查到 INT8 索引压缩，16G 卡冲上 32 tok/s</text>
+  <text x="290" y="24" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#111827">意外收获：从预取时钟排查到 INT8 索引压缩，16G 卡逼近 32 tok/s</text>
   <text x="290" y="42" text-anchor="middle" font-size="10.0" fill="#64748b">顺手修掉初版 SSD 多余拷贝，并将 12 层常驻 QSA 索引从 FP32 压为 INT8（省 1.04 GiB 显存）</text>
 
   <!-- Panel 1: Hardware clock breakdown & Indexer quantization -->
@@ -40,7 +40,7 @@
   <text x="349" y="298" font-size="9.5" font-weight="bold" fill="#047857">28.56 tok/s（专家 8.76G / 56.0%）</text>
 
   <!-- Full VRAM track -->
-  <text x="24" y="329" font-size="10.2" font-weight="bold" fill="#0f172a">全显存主线（默认全驻 VRAM）：单开 --idx-int8 直接吃满红利，冲破 32 tok/s</text>
+  <text x="24" y="329" font-size="10.2" font-weight="bold" fill="#0f172a">全显存主线（默认全驻 VRAM）：单开 --idx-int8 直接吃满红利，逼近 32 tok/s</text>
 
   <text x="28" y="352" font-size="9.5" fill="#334155">全显存 SVD (FP32 索引)</text>
   <rect x="172" y="339" width="171" height="19" rx="3" fill="#64748b"/>

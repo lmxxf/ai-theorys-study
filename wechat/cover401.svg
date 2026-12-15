@@ -52,7 +52,7 @@
   <text x="436" y="240" text-anchor="middle" font-size="12.5" fill="#fecaca">离线重合 79.5% → 真机反慢 21%</text>
   <line x1="354" y1="256" x2="518" y2="256" stroke="#334155" stroke-width="1"/>
   <text x="436" y="280" text-anchor="middle" font-size="12.5" fill="#cbd5e1">热池截走 90.7% 好猜常客</text>
-  <text x="436" y="304" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fbbf24">前台等盘仅 3.1ms vs 扫目录 7.2ms</text>
+  <text x="436" y="304" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#fbbf24">等盘仅 3.1ms vs 扫目录+排序 7.2ms</text>
   <text x="436" y="330" text-anchor="middle" font-size="12" fill="#94a3b8">修掉拷贝瑕疵，揪出 FP32 索引包袱</text>
 
   <!-- Arrow 2 -->
@@ -74,6 +74,6 @@
   <text x="722" y="347" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#064e3b">1M SSD 追平至 28.56 tok/s (专家 8.76G)</text>
 
   <!-- Bottom Golden Takeaway -->
-  <text x="450" y="446" text-anchor="middle" font-size="16" font-weight="bold" fill="#e2e8f0">「负结果不挽尊，深挖到底往往藏着真金矿：一句“索引凭什么用 FP32”把 16G 卡推上 32 tok/s」</text>
+  <text x="450" y="446" text-anchor="middle" font-size="16" font-weight="bold" fill="#e2e8f0">「负结果不挽尊，深挖到底往往藏着真金矿：一句“索引凭什么用 FP32”把 16G 卡推至约 32 tok/s」</text>
   <text x="450" y="474" text-anchor="middle" font-size="13" fill="#64748b">靳岩岩的 AI 学习笔记 · Windows CUDA &amp; AMD HIP 双平台 · 1M 八针盲压全员 8/8 满分</text>
 </svg>
