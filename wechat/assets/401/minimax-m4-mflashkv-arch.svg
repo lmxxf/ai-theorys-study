@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 448" width="580" height="448" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="580" height="448" fill="#ffffff"/>
+
+  <defs>
+    <marker id="mArrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="mArrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="mArrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <text x="290" y="23" text-anchor="middle" font-size="13.8" font-weight="bold" fill="#111827">MiniMax-M4（68 层全员稀疏）与 MFlashKV 的模型-存储咬合架构</text>
+  <text x="290" y="41" text-anchor="middle" font-size="10.0" fill="#64748b">2.74T 总参 / 66B 激活（7,168 维）：16 词元凑满 4 KiB 扇区，后 66 层提前两层下单零补读</text>
+
+  <!-- Section 1: Left 68-layer stack & Right MSA2 vector layout -->
+  <text x="22" y="63" font-size="11.0" font-weight="bold" fill="#0f172a">1. 主干 68 层排布（前 4 稠密 + 后 64 MoE）</text>
+  <text x="274" y="63" font-size="11.0" font-weight="bold" fill="#0f172a">2. 单层 MSA2 共享键值与常驻索引器</text>
+
+  <!-- Left column: Layer stack -->
+  <rect x="22" y="72" width="234" height="44" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="139" y="90" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#334155">第 0–1 层：MSA2 + 稠密 FFN</text>
+  <text x="139" y="106" text-anchor="middle" font-size="8.8" fill="#64748b">特例：无“两层前”，本层输入当场选块</text>
+
+  <rect x="22" y="122" width="234" height="40" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="139" y="139" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#0369a1">第 2–3 层：MSA2 + 稠密 FFN</text>
+  <text x="139" y="154" text-anchor="middle" font-size="8.8" fill="#0284c7">起挂入 SSD 提前 2 层异步预取流水线</text>
+
+  <rect x="22" y="168" width="234" height="62" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="139" y="186" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#065f46">第 4–67 层（64 层）：MSA2 + MoE</text>
+  <text x="139" y="202" text-anchor="middle" font-size="8.9" fill="#047857">384 个 FP4 路由专家选 Top-4 + 1 个 FP8 共享</text>
+  <text x="139" y="218" text-anchor="middle" font-size="8.9" font-weight="bold" fill="#065f46">第 2–67 共 66 层全走 SSD 跨两层预取</text>
+
+  <text x="139" y="245" text-anchor="middle" font-size="8.6" fill="#64748b">（外挂：32 层视觉编码器 + 5 层投机草稿头）</text>
+
+  <!-- Right column: MSA2 internal byte anatomy -->
+  <rect x="274" y="72" width="284" height="102" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="416" y="89" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#1d4ed8">主注意力分支（128 查询头共享 1 个 256B FP8 向量）</text>
+
+  <rect x="286" y="97" width="82" height="26" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="327" y="114" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1e40af">前 64 维 RoPE</text>
+
+  <rect x="370" y="97" width="176" height="26" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1"/>
+  <text x="458" y="114" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1e3a8a">后 192 维不旋转（直取作 Value）</text>
+
+  <text x="416" y="139" text-anchor="middle" font-size="8.8" fill="#1e293b">Key 用满 256 维，Value 截后 192 维（免反旋误差）</text>
+  <text x="416" y="156" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#0369a1">16 词元 × 256 B = 4,096 B（对齐 1 个 4 KiB 扇区）</text>
+  <text x="416" y="169" text-anchor="middle" font-size="8.5" fill="#475569">每步仅取 128 块（2,048 词元）· 历史存离线裸 SSD</text>
+
+  <rect x="274" y="182" width="284" height="66" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="416" y="199" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#b45309">常驻索引器（16 查询头 + 1 个 128 维键头）</text>
+  <text x="416" y="216" text-anchor="middle" font-size="8.9" fill="#78350f">每 4 词元池化合 1 个 FP4 代表键（18 B / 词元 / 层）</text>
+  <text x="416" y="234" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#92400e">1M 上下文 68 层共 1.20 GiB，100% 钉死在显存</text>
+
+  <line x1="22" y1="260" x2="558" y2="260" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Section 2: 2-Layer Lookahead Pipeline -->
+  <text x="22" y="280" font-size="11.0" font-weight="bold" fill="#0f172a">3. 后 66 层“提前两层下单”流水线（靠中间 3 段计算藏住读盘，续训 420B 词元禁本层补读）</text>
+
+  <!-- Main compute timeline row -->
+  <rect x="22" y="294" width="84" height="36" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="64" y="310" text-anchor="middle" font-size="9.0" font-weight="bold" fill="#0369a1">第 ℓ-2 层</text>
+  <text x="64" y="323" text-anchor="middle" font-size="8.6" fill="#0369a1">MSA2 注意力</text>
+
+  <line x1="106" y1="312" x2="132" y2="312" stroke="#0284c7" stroke-width="1.6" marker-end="url(#mArrBlue)"/>
+  <circle cx="118" cy="312" r="3.5" fill="#d97706"/>
+
+  <rect x="136" y="294" width="90" height="36" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="181" y="310" text-anchor="middle" font-size="8.7" font-weight="bold" fill="#334155">第 ℓ-2 层 MoE/FFN</text>
+  <text x="181" y="323" text-anchor="middle" font-size="8.4" fill="#64748b">掩盖窗口 ①</text>
+
+  <line x1="226" y1="312" x2="246" y2="312" stroke="#64748b" stroke-width="1.4"/>
+
+  <rect x="248" y="294" width="90" height="36" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="293" y="310" text-anchor="middle" font-size="9.0" font-weight="bold" fill="#334155">第 ℓ-1 层 MSA2</text>
+  <text x="293" y="323" text-anchor="middle" font-size="8.4" fill="#64748b">掩盖窗口 ②</text>
+
+  <line x1="338" y1="312" x2="358" y2="312" stroke="#64748b" stroke-width="1.4"/>
+
+  <rect x="360" y="294" width="90" height="36" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+  <text x="405" y="310" text-anchor="middle" font-size="8.7" font-weight="bold" fill="#334155">第 ℓ-1 层 MoE/FFN</text>
+  <text x="405" y="323" text-anchor="middle" font-size="8.4" fill="#64748b">掩盖窗口 ③</text>
+
+  <line x1="450" y1="312" x2="470" y2="312" stroke="#059669" stroke-width="1.6" marker-end="url(#mArrGreen)"/>
+
+  <rect x="474" y="290" width="84" height="44" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="516" y="308" text-anchor="middle" font-size="9.3" font-weight="bold" fill="#065f46">第 ℓ 层 MSA2</text>
+  <text x="516" y="324" text-anchor="middle" font-size="8.3" font-weight="bold" fill="#047857">零等待直吃热池</text>
+
+  <!-- Async SSD lookahead branch below -->
+  <path d="M 118 316 L 118 376 L 142 376" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#mArrOrange)"/>
+  <text x="72" y="355" text-anchor="middle" font-size="8.3" font-weight="bold" fill="#b45309">抽进前馈层前</text>
+  <text x="72" y="367" text-anchor="middle" font-size="8.4" font-weight="bold" fill="#b45309">半成品残差</text>
+
+  <rect x="146" y="354" width="136" height="44" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="214" y="372" text-anchor="middle" font-size="9.0" font-weight="bold" fill="#92400e">扫第 ℓ 层常驻 FP4 索引</text>
+  <text x="214" y="388" text-anchor="middle" font-size="8.4" fill="#78350f">提前定死 Top-128 扇区号</text>
+
+  <line x1="282" y1="376" x2="310" y2="376" stroke="#d97706" stroke-width="1.6" marker-end="url(#mArrOrange)"/>
+
+  <rect x="314" y="354" width="154" height="44" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="391" y="372" text-anchor="middle" font-size="9.0" font-weight="bold" fill="#b91c1c">查共享 LRU 热池 + 裸盘拉取</text>
+  <text x="391" y="388" text-anchor="middle" font-size="8.4" fill="#7f1d1d">GPU 直敲 NVMe 门铃读 4 KiB 块</text>
+
+  <path d="M 468 376 L 516 376 L 516 338" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#mArrGreen)"/>
+
+  <text x="290" y="426" text-anchor="middle" font-size="9.0" fill="#64748b">代价：第 ℓ 层不许重选补单，未重训模型 32K 检索从 81.8% 崩至 32.8%，须续训 4,200 亿词元适应盲点菜</text>
+</svg>
