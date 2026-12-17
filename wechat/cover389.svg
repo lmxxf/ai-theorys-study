@@ -104,7 +104,7 @@
 
     <text x="0" y="242" font-size="14" fill="#94a3b8">• 约百倍倒挂：双内核仓获 6,559 星，上游 macOS-DroidVM 仅 65 星</text>
     <text x="0" y="276" font-size="14" fill="#94a3b8">• 桌面加速：4KB 页 XNU + Turnip 驱动，267 次采样破锁进 Aqua</text>
-    <text x="0" y="310" font-size="14" fill="#94a3b8">• 长期排障：修复 UID 进程计数 -6 漂移与 EL2 页表映射压力</text>
+    <text x="0" y="310" font-size="14" fill="#94a3b8">• 长期排障：修复进程计数 -6 漂移、内存碎片拒启与多日闪屏</text>
     <text x="0" y="344" font-size="14" fill="#fbbf24">• 一键开源：用户态 2 MiB 大页池 + Auto-KABI 驱动审计套件上线</text>
 
     <text x="512" y="402" text-anchor="end" font-size="13" font-weight="bold" fill="#64748b">No.389</text>
