@@ -3,13 +3,13 @@
 
   <!-- 标题 -->
   <text x="290" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">DSH 前后端插件的三条标准通信管道与适用场景</text>
-  <text x="290" y="50" text-anchor="middle" font-size="12" fill="#6b7280">按“是否经过大模型推理”与“是否需要长连接推送”严格分流</text>
+  <text x="290" y="50" text-anchor="middle" font-size="12" fill="#6b7280">按“普通跨包调用 / 双面包内部同步 / 经过大模型工具推理”三类场景对号入座</text>
 
   <!-- 管道一 -->
   <rect x="20" y="70" width="540" height="172" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
   <rect x="20" y="70" width="540" height="32" rx="8" fill="#334155"/>
   <rect x="20" y="90" width="540" height="12" fill="#334155"/>
-  <text x="36" y="91" font-size="13" font-weight="700" fill="#ffffff">管道一：宿主鉴权 HTTP 路由（确定性业务读写 · 不经过大模型）</text>
+  <text x="36" y="91" font-size="13" font-weight="700" fill="#ffffff">场景一：普通前端插件给后端插件发消息（宿主鉴权 HTTP 路由）</text>
 
   <rect x="36" y="116" width="146" height="58" rx="5" fill="#ffffff" stroke="#94a3b8"/>
   <text x="109" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">前端插件 (client.js)</text>
@@ -32,7 +32,7 @@
   <rect x="20" y="258" width="540" height="178" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
   <rect x="20" y="258" width="540" height="32" rx="8" fill="#1d4ed8"/>
   <rect x="20" y="278" width="540" height="12" fill="#1d4ed8"/>
-  <text x="36" y="279" font-size="13" font-weight="700" fill="#ffffff">管道二：TypeRT 强类型远程调用与多路复用流（实时状态同步 · 不经过大模型）</text>
+  <text x="36" y="279" font-size="13" font-weight="700" fill="#ffffff">场景二：前后端一体插件内部两端组件通信（Typert + /api/remote.mux）</text>
 
   <rect x="36" y="304" width="152" height="62" rx="5" fill="#ffffff" stroke="#93c5fd"/>
   <text x="112" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">双面插件 · 浏览器端</text>
@@ -57,7 +57,7 @@
   <rect x="20" y="452" width="540" height="208" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
   <rect x="20" y="452" width="540" height="32" rx="8" fill="#15803d"/>
   <rect x="20" y="472" width="540" height="12" fill="#15803d"/>
-  <text x="36" y="473" font-size="13" font-weight="700" fill="#ffffff">管道三：Agent 工具双轨输出（穿过模型推理循环 · 会话永久留痕）</text>
+  <text x="36" y="473" font-size="13" font-weight="700" fill="#ffffff">场景三：经过后端推理循环时，工具同时向模型与前端卡片交差</text>
 
   <!-- 后端 defineTool 分叉 -->
   <rect x="36" y="502" width="150" height="72" rx="5" fill="#ffffff" stroke="#86efac"/>
