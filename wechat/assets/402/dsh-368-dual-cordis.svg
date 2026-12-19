@@ -15,7 +15,7 @@
        15/368  = 4.08%  -> 22px
   -->
   <rect x="24" y="92" width="358" height="28" rx="4" fill="#1e3a8a"/>
-  <text x="203" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">纯后端包 248 (67.4%)</text>
+  <text x="203" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">后端核心/工具与基础包 248 (67.4%)</text>
 
   <rect x="384" y="92" width="85" height="28" rx="4" fill="#0f766e"/>
   <text x="426" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">纯前端 60</text>
@@ -28,16 +28,16 @@
   <!-- 四分类说明小表 -->
   <rect x="24" y="130" width="532" height="122" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
   <circle cx="40" cy="150" r="5" fill="#1e3a8a"/>
-  <text x="52" y="154" font-size="12" fill="#1f2937"><tspan font-weight="700">纯后端核心与工具包（248 个）：</tspan>仅 lib/index.js，管模型请求、工具循环与会话落盘</text>
+  <text x="52" y="154" font-size="12" fill="#1f2937"><tspan font-weight="700">后端核心、工具与基础包（248 个）：</tspan>无 dsh.client，管模型请求、工具循环与会话落盘</text>
 
   <circle cx="40" cy="178" r="5" fill="#0f766e"/>
-  <text x="52" y="182" font-size="12" fill="#1f2937"><tspan font-weight="700">纯前端界面包（60 个）：</tspan>带 dsh.client + 空后端占位 apply()，只向浏览器插槽塞组件</text>
+  <text x="52" y="182" font-size="12" fill="#1f2937"><tspan font-weight="700">纯前端界面包（60 个）：</tspan>带 dsh.client + 后端仅空占位 apply()，向浏览器插槽塞组件</text>
 
   <circle cx="40" cy="206" r="5" fill="#b45309"/>
-  <text x="52" y="210" font-size="12" fill="#1f2937"><tspan font-weight="700">跨端插件包（45 个）：</tspan>同包兼具 Node 服务与浏览器代理（如 session / job 控制器）</text>
+  <text x="52" y="210" font-size="12" fill="#1f2937"><tspan font-weight="700">跨端插件包（45 个）：</tspan>带 dsh.client 且兼具 Node 服务与浏览器模块（如 session / job）</text>
 
   <circle cx="40" cy="234" r="5" fill="#6d28d9"/>
-  <text x="52" y="238" font-size="11.5" fill="#1f2937"><tspan font-weight="700">纯配置组合包 Bundle（15 个）：</tspan>无业务 JS，仅靠 patch.yml 组装套餐（如 dsh-base）</text>
+  <text x="52" y="238" font-size="11.5" fill="#1f2937"><tspan font-weight="700">纯配置组合包 Bundle（15 个）：</tspan>以 patch.yml 组装套餐为主（如 dsh-base，全仓共 26 个声明）</text>
 
   <!-- 分隔虚线 -->
   <line x1="24" y1="268" x2="556" y2="268" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -63,7 +63,7 @@
 
   <!-- dsh-client-modules 扫描器横条 -->
   <rect x="40" y="410" width="500" height="46" rx="5" fill="#dbeafe" stroke="#3b82f6"/>
-  <text x="290" y="430" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">dsh-client-modules 服务（扫描启用且带 dsh.client 的条目，默认 88 个）</text>
+  <text x="290" y="430" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">dsh-client-modules 服务（88 个静态候选，动态过滤后激活 86 个）</text>
   <text x="290" y="447" text-anchor="middle" font-size="11" fill="#1e3a8a">按依赖拓扑排序 → 向首页注入 window.__DSH_BOOT__ 启动图与静态脚本路由</text>
 
   <!-- 中间向下箭头桥梁 -->
@@ -74,7 +74,7 @@
 
   <!-- 下半框：浏览器侧 Client Cordis -->
   <rect x="24" y="526" width="532" height="164" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="40" y="549" font-size="13" font-weight="700" fill="#115e59">前端浏览器标签页 · Client Cordis 容器（按 __DSH_BOOT__ 激活 88 个前端模块）</text>
+  <text x="40" y="549" font-size="13" font-weight="700" fill="#115e59">前端浏览器标签页 · Client Cordis 容器（按 __DSH_BOOT__ 默认激活 86 个模块）</text>
 
   <rect x="40" y="563" width="238" height="54" rx="5" fill="#ffffff" stroke="#fdba74"/>
   <text x="159" y="584" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">跨端插件包 · 浏览器端</text>
@@ -86,5 +86,5 @@
 
   <rect x="40" y="629" width="500" height="46" rx="5" fill="#ccfbf1" stroke="#14b8a6"/>
   <text x="290" y="649" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">插槽注册中心 ctx.slots（SlotMap 合并共 142 个强类型界面插槽）</text>
-  <text x="290" y="666" text-anchor="middle" font-size="11" fill="#0f766e">从顶层 root → 左栏 sidebar.panellist → 主画布 main → 聊天卡片 tool.call.toolview</text>
+  <text x="290" y="666" text-anchor="middle" font-size="11" fill="#0f766e">顶层 root 分区拼装：左栏 sidebar.panellist ｜ 主画布 main ｜ 聊天卡片 tool.call.toolview</text>
 </svg>

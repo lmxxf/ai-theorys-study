@@ -30,10 +30,10 @@
   <!-- 左半场：后端 Host Cordis -->
   <rect x="48" y="136" width="336" height="276" rx="12" fill="url(#hostCard)" stroke="#3b82f6" stroke-width="1.5"/>
   <text x="70" y="166" font-size="17" font-weight="700" fill="#93c5fd">Node.js 宿主 · Host Cordis</text>
-  <text x="70" y="188" font-size="12.5" fill="#cbd5e1">backend.patch.yml · 221 顶层配置条目</text>
+  <text x="70" y="188" font-size="12.5" fill="#cbd5e1">默认 web 展开 221 顶层条目 + 4 套角色预设</text>
 
   <rect x="68" y="206" width="296" height="52" rx="7" fill="#0f172a" fill-opacity="0.65" stroke="#60a5fa" stroke-width="1"/>
-  <text x="84" y="228" font-size="13.5" font-weight="700" fill="#f8fafc">248 纯后端包 · lib/index.js</text>
+  <text x="84" y="228" font-size="13.5" font-weight="700" fill="#f8fafc">248 后端核心与基础包 · index.js</text>
   <text x="84" y="247" font-size="12" fill="#94a3b8">Agent 循环 · 工具沙盒 · JSONL 存储</text>
 
   <rect x="68" y="270" width="296" height="52" rx="7" fill="#0f172a" fill-opacity="0.65" stroke="#f59e0b" stroke-width="1"/>
@@ -67,14 +67,14 @@
   <!-- 右半场：浏览器 Client Cordis -->
   <rect x="518" y="136" width="334" height="276" rx="12" fill="url(#clientCard)" stroke="#14b8a6" stroke-width="1.5"/>
   <text x="540" y="166" font-size="17" font-weight="700" fill="#5eead4">浏览器页面 · Client Cordis</text>
-  <text x="540" y="188" font-size="12.5" fill="#ccfbf1">frontend.patch.yml · 88 默认激活前端模块</text>
+  <text x="540" y="188" font-size="12.5" fill="#ccfbf1">88 静态前端候选 · 动态过滤后激活 86 模块</text>
 
   <rect x="538" y="206" width="294" height="52" rx="7" fill="#0f172a" fill-opacity="0.65" stroke="#2dd4bf" stroke-width="1"/>
   <text x="554" y="228" font-size="13.5" font-weight="700" fill="#f8fafc">__ModuleLoader__.load()</text>
   <text x="554" y="247" font-size="12" fill="#94a3b8">lib/client.js 懒实例化 + 共享 React 19</text>
 
   <rect x="538" y="270" width="294" height="52" rx="7" fill="#0f172a" fill-opacity="0.65" stroke="#f59e0b" stroke-width="1"/>
-  <text x="554" y="292" font-size="13.5" font-weight="700" fill="#fde68a">45 跨端浏览器组件 + 60 前端包</text>
+  <text x="554" y="292" font-size="13.5" font-weight="700" fill="#fde68a">105 声明 dsh.client（45 跨端 + 60 纯 UI）</text>
   <text x="554" y="311" font-size="12" fill="#cbd5e1">响应式 Store · 断线续流 · 独立样式表</text>
 
   <rect x="538" y="334" width="294" height="58" rx="7" fill="#0f172a" fill-opacity="0.65" stroke="#4ade80" stroke-width="1"/>
