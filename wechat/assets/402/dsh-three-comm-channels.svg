@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 680" width="580" height="680" font-family="'PingFang SC', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <rect width="580" height="680" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="290" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">DSH 前后端插件的三条标准通信管道与适用场景</text>
+  <text x="290" y="50" text-anchor="middle" font-size="12" fill="#6b7280">按“是否经过大模型推理”与“是否需要长连接推送”严格分流</text>
+
+  <!-- 管道一 -->
+  <rect x="20" y="70" width="540" height="172" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="20" y="70" width="540" height="32" rx="8" fill="#334155"/>
+  <rect x="20" y="90" width="540" height="12" fill="#334155"/>
+  <text x="36" y="91" font-size="13" font-weight="700" fill="#ffffff">管道一：宿主鉴权 HTTP 路由（确定性业务读写 · 不经过大模型）</text>
+
+  <rect x="36" y="116" width="146" height="58" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="109" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">前端插件 (client.js)</text>
+  <text x="109" y="159" text-anchor="middle" font-size="11" fill="#475569">fetch('/api/my-app')</text>
+
+  <line x1="184" y1="145" x2="366" y2="145" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="372,145 363,140 363,150" fill="#334155"/>
+  <polygon points="182,145 191,140 191,150" fill="#334155"/>
+  <text x="278" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">POST / GET JSON</text>
+  <text x="278" y="162" text-anchor="middle" font-size="10.5" fill="#64748b">自动核验宿主 Peer 登录态</text>
+
+  <rect x="376" y="116" width="168" height="58" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="460" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">后端插件 (index.js)</text>
+  <text x="460" y="159" text-anchor="middle" font-size="11" fill="#475569">ctx.webServer / connection</text>
+
+  <text x="36" y="198" font-size="11.5" fill="#334155"><tspan font-weight="700">典型用途：</tspan>拉取外部业务列表、表单提交、以及将 DSH sessionId 与外部用户身份安全绑定。</text>
+  <text x="36" y="218" font-size="11.5" fill="#475569"><tspan font-weight="700">安全优势：</tspan>默认 auth: 'required' 拦截未授权访问，外部系统密钥只留在后端内存。</text>
+
+  <!-- 管道二 -->
+  <rect x="20" y="258" width="540" height="178" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="20" y="258" width="540" height="32" rx="8" fill="#1d4ed8"/>
+  <rect x="20" y="278" width="540" height="12" fill="#1d4ed8"/>
+  <text x="36" y="279" font-size="13" font-weight="700" fill="#ffffff">管道二：TypeRT 强类型远程调用与多路复用流（实时状态同步 · 不经过大模型）</text>
+
+  <rect x="36" y="304" width="152" height="62" rx="5" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="112" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">双面插件 · 浏览器端</text>
+  <text x="112" y="346" text-anchor="middle" font-size="11" fill="#475569">remote.job.follow()</text>
+  <text x="112" y="361" text-anchor="middle" font-size="10.5" fill="#64748b">引用计数共享同一条流</text>
+
+  <line x1="190" y1="335" x2="366" y2="335" stroke="#1d4ed8" stroke-width="2"/>
+  <polygon points="372,335 363,330 363,340" fill="#1d4ed8"/>
+  <polygon points="188,335 197,330 197,340" fill="#1d4ed8"/>
+  <text x="278" y="325" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">WebSocket /api/remote.mux</text>
+  <text x="278" y="352" text-anchor="middle" font-size="10.5" fill="#1e3a8a">单调用 RPC + AsyncIterable 推流</text>
+
+  <rect x="376" y="304" width="168" height="62" rx="5" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="460" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">双面插件 · Node 端</text>
+  <text x="460" y="346" text-anchor="middle" font-size="11" fill="#475569">TypertRemoteService</text>
+  <text x="460" y="361" text-anchor="middle" font-size="10.5" fill="#64748b">@Remote({ mode: 'stream' })</text>
+
+  <text x="36" y="390" font-size="11.5" fill="#1e3a8a"><tspan font-weight="700">典型用途：</tspan>官方 45 个双面插件主力机制——会话控制、后台任务日志实时滚动、终端与文件树监听。</text>
+  <text x="36" y="410" font-size="11.5" fill="#1e40af"><tspan font-weight="700">工程优势：</tspan>所有订阅复用同一根 WebSocket 通道，断线重连后按游标自动续接，无需手写退订协议。</text>
+
+  <!-- 管道三 -->
+  <rect x="20" y="452" width="540" height="208" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="20" y="452" width="540" height="32" rx="8" fill="#15803d"/>
+  <rect x="20" y="472" width="540" height="12" fill="#15803d"/>
+  <text x="36" y="473" font-size="13" font-weight="700" fill="#ffffff">管道三：Agent 工具双轨输出（穿过模型推理循环 · 会话永久留痕）</text>
+
+  <!-- 后端 defineTool 分叉 -->
+  <rect x="36" y="502" width="150" height="72" rx="5" fill="#ffffff" stroke="#86efac"/>
+  <text x="111" y="525" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">后端 defineTool</text>
+  <text x="111" y="544" text-anchor="middle" font-size="11" fill="#374151">执行本地/远程工具</text>
+  <text x="111" y="561" text-anchor="middle" font-size="10.5" fill="#15803d">一次返回双轨载荷</text>
+
+  <!-- 上轨：喂给大模型 -->
+  <line x1="188" y1="520" x2="342" y2="512" stroke="#b45309" stroke-width="1.8"/>
+  <polygon points="348,512 339,508 340,517" fill="#b45309"/>
+  <text x="266" y="507" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">output.text（精简纯文本）</text>
+
+  <rect x="352" y="494" width="192" height="36" rx="5" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="448" y="516" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">喂给大模型继续下一轮思考</text>
+
+  <!-- 下轨：喂给前端卡片 -->
+  <line x1="188" y1="554" x2="342" y2="564" stroke="#15803d" stroke-width="1.8"/>
+  <polygon points="348,564 340,559 339,568" fill="#15803d"/>
+  <text x="266" y="574" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">presentationMeta（纯 JSON）</text>
+
+  <rect x="352" y="542" width="192" height="44" rx="5" fill="#ffffff" stroke="#4ade80"/>
+  <text x="448" y="561" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">落盘 JSONL + 推前端插槽</text>
+  <text x="448" y="578" text-anchor="middle" font-size="10.5" fill="#15803d">tool.call.toolview 渲交互卡片</text>
+
+  <text x="36" y="612" font-size="11.5" fill="#14532d"><tspan font-weight="700">核心铁律：</tspan>严禁把 HTML 或大段界面渲染数据塞进给模型看的 text 里浪费上下文窗口。</text>
+  <text x="36" y="632" font-size="11.5" fill="#166534"><tspan font-weight="700">回放保证：</tspan>presentationMeta 随会话日志持久化，刷新网页或数月后重开历史对话卡片依然完好。</text>
+</svg>
