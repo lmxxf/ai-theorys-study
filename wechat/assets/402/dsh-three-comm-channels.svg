@@ -3,7 +3,7 @@
 
   <!-- 标题 -->
   <text x="290" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">DSH 前后端插件的三条标准通信管道与适用场景</text>
-  <text x="290" y="50" text-anchor="middle" font-size="12" fill="#6b7280">按“普通跨包调用 / 双面包内部同步 / 经过大模型工具推理”三类场景对号入座</text>
+  <text x="290" y="50" text-anchor="middle" font-size="12" fill="#6b7280">按“普通跨包调用 / 跨端包内部同步 / 经过大模型工具推理”三类场景对号入座</text>
 
   <!-- 管道一 -->
   <rect x="20" y="70" width="540" height="172" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
@@ -32,10 +32,10 @@
   <rect x="20" y="258" width="540" height="178" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
   <rect x="20" y="258" width="540" height="32" rx="8" fill="#1d4ed8"/>
   <rect x="20" y="278" width="540" height="12" fill="#1d4ed8"/>
-  <text x="36" y="279" font-size="13" font-weight="700" fill="#ffffff">场景二：前后端一体插件内部两端组件通信（Typert + /api/remote.mux）</text>
+  <text x="36" y="279" font-size="13" font-weight="700" fill="#ffffff">场景二：跨端插件包内部两端组件通信（Typert + /api/remote.mux）</text>
 
   <rect x="36" y="304" width="152" height="62" rx="5" fill="#ffffff" stroke="#93c5fd"/>
-  <text x="112" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">双面插件 · 浏览器端</text>
+  <text x="112" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">跨端插件 · 浏览器端</text>
   <text x="112" y="346" text-anchor="middle" font-size="11" fill="#475569">remote.job.follow()</text>
   <text x="112" y="361" text-anchor="middle" font-size="10.5" fill="#64748b">引用计数共享同一条流</text>
 
@@ -46,11 +46,11 @@
   <text x="278" y="352" text-anchor="middle" font-size="10.5" fill="#1e3a8a">单调用 RPC + AsyncIterable 推流</text>
 
   <rect x="376" y="304" width="168" height="62" rx="5" fill="#ffffff" stroke="#93c5fd"/>
-  <text x="460" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">双面插件 · Node 端</text>
+  <text x="460" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">跨端插件 · Node 端</text>
   <text x="460" y="346" text-anchor="middle" font-size="11" fill="#475569">TypertRemoteService</text>
   <text x="460" y="361" text-anchor="middle" font-size="10.5" fill="#64748b">@Remote({ mode: 'stream' })</text>
 
-  <text x="36" y="390" font-size="11.5" fill="#1e3a8a"><tspan font-weight="700">典型用途：</tspan>官方 45 个双面插件主力机制——会话控制、后台任务日志实时滚动、终端与文件树监听。</text>
+  <text x="36" y="390" font-size="11.5" fill="#1e3a8a"><tspan font-weight="700">典型用途：</tspan>官方 45 个跨端插件包主力机制——会话控制、后台任务日志实时滚动、终端与文件树监听。</text>
   <text x="36" y="410" font-size="11.5" fill="#1e40af"><tspan font-weight="700">工程优势：</tspan>所有订阅复用同一根 WebSocket 通道，断线重连后按游标自动续接，无需手写退订协议。</text>
 
   <!-- 管道三 -->

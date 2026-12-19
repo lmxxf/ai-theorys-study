@@ -21,7 +21,7 @@
   <text x="426" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">纯前端 60</text>
 
   <rect x="471" y="92" width="63" height="28" rx="4" fill="#b45309"/>
-  <text x="502" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">双面 45</text>
+  <text x="502" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">跨端 45</text>
 
   <rect x="536" y="92" width="20" height="28" rx="3" fill="#6d28d9"/>
 
@@ -34,7 +34,7 @@
   <text x="52" y="182" font-size="12" fill="#1f2937"><tspan font-weight="700">纯前端界面包（60 个）：</tspan>带 dsh.client + 空后端占位 apply()，只向浏览器插槽塞组件</text>
 
   <circle cx="40" cy="206" r="5" fill="#b45309"/>
-  <text x="52" y="210" font-size="12" fill="#1f2937"><tspan font-weight="700">前后端双面插件包（45 个）：</tspan>同包兼具 Node 服务与浏览器代理（如 session / job 控制器）</text>
+  <text x="52" y="210" font-size="12" fill="#1f2937"><tspan font-weight="700">跨端插件包（45 个）：</tspan>同包兼具 Node 服务与浏览器代理（如 session / job 控制器）</text>
 
   <circle cx="40" cy="234" r="5" fill="#6d28d9"/>
   <text x="52" y="238" font-size="11.5" fill="#1f2937"><tspan font-weight="700">纯配置组合包 Bundle（15 个）：</tspan>无业务 JS，仅靠 patch.yml 组装套餐（如 dsh-base）</text>
@@ -54,7 +54,7 @@
   <text x="118" y="384" text-anchor="middle" font-size="11" fill="#475569">agent-loop / tool-bash</text>
 
   <rect x="212" y="344" width="156" height="54" rx="5" fill="#ffffff" stroke="#fdba74"/>
-  <text x="290" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">双面插件 · Node 半身</text>
+  <text x="290" y="365" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">跨端插件包 · Node 端</text>
   <text x="290" y="384" text-anchor="middle" font-size="11" fill="#475569">lib/index.js 暴露服务</text>
 
   <rect x="384" y="344" width="156" height="54" rx="5" fill="#ffffff" stroke="#5eead4" stroke-dasharray="3 2"/>
@@ -77,7 +77,7 @@
   <text x="40" y="549" font-size="13" font-weight="700" fill="#115e59">前端浏览器标签页 · Client Cordis 容器（按 __DSH_BOOT__ 激活 88 个前端模块）</text>
 
   <rect x="40" y="563" width="238" height="54" rx="5" fill="#ffffff" stroke="#fdba74"/>
-  <text x="159" y="584" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">双面插件 · 浏览器半身</text>
+  <text x="159" y="584" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">跨端插件包 · 浏览器端</text>
   <text x="159" y="603" text-anchor="middle" font-size="11" fill="#475569">lib/client.js（连接网关与本地 Store）</text>
 
   <rect x="302" y="563" width="238" height="54" rx="5" fill="#ffffff" stroke="#5eead4"/>

@@ -25,7 +25,7 @@
   <rect x="48" y="30" width="188" height="28" rx="14" fill="#1e40af" stroke="#60a5fa" stroke-width="1"/>
   <text x="142" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#dbeafe">DeepSeek Harness 架构深读</text>
 
-  <text x="48" y="92" font-size="31" font-weight="800" fill="#f8fafc">368 个官方包：前后端插件怎么定义、区分与通信</text>
+  <text x="48" y="92" font-size="32" font-weight="800" fill="#f8fafc">一切皆插件：前端、后端和跨端插件包</text>
 
   <!-- 左半场：后端 Host Cordis -->
   <rect x="48" y="136" width="336" height="276" rx="12" fill="url(#hostCard)" stroke="#3b82f6" stroke-width="1.5"/>
@@ -37,7 +37,7 @@
   <text x="84" y="247" font-size="12" fill="#94a3b8">Agent 循环 · 工具沙盒 · JSONL 存储</text>
 
   <rect x="68" y="270" width="296" height="52" rx="7" fill="#0f172a" fill-opacity="0.65" stroke="#f59e0b" stroke-width="1"/>
-  <text x="84" y="292" font-size="13.5" font-weight="700" fill="#fde68a">45 双面插件 · Node 服务半身</text>
+  <text x="84" y="292" font-size="13.5" font-weight="700" fill="#fde68a">45 跨端插件包 · Node 端组件</text>
   <text x="84" y="311" font-size="12" fill="#cbd5e1">TypertRemoteService + HTTP 路由</text>
 
   <rect x="68" y="334" width="296" height="58" rx="7" fill="#0f172a" fill-opacity="0.55" stroke="#2dd4bf" stroke-dasharray="4 3" stroke-width="1"/>
@@ -74,7 +74,7 @@
   <text x="554" y="247" font-size="12" fill="#94a3b8">lib/client.js 懒实例化 + 共享 React 19</text>
 
   <rect x="538" y="270" width="294" height="52" rx="7" fill="#0f172a" fill-opacity="0.65" stroke="#f59e0b" stroke-width="1"/>
-  <text x="554" y="292" font-size="13.5" font-weight="700" fill="#fde68a">45 双面浏览器半身 + 60 纯 UI 包</text>
+  <text x="554" y="292" font-size="13.5" font-weight="700" fill="#fde68a">45 跨端浏览器组件 + 60 前端包</text>
   <text x="554" y="311" font-size="12" fill="#cbd5e1">响应式 Store · 断线续流 · 独立样式表</text>
 
   <rect x="538" y="334" width="294" height="58" rx="7" fill="#0f172a" fill-opacity="0.65" stroke="#4ade80" stroke-width="1"/>
