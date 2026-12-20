@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 318" width="580" height="318" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="318" fill="#ffffff"/>
+
+  <text x="16" y="25" font-size="15.5" font-weight="700" fill="#111827">2.74T 模型各张大表“多少条更新一次”：刷新频率对齐图</text>
+  <text x="16" y="44" font-size="12" fill="#4b5563">以“10 万词 / 条、64 条凑 1 批（共 640 万词）”为例：梯度每条都累加，动量与权重满 64 条才动 1 次</text>
+
+  <!-- Timeline Header: 1..64 trajectories -->
+  <rect x="150" y="58" width="414" height="30" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <text x="16" y="77" font-size="12.5" font-weight="700" fill="#374151">训练时间进度尺</text>
+  <text x="184" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">第 1 条</text>
+  <line x1="218" y1="62" x2="218" y2="84" stroke="#d1d5db" stroke-width="1"/>
+  <text x="252" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">第 2 条</text>
+  <line x1="286" y1="62" x2="286" y2="84" stroke="#d1d5db" stroke-width="1"/>
+  <text x="320" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">第 3 条</text>
+  <line x1="354" y1="62" x2="354" y2="84" stroke="#d1d5db" stroke-width="1"/>
+  <text x="394" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280">· · · (4~63)</text>
+  <line x1="434" y1="62" x2="434" y2="84" stroke="#d1d5db" stroke-width="1"/>
+  <text x="466" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">第 64 条</text>
+  <rect x="498" y="58" width="66" height="30" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+  <text x="531" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">满 1 批结算</text>
+
+  <!-- Vertical alignment guide line at Step boundary x=498 -->
+  <line x1="498" y1="88" x2="498" y2="274" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- Track 1: High-Frequency Temp Gradient G -->
+  <text x="16" y="115" font-size="13" font-weight="700" fill="#92400e">临时梯度表 G</text>
+  <text x="16" y="132" font-size="11" fill="#b45309">2.74T 格 · 高频累加</text>
+  <text x="16" y="148" font-size="10.5" font-weight="700" fill="#d97706">每 1 条更新 1 次 (64×)</text>
+
+  <rect x="154" y="102" width="60" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="184" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">累加 +=</text>
+  <text x="184" y="137" text-anchor="middle" font-size="9.8" fill="#78350f">10万词拍扁</text>
+
+  <rect x="222" y="102" width="60" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="252" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">累加 +=</text>
+  <text x="252" y="137" text-anchor="middle" font-size="9.8" fill="#78350f">第 2 次写</text>
+
+  <rect x="290" y="102" width="60" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="320" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">累加 +=</text>
+  <text x="320" y="137" text-anchor="middle" font-size="9.8" fill="#78350f">第 3 次写</text>
+
+  <rect x="358" y="102" width="72" height="44" rx="4" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="3 2"/>
+  <text x="394" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">连加 60 次</text>
+  <text x="394" y="137" text-anchor="middle" font-size="9.8" fill="#92400e">· · ·</text>
+
+  <rect x="436" y="102" width="58" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+  <text x="465" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">累加 +=</text>
+  <text x="465" y="137" text-anchor="middle" font-size="9.8" fill="#78350f">第 64 次</text>
+
+  <rect x="502" y="102" width="62" height="44" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="533" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">清零 G=0</text>
+  <text x="533" y="137" text-anchor="middle" font-size="9.5" fill="#b91c1c">交账即撕掉</text>
+
+  <!-- Track 2: Low-Frequency 1st Momentum m -->
+  <text x="16" y="179" font-size="13" font-weight="700" fill="#14532d">一阶动量表 m</text>
+  <text x="16" y="196" font-size="11" fill="#166534">2.74T 格 · 低频账本</text>
+  <text x="16" y="212" font-size="10.5" font-weight="700" fill="#15803d">每 64 条才刷 1 次 (1×)</text>
+
+  <rect x="154" y="166" width="340" height="44" rx="4" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="168" y1="188" x2="480" y2="188" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="234" y="175" width="180" height="24" rx="3" fill="#f9fafb"/>
+  <text x="324" y="191" text-anchor="middle" font-size="11.5" fill="#64748b">跑这 64 条（640 万词）期间全程冻结不动</text>
+
+  <rect x="502" y="166" width="62" height="44" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="533" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">刷新 1 次</text>
+  <text x="533" y="201" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534">留给下一批</text>
+
+  <!-- Track 3: Low-Frequency Master Weights W -->
+  <text x="16" y="243" font-size="13" font-weight="700" fill="#1e3a8a">主权重表 W</text>
+  <text x="16" y="260" font-size="11" fill="#1d4ed8">2.74T 参数 · 低频改写</text>
+  <text x="16" y="276" font-size="10.5" font-weight="700" fill="#2563eb">每 64 条才改 1 次 (1×)</text>
+
+  <rect x="154" y="230" width="340" height="44" rx="4" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="168" y1="252" x2="480" y2="252" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="228" y="239" width="192" height="24" rx="3" fill="#f9fafb"/>
+  <text x="324" y="255" text-anchor="middle" font-size="11.5" fill="#64748b">全程锁死同一套旧权重 W（绝不中途偷改）</text>
+
+  <rect x="502" y="230" width="62" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="533" y="249" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">改写 1 次</text>
+  <text x="533" y="265" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1d4ed8">68 层同时改</text>
+
+  <!-- Footnote on Muon dropping 2nd momentum v -->
+  <text x="16" y="302" font-size="11" fill="#4b5563">注：传统 AdamW 还需维护第 4 张 2.74T 二阶动量表 v（每 64 条刷 1 次）；Muon 直接砍掉该表。</text>
+</svg>
