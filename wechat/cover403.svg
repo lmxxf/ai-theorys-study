@@ -35,11 +35,10 @@
   <text x="856" y="54" text-anchor="end" font-size="14" font-weight="600" fill="#94a3b8">No.403 · 算力约束下的突围图纸</text>
 
   <text x="44" y="106" font-size="34" font-weight="800" fill="#f8fafc">MiniMax-M4：喂饱昇腾 950DT，合体 28 个专家</text>
-  <text x="44" y="138" font-size="17" fill="#cbd5e1">预训练仅写 1.5 页，后训练详述 35 页 —— 2.74T 开源旗舰背后的硬件协同与 RL 重工业流水线</text>
+  <text x="44" y="138" font-size="17" fill="#cbd5e1">预训练仅写 1.5 页，后训练详述约 35 页 —— 2.74T 旗舰背后的硬件协同与 RL 重工业流水线</text>
 
   <!-- Left Visual: Ascend 950DT Chip Engine -->
   <rect x="44" y="172" width="246" height="248" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
-  <!-- Chip pins -->
   <g fill="#f59e0b" opacity="0.75">
     <rect x="36" y="205" width="8" height="10" rx="2"/>
     <rect x="36" y="235" width="8" height="10" rx="2"/>
@@ -58,23 +57,22 @@
   <text x="167" y="230" text-anchor="middle" font-size="13" fill="#94a3b8">FP4 峰值仅为 GB300 的 0.13×</text>
 
   <rect x="64" y="246" width="206" height="44" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-  <text x="167" y="266" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fde68a">68 层全员 MSA2 (8.00×)</text>
-  <text x="167" y="283" text-anchor="middle" font-size="11.5" fill="#cbd5e1">128 头共享 · 192 维无旋转 Value</text>
+  <text x="167" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#fde68a">68 层 MSA2（FP8 解码算子 8×）</text>
+  <text x="167" y="283" text-anchor="middle" font-size="11.5" fill="#cbd5e1">128:1 共享 · 192 维无旋转 Value</text>
 
   <rect x="64" y="300" width="206" height="44" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1"/>
-  <text x="167" y="320" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fde68a">Rank 0 领航 + AFD 解耦</text>
+  <text x="167" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#fde68a">索引独立部署 · AFD 解耦</text>
   <text x="167" y="337" text-anchor="middle" font-size="11.5" fill="#cbd5e1">MFlashKV 卸盘 · 喂饱 FP4 专家</text>
 
   <rect x="64" y="358" width="206" height="44" rx="8" fill="url(#amberGlow)"/>
   <text x="167" y="378" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">1,589 tok/s / 芯片</text>
-  <text x="167" y="395" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">单用户 100 tok/s · 打平 GB300</text>
+  <text x="167" y="395" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1e293b">单用户 100 tok/s · 比肩多款 GB300</text>
 
   <!-- Middle Fiber Optic Convergence: 28 Experts -> MOPD Lens -->
   <rect x="330" y="172" width="230" height="248" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
   <text x="445" y="204" text-anchor="middle" font-size="17.5" font-weight="800" fill="#7dd3fc">MSynth → 28 专家外扩</text>
-  <text x="445" y="226" text-anchor="middle" font-size="12.5" fill="#94a3b8">砸入 20% 中期 + 21% RL 算力</text>
+  <text x="445" y="226" text-anchor="middle" font-size="12" fill="#94a3b8">相对预训练 +20% 中训 / +21% 后训</text>
 
-  <!-- 28 mini glowing dots / tracks (4 rows x 7 cols) -->
   <g fill="#38bdf8">
     <circle cx="361" cy="252" r="6"/><circle cx="389" cy="252" r="6"/><circle cx="417" cy="252" r="6"/><circle cx="445" cy="252" r="6"/><circle cx="473" cy="252" r="6"/><circle cx="501" cy="252" r="6"/><circle cx="529" cy="252" r="6"/>
   </g>
@@ -89,8 +87,8 @@
   </g>
 
   <text x="445" y="354" text-anchor="middle" font-size="12" fill="#e2e8f0">代码×9 · 终端×6 · 桌面×4 · 设计×2</text>
-  <text x="445" y="373" text-anchor="middle" font-size="11.3" fill="#e2e8f0">科研×2 · 金融×2 · 网安×1 · 电路法务×2</text>
-  <text x="445" y="399" text-anchor="middle" font-size="12.5" font-weight="700" fill="#34d399">Harbor 三元组 + Mill 防作弊磨题</text>
+  <text x="445" y="373" text-anchor="middle" font-size="11.3" fill="#e2e8f0">科学×2 · 金融×2 · 网安×1 · 电路法务×2</text>
+  <text x="445" y="399" text-anchor="middle" font-size="12" font-weight="700" fill="#34d399">Harbor 三元组 + Mill 隔离审题</text>
 
   <!-- Connecting Beams into Right Unified Core -->
   <line x1="290" y1="296" x2="330" y2="296" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 4"/>
@@ -105,7 +103,7 @@
 
   <rect x="630" y="244" width="208" height="58" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
   <text x="734" y="266" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a7f3d0">Muon 动量 β: 0.95 → 0.80</text>
-  <text x="734" y="287" text-anchor="middle" font-size="11.3" fill="#cbd5e1">64 层漂移 0.464× (理论 0.466×)</text>
+  <text x="734" y="287" text-anchor="middle" font-size="11.2" fill="#cbd5e1">64 层路由器漂移 0.464× (理论 0.466×)</text>
 
   <rect x="630" y="314" width="208" height="88" rx="10" fill="url(#cyanGlow)"/>
   <text x="734" y="342" text-anchor="middle" font-size="21" font-weight="900" fill="#062019">MiniMax-M4</text>
