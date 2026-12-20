@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 206" width="580" height="206" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="206" fill="#ffffff"/>
+
+  <text x="16" y="26" font-size="15.5" font-weight="700" fill="#111827">五种稀疏注意力算子实测吞吐对比（FP8 解码）</text>
+  <text x="16" y="45" font-size="12" fill="#4b5563">报告第 12 页图 6（以一代 MSA = 1.00× 为基准）：128:1 高共享比填满硬件矩阵块拉开数量级差距</text>
+
+  <!-- Scale: max 8.00x = 272px (34px per 1x), start x = 136 -->
+  <text x="16" y="75" font-size="13" font-weight="700" fill="#15803d">MiniMax MSA2</text>
+  <rect x="136" y="60" width="272" height="20" rx="3" fill="#16a34a"/>
+  <text x="416" y="75" font-size="12.5" font-weight="700" fill="#15803d">8.00× (预填充 6.30×)</text>
+
+  <text x="16" y="105" font-size="13" fill="#1f2937">V4-Pro CSA</text>
+  <rect x="136" y="90" width="79" height="20" rx="3" fill="#3b82f6"/>
+  <text x="223" y="105" font-size="12.5" font-weight="600" fill="#1f2937">2.32×</text>
+
+  <text x="16" y="135" font-size="13" fill="#1f2937">GLM DSA</text>
+  <rect x="136" y="120" width="52" height="20" rx="3" fill="#93c5fd"/>
+  <text x="196" y="135" font-size="12.5" font-weight="600" fill="#1f2937">1.54×</text>
+
+  <text x="16" y="165" font-size="13" fill="#374151">一代 MSA</text>
+  <rect x="136" y="150" width="34" height="20" rx="3" fill="#9ca3af"/>
+  <text x="178" y="165" font-size="12.5" font-weight="600" fill="#374151">1.00× (基准)</text>
+
+  <text x="16" y="195" font-size="13" fill="#6b7280">阿里 QSA</text>
+  <rect x="136" y="180" width="4" height="20" rx="2" fill="#d1d5db"/>
+  <text x="148" y="195" font-size="12.5" fill="#4b5563">0.09× (低头比填不满矩阵块)</text>
+</svg>

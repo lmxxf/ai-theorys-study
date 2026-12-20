@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 182" width="580" height="182" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="182" fill="#ffffff"/>
+
+  <text x="16" y="26" font-size="15.5" font-weight="700" fill="#111827">单卡硬件规格对比：华为昇腾 950DT 对比英伟达 GB300</text>
+  <text x="16" y="45" font-size="12" fill="#4b5563">报告第 1 页参数口径（灰底满格为 GB300 = 1.00×，彩色条为昇腾 950DT 相对比例）</text>
+
+  <!-- Bar 1: HBM Cap -->
+  <text x="16" y="74" font-size="13" font-weight="600" fill="#1f2937">HBM 容量</text>
+  <rect x="100" y="60" width="280" height="18" rx="3" fill="#e5e7eb"/>
+  <rect x="100" y="60" width="140" height="18" rx="3" fill="#2563eb"/>
+  <text x="392" y="74" font-size="12.5" font-weight="600" fill="#1e40af">144 vs 288 GB (0.50×)</text>
+
+  <!-- Bar 2: HBM BW -->
+  <text x="16" y="103" font-size="13" font-weight="600" fill="#1f2937">HBM 带宽</text>
+  <rect x="100" y="89" width="280" height="18" rx="3" fill="#e5e7eb"/>
+  <rect x="100" y="89" width="140" height="18" rx="3" fill="#2563eb"/>
+  <text x="392" y="103" font-size="12.5" font-weight="600" fill="#1e40af">4 vs 8 TB/s (0.50×)</text>
+
+  <!-- Bar 3: FP8 Peak -->
+  <text x="16" y="132" font-size="13" font-weight="600" fill="#1f2937">FP8 算力</text>
+  <rect x="100" y="118" width="280" height="18" rx="3" fill="#e5e7eb"/>
+  <rect x="100" y="118" width="56" height="18" rx="3" fill="#d97706"/>
+  <text x="392" y="132" font-size="12.5" font-weight="600" fill="#b45309">1 vs 5 PF (0.20×)</text>
+
+  <!-- Bar 4: FP4 Peak -->
+  <text x="16" y="161" font-size="13" font-weight="600" fill="#1f2937">FP4 算力</text>
+  <rect x="100" y="147" width="280" height="18" rx="3" fill="#e5e7eb"/>
+  <rect x="100" y="147" width="37" height="18" rx="3" fill="#dc2626"/>
+  <text x="392" y="161" font-size="12.5" font-weight="700" fill="#b91c1c">2 vs 15 PF (0.13×)</text>
+</svg>

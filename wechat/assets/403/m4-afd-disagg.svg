@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 166" width="580" height="166" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="166" fill="#ffffff"/>
+
+  <text x="16" y="26" font-size="15.5" font-weight="700" fill="#111827">机房 16 卡组流水线：Rank 0 专职领航卡与 AFD 解耦</text>
+  <text x="16" y="45" font-size="12" fill="#4b5563">上游小批量注意力保 100 tok/s 低延迟，下游汇聚大批量喂饱 384 选 4 FP4 专家池</text>
+
+  <rect x="16" y="62" width="154" height="88" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.4"/>
+  <text x="93" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#581c87">Rank 0 专职领航卡</text>
+  <text x="93" y="104" text-anchor="middle" font-size="11.5" fill="#6b21a8">独占 68 层 FP4 索引目录</text>
+  <text x="93" y="122" text-anchor="middle" font-size="11.5" fill="#6b21a8">借 n-2 层残差超前选出</text>
+  <text x="93" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#581c87">Top-128 块 ID 广播全组</text>
+
+  <line x1="170" y1="106" x2="196" y2="106" stroke="#7e22ce" stroke-width="1.5"/>
+  <polygon points="200,106 193,102 193,110" fill="#7e22ce"/>
+
+  <rect x="202" y="62" width="166" height="88" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="285" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Rank 1..15 主注意力池</text>
+  <text x="285" y="104" text-anchor="middle" font-size="11.5" fill="#1d4ed8">按块 ID 从硬盘预取 KV</text>
+  <text x="285" y="122" text-anchor="middle" font-size="11.5" fill="#1d4ed8">保持小批量并发低延迟</text>
+  <text x="285" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">单用户速度 100 tok/s</text>
+
+  <line x1="368" y1="106" x2="394" y2="106" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="398,106 391,102 391,110" fill="#2563eb"/>
+
+  <rect x="400" y="62" width="164" height="88" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="482" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">AFD 汇聚专家矩阵池</text>
+  <text x="482" y="104" text-anchor="middle" font-size="11.5" fill="#166534">多路注意力输出合流</text>
+  <text x="482" y="122" text-anchor="middle" font-size="11.5" fill="#166534">喂饱 384 选 4 FP4 专家</text>
+  <text x="482" y="139" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">单卡吞吐 1,589 tok/s</text>
+</svg>
