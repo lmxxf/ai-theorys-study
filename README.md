@@ -16,7 +16,7 @@ A human and his silicon counterpart talking to each other, running home-lab expe
 
 ---
 
-## Full Article List (1–100) / 完整文章列表
+## Full Article List (1–101) / 完整文章列表
 
 **👉 [https://lmxxf.github.io/ai-theorys-study/](https://lmxxf.github.io/ai-theorys-study/)**
 
