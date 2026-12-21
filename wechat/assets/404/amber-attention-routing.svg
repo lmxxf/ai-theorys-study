@@ -1,50 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 286" width="580" height="286" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
-  <rect width="580" height="286" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 304" width="580" height="304" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="304" fill="#ffffff"/>
 
-  <text x="16" y="25" font-size="15.5" font-weight="700" fill="#111827">双轨拼接 16 层 × 24 头真实注意力路由实测（Qwen3.8-27B）</text>
-  <text x="16" y="44" font-size="12" fill="#4b5563">24 格情绪前缀 + 140 字不改字干净摘要：既压低异词串味，又自动跨词同幕认亲</text>
+  <text x="16" y="25" font-size="15.5" font-weight="700" fill="#111827">双轨拼接 16 层 × 24 头注意力路由汇总（Qwen3.8-27B）</text>
+  <text x="16" y="44" font-size="12" fill="#4b5563">24 格情绪前缀 + 事实摘要：前缀总权重 8.47%→2.94%，同词与同幕槽组更集中</text>
 
-  <!-- Section 1: Same-token SNR (start x = 228, max 32.18x = 180px) -->
-  <text x="16" y="70" font-size="13" font-weight="700" fill="#111827">1. 同名情绪词相对其余 23 个异词的注意力信噪比倍数</text>
+  <!-- Section 1: Same-token relative ratio (start x = 236, max 32.18x = 176px) -->
+  <text x="16" y="70" font-size="13" font-weight="700" fill="#111827">1. 同编号词（6 处）相对其余 23 格异词的平均权重倍数</text>
 
-  <text x="16" y="95" font-size="12.5" fill="#374151">纯文本情绪前缀 (A_Text24)</text>
-  <rect x="228" y="81" width="61" height="16" rx="3" fill="#94a3b8"/>
-  <text x="297" y="94" font-size="12" fill="#475569">10.86×（异词误吸 0.837%）</text>
+  <text x="16" y="95" font-size="12.5" fill="#374151">纯文本情绪前缀组</text>
+  <rect x="236" y="81" width="59" height="16" rx="3" fill="#94a3b8"/>
+  <text x="303" y="94" font-size="12" fill="#475569">10.86×（其余每格 0.837%）</text>
 
-  <text x="16" y="119" font-size="12.5" font-weight="700" fill="#b45309">原位 KV 琥珀 (C_Amber24)</text>
-  <rect x="228" y="105" width="180" height="16" rx="3" fill="#d97706"/>
-  <text x="416" y="118" font-size="12" font-weight="700" fill="#b45309">32.18×（误吸 0.277%）</text>
+  <text x="16" y="119" font-size="12.5" font-weight="700" fill="#b45309">原位 KV 情绪前缀组</text>
+  <rect x="236" y="105" width="176" height="16" rx="3" fill="#d97706"/>
+  <text x="420" y="118" font-size="12" font-weight="700" fill="#b45309">32.18×（其余每格 0.277%）</text>
 
-  <line x1="16" y1="136" x2="564" y2="136" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="16" y1="137" x2="564" y2="137" stroke="#e5e7eb" stroke-width="1"/>
 
-  <!-- Section 2: Zero-overlap cross-word act routing (start x = 228, 100% = 200px) -->
-  <text x="16" y="158" font-size="13" font-weight="700" fill="#111827">2. 零字面重合的摘要具象词 → 投向同幕情绪琥珀占比（p = 6.66e-5）</text>
-  <rect x="406" y="168" width="10" height="10" rx="2" fill="#cbd5e1"/>
-  <text x="420" y="177" font-size="11" fill="#475569">纯文本前缀</text>
-  <rect x="488" y="168" width="10" height="10" rx="2" fill="#2563eb"/>
-  <text x="502" y="177" font-size="11" font-weight="700" fill="#1d4ed8">原位琥珀</text>
+  <!-- Section 2: Non-identical query words -> same-act prefix slot group share (start x = 236, 100% = 196px) -->
+  <text x="16" y="159" font-size="13" font-weight="700" fill="#111827">2. 非重名摘要具象词 → 投向同幕情绪槽组占前缀注意力比例</text>
+  <rect x="404" y="169" width="10" height="10" rx="2" fill="#cbd5e1"/>
+  <text x="418" y="178" font-size="11" fill="#475569">纯文本前缀</text>
+  <rect x="486" y="169" width="10" height="10" rx="2" fill="#2563eb"/>
+  <text x="500" y="178" font-size="11" font-weight="700" fill="#1d4ed8">原位 KV 前缀</text>
 
-  <!-- Pair 1: 胃药 -> 绞痛 -->
-  <text x="16" y="196" font-size="12.5" font-weight="600" fill="#1f2937">摘要「胃药」→ 茶水间「绞痛」</text>
-  <rect x="228" y="180" width="43" height="9" rx="2" fill="#cbd5e1"/>
-  <rect x="228" y="191" width="131" height="11" rx="2" fill="#2563eb"/>
-  <text x="367" y="200" font-size="12" font-weight="700" fill="#1d4ed8">21.7% → 65.5%</text>
+  <!-- Pair 1: 胃药 -> 茶水间组(紧/绞痛) -->
+  <text x="16" y="198" font-size="12.5" font-weight="600" fill="#1f2937">「胃药」→ 茶水间组（紧/绞痛）</text>
+  <rect x="236" y="182" width="43" height="9" rx="2" fill="#cbd5e1"/>
+  <rect x="236" y="193" width="128" height="11" rx="2" fill="#2563eb"/>
+  <text x="372" y="202" font-size="12" font-weight="700" fill="#1d4ed8">21.7% → 65.5%</text>
 
-  <!-- Pair 2: 绩效 -> 隔绝/悬 -->
-  <text x="16" y="225" font-size="12.5" font-weight="600" fill="#1f2937">摘要「绩效」→ 威逼「隔绝/悬」</text>
-  <rect x="228" y="209" width="101" height="9" rx="2" fill="#cbd5e1"/>
-  <rect x="228" y="220" width="152" height="11" rx="2" fill="#2563eb"/>
-  <text x="388" y="229" font-size="12" font-weight="700" fill="#1d4ed8">50.7% → 76.2%</text>
+  <!-- Pair 2: 绩效 -> 主管施压组 -->
+  <text x="16" y="228" font-size="12.5" font-weight="600" fill="#1f2937">「绩效」→ 主管施压组（5 槽）</text>
+  <rect x="236" y="212" width="99" height="9" rx="2" fill="#cbd5e1"/>
+  <rect x="236" y="223" width="149" height="11" rx="2" fill="#2563eb"/>
+  <text x="393" y="232" font-size="12" font-weight="700" fill="#1d4ed8">50.7% → 76.2%</text>
 
-  <!-- Pair 3: 周凯 -> 冷漠/羞辱 -->
-  <text x="16" y="254" font-size="12.5" font-weight="600" fill="#1f2937">摘要「周凯」→ 海胆「冷漠/羞辱」</text>
-  <rect x="228" y="238" width="17" height="9" rx="2" fill="#cbd5e1"/>
-  <rect x="228" y="249" width="53" height="11" rx="2" fill="#2563eb"/>
-  <text x="289" y="258" font-size="12" font-weight="700" fill="#1d4ed8">8.6% → 26.5%（翻 3 倍）</text>
+  <!-- Pair 3: 周凯 -> 饭局组(打发/冷漠) -->
+  <text x="16" y="258" font-size="12.5" font-weight="600" fill="#1f2937">「周凯」→ 饭局组（打发/冷漠）</text>
+  <rect x="236" y="242" width="17" height="9" rx="2" fill="#cbd5e1"/>
+  <rect x="236" y="253" width="52" height="11" rx="2" fill="#2563eb"/>
+  <text x="296" y="262" font-size="12" font-weight="700" fill="#1d4ed8">8.6% → 26.5%（约 3.1 倍）</text>
 
-  <!-- Pair 4: 时间戳 -> 血/愤怒 -->
-  <text x="16" y="281" font-size="12.5" font-weight="600" fill="#1f2937">摘要「时间戳」→ 机房「血/愤怒」</text>
-  <rect x="228" y="265" width="76" height="9" rx="2" fill="#cbd5e1"/>
-  <rect x="228" y="276" width="153" height="11" rx="2" fill="#2563eb"/>
-  <text x="389" y="284" font-size="12" font-weight="700" fill="#1d4ed8">38.2% → 76.3%</text>
+  <!-- Pair 4: 时间戳 -> 查日志组(9 槽) -->
+  <text x="16" y="288" font-size="12.5" font-weight="600" fill="#1f2937">「时间戳」→ 查日志组（9 槽）</text>
+  <rect x="236" y="272" width="75" height="9" rx="2" fill="#cbd5e1"/>
+  <rect x="236" y="283" width="150" height="11" rx="2" fill="#2563eb"/>
+  <text x="394" y="292" font-size="12" font-weight="700" fill="#1d4ed8">38.2% → 76.3%</text>
 </svg>
