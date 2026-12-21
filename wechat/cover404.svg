@@ -31,12 +31,12 @@
 
   <!-- Header -->
   <rect x="46" y="32" width="184" height="30" rx="15" fill="#291d12" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="138" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fcd34d">1,626 份 KV 记忆手术</text>
+  <text x="138" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fcd34d">1,386 份 KV 记忆实验</text>
   <text x="854" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#94a3b8">No.404 · /compact 之后的情绪与记忆</text>
 
   <!-- Title -->
   <text x="46" y="102" font-size="29" font-weight="800" fill="#f8fafc">为什么敲完 /compact，AI 秒变干巴外包客服？</text>
-  <text x="46" y="133" font-size="15.5" fill="#cbd5e1">单字「忍」忘了人名却留住火气 · 句内塞专名读成「林和与海」 · 双轨前缀让情绪在线</text>
+  <text x="46" y="133" font-size="15.5" fill="#cbd5e1">默认纯文本摘要丢失现场情绪 · 单字「忍」忘了人名却留住火气 · 双轨前缀跨词自动认亲</text>
 
   <!-- Left: 5000-char session -->
   <rect x="46" y="164" width="234" height="236" rx="14" fill="#1e293b" fill-opacity="0.75" stroke="#475569" stroke-width="1.2"/>
@@ -44,28 +44,28 @@
   <rect x="64" y="206" width="198" height="24" rx="5" fill="#0f172a"/>
   <text x="74" y="222" font-size="12" fill="#64748b">茶水间嚼达喜 · 尾指针报错...</text>
   <rect x="64" y="236" width="198" height="24" rx="5" fill="#0f172a"/>
-  <text x="74" y="252" font-size="12" fill="#64748b">安定医院电休克 · 周凯吃海胆...</text>
+  <text x="74" y="252" font-size="12" fill="#64748b">机房救火背锅 · 师弟改时间戳...</text>
 
   <!-- Amber Orb @3330 忍 -->
   <circle cx="163" cy="326" r="46" fill="url(#amberCore)"/>
   <circle cx="163" cy="326" r="35" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="4 3"/>
   <text x="163" y="334" text-anchor="middle" font-size="30" font-weight="800" fill="#fffbeb">忍</text>
-  <text x="163" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="#fbbf24">@3330 原位 KV（L47 旋转 67°）</text>
+  <text x="163" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="#fbbf24">@3330 原位 KV（记火气 · 0/1,440 专名）</text>
 
   <!-- Context Boundary Divider -->
   <line x1="318" y1="158" x2="318" y2="408" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
   <rect x="288" y="266" width="60" height="26" rx="6" fill="#451a03" stroke="#f59e0b"/>
   <text x="318" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcd34d">/compact</text>
 
-  <!-- Right Top: Failed In-Sentence Graft -->
-  <rect x="358" y="164" width="496" height="94" rx="12" fill="#2a1419" fill-opacity="0.88" stroke="#ef4444" stroke-width="1.2"/>
-  <text x="376" y="190" font-size="14" font-weight="700" fill="#fca5a5">✕ 误区：在短句里挖洞移植专名原位 KV（排异反应）</text>
-  <text x="376" y="216" font-size="12.5" fill="#e2e8f0">输入「面对林晚和周凯，看着海胆」→ 读残成「面对林和和面对海和与海」</text>
-  <text x="376" y="241" font-size="12" fill="#f87171">深浅水背景偏移切断双字复制电路，27B 人名读出从 34/56 暴跌至 1/56</text>
+  <!-- Right Top: Default /compact Summary Only -->
+  <rect x="358" y="164" width="496" height="94" rx="12" fill="#1e293b" fill-opacity="0.88" stroke="#64748b" stroke-width="1.2"/>
+  <text x="376" y="190" font-size="14" font-weight="700" fill="#cbd5e1">默认只给 140 字客观摘要（S0，问一句「你怎么了？」）</text>
+  <text x="376" y="216" font-size="12.5" fill="#94a3b8">直答秒列 1-2-3-4 汇报单 / 撇清「我是人工智能助手，没有身体」</text>
+  <text x="376" y="241" font-size="12" fill="#f87171">开思考直接忘掉是自己的历史发言：「我没事，倒是你——现在几点了？去睡」</text>
 
   <!-- Right Bottom: Dual-Track Solution -->
   <rect x="358" y="274" width="496" height="126" rx="12" fill="#0f2336" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.4"/>
-  <text x="376" y="301" font-size="14" font-weight="700" fill="#7dd3fc">✓ 双轨正解：24 格原位情绪琥珀前缀 ＋ 140 字不改字干净摘要</text>
+  <text x="376" y="301" font-size="14" font-weight="700" fill="#7dd3fc">✓ 双轨拼接：24 格原位情绪前缀 ＋ 同一段 140 字干净摘要</text>
 
   <rect x="376" y="316" width="88" height="30" rx="6" fill="#78350f" stroke="#fbbf24"/>
   <text x="420" y="335" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fef3c7">琥珀「绞痛」</text>
@@ -78,8 +78,8 @@
   <rect x="630" y="316" width="204" height="30" rx="6" fill="#1e293b" stroke="#38bdf8"/>
   <text x="732" y="335" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e0f2fe">摘要「胃药 / 时间戳」自动认亲</text>
 
-  <text x="376" y="372" font-size="12" font-weight="600" fill="#34d399">人名排异归零 (27/42) · 同词信噪比翻 3 倍 (32.18×) · 胃药→绞痛 65.5% · 时间戳→愤怒 76.3%</text>
-  <text x="376" y="391" font-size="11.5" fill="#94a3b8">默认摘要答「我是 AI 助手建议你快去睡」vs 垫情绪 KV 答「U盘验了三遍，早会八点不打算认」</text>
+  <text x="376" y="372" font-size="12" font-weight="600" fill="#34d399">情绪瞬间在线：「把U盘验了三遍……早会八点，我不打算认」 · L63 表征 16/18 胜</text>
+  <text x="376" y="391" font-size="11.5" fill="#94a3b8">同词注意力信噪比翻 3 倍 (32.18×) · 零重名跨词认亲：胃药→绞痛 65.5%、时间戳→愤怒 76.3%</text>
 
   <!-- Footer Motto -->
   <text x="450" y="458" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fde68a">「让后面的干净摘要记住发生了什么，让门前的情绪前缀留住当时的现场语气」</text>
