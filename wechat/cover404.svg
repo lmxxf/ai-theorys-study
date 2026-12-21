@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bg404" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="0.55" stop-color="#171d32"/>
+      <stop offset="1" stop-color="#271a14"/>
+    </linearGradient>
+    <radialGradient id="amberCore" cx="50%" cy="50%" r="55%">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#d97706" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#78350f" stop-opacity="0.15"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="500" fill="url(#bg404)"/>
+
+  <!-- Background grid -->
+  <g stroke="#334155" stroke-width="0.6" opacity="0.3">
+    <line x1="0" y1="110" x2="900" y2="110"/>
+    <line x1="0" y1="220" x2="900" y2="220"/>
+    <line x1="0" y1="330" x2="900" y2="330"/>
+    <line x1="0" y1="440" x2="900" y2="440"/>
+    <line x1="225" y1="0" x2="225" y2="500"/>
+    <line x1="450" y1="0" x2="450" y2="500"/>
+    <line x1="675" y1="0" x2="675" y2="500"/>
+  </g>
+
+  <!-- Header -->
+  <rect x="46" y="32" width="184" height="30" rx="15" fill="#291d12" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="138" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fcd34d">1,626 份 KV 记忆手术</text>
+  <text x="854" y="52" text-anchor="end" font-size="14" font-weight="600" fill="#94a3b8">No.404 · /compact 之后的情绪与记忆</text>
+
+  <!-- Title -->
+  <text x="46" y="102" font-size="29" font-weight="800" fill="#f8fafc">为什么压缩完上下文，AI 瞬间退回了冷漠客服？</text>
+  <text x="46" y="133" font-size="15.5" fill="#cbd5e1">单字「忍」的失忆心痛分离 · 句内嵌专名的「林和与海」排异 · 双轨前缀跨词认亲</text>
+
+  <!-- Left: 5000-char session -->
+  <rect x="46" y="164" width="234" height="236" rx="14" fill="#1e293b" fill-opacity="0.75" stroke="#475569" stroke-width="1.2"/>
+  <text x="64" y="192" font-size="14" font-weight="700" fill="#94a3b8">旧窗口 · 5,000 字事发现场</text>
+  <rect x="64" y="206" width="198" height="24" rx="5" fill="#0f172a"/>
+  <text x="74" y="222" font-size="12" fill="#64748b">茶水间嚼达喜 · 尾指针报错...</text>
+  <rect x="64" y="236" width="198" height="24" rx="5" fill="#0f172a"/>
+  <text x="74" y="252" font-size="12" fill="#64748b">安定医院电休克 · 周凯吃海胆...</text>
+
+  <!-- Amber Orb @3330 忍 -->
+  <circle cx="163" cy="326" r="46" fill="url(#amberCore)"/>
+  <circle cx="163" cy="326" r="35" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="163" y="334" text-anchor="middle" font-size="30" font-weight="800" fill="#fffbeb">忍</text>
+  <text x="163" y="388" text-anchor="middle" font-size="12" font-weight="600" fill="#fbbf24">@3330 原位 KV（L47 旋转 67°）</text>
+
+  <!-- Context Boundary Divider -->
+  <line x1="318" y1="158" x2="318" y2="408" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="288" y="266" width="60" height="26" rx="6" fill="#451a03" stroke="#f59e0b"/>
+  <text x="318" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcd34d">/compact</text>
+
+  <!-- Right Top: Failed In-Sentence Graft -->
+  <rect x="358" y="164" width="496" height="94" rx="12" fill="#2a1419" fill-opacity="0.88" stroke="#ef4444" stroke-width="1.2"/>
+  <text x="376" y="190" font-size="14" font-weight="700" fill="#fca5a5">✕ 误区：在短句里挖洞移植专名原位 KV（排异反应）</text>
+  <text x="376" y="216" font-size="12.5" fill="#e2e8f0">输入「面对林晚和周凯，看着海胆」→ 读残成「面对林和和面对海和与海」</text>
+  <text x="376" y="241" font-size="12" fill="#f87171">深浅水背景偏移切断双字复制电路，27B 人名读出从 34/56 暴跌至 1/56</text>
+
+  <!-- Right Bottom: Dual-Track Solution -->
+  <rect x="358" y="274" width="496" height="126" rx="12" fill="#0f2336" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="376" y="301" font-size="14" font-weight="700" fill="#7dd3fc">✓ 双轨正解：24 格原位情绪琥珀前缀 ＋ 140 字不改字干净摘要</text>
+
+  <rect x="376" y="316" width="88" height="30" rx="6" fill="#78350f" stroke="#fbbf24"/>
+  <text x="420" y="335" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fef3c7">琥珀「绞痛」</text>
+
+  <rect x="474" y="316" width="88" height="30" rx="6" fill="#78350f" stroke="#fbbf24"/>
+  <text x="518" y="335" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fef3c7">琥珀「愤怒」</text>
+
+  <line x1="572" y1="331" x2="622" y2="331" stroke="url(#beam)" stroke-width="2.4"/>
+
+  <rect x="630" y="316" width="204" height="30" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+  <text x="732" y="335" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e0f2fe">摘要「胃药 / 时间戳」自动认亲</text>
+
+  <text x="376" y="372" font-size="12" font-weight="600" fill="#34d399">人名排异归零 (27/42) · 同词信噪比翻 3 倍 (32.18×) · 胃药→绞痛 65.5% · 时间戳→愤怒 76.3%</text>
+  <text x="376" y="391" font-size="11.5" fill="#94a3b8">专名事实 0/1,440 交由干净摘要记忆；事发痛感交由门前琥珀唤醒（L63 表征 16/18 胜）</text>
+
+  <!-- Footer Motto -->
+  <text x="450" y="458" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fde68a">「让连续重算的干净摘要记住发生了什么，让守在门前的琥珀记住当时为什么那么在乎」</text>
+  <text x="450" y="481" text-anchor="middle" font-size="12" fill="#64748b">Qwen3.8-27B-FP8 &amp; Qwen3-0.6B · 48 层 Clean GDN 零泄漏 · FP64 RoPE 相位回拨误差 4.77e-7</text>
+</svg>

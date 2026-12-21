@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 248" width="580" height="248" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="248" fill="#ffffff"/>
+
+  <text x="16" y="25" font-size="15.5" font-weight="700" fill="#111827">同名情绪词早晚原位 L47 余弦与旋转角（Qwen3.8-27B）</text>
+  <text x="16" y="44" font-size="12" fill="#4b5563">完全相同的词元 ID，经历四千字上下文铺垫后在流形上转过 67° 至 75°</text>
+
+  <!-- Cosine bars: full 1.00 = 180px (x=218 to 398) -->
+  <!-- Row 1: 痛苦 -->
+  <text x="16" y="75" font-size="12.5" font-weight="600" fill="#1f2937">故事1「痛苦」(@183→@3101)</text>
+  <rect x="218" y="61" width="180" height="18" rx="3" fill="#f3f4f6"/>
+  <rect x="218" y="61" width="44" height="18" rx="3" fill="#dc2626"/>
+  <text x="406" y="75" font-size="12.5" font-weight="700" fill="#b91c1c">0.247（转 75.7°）</text>
+
+  <!-- Row 2: 忍 -->
+  <text x="16" y="106" font-size="12.5" font-weight="700" fill="#92400e">故事2「忍」(@359→@3330)</text>
+  <rect x="218" y="92" width="180" height="18" rx="3" fill="#f3f4f6"/>
+  <rect x="218" y="92" width="70" height="18" rx="3" fill="#d97706"/>
+  <text x="406" y="106" font-size="12.5" font-weight="700" fill="#b45309">0.390（转 67.1°）</text>
+
+  <!-- Row 3: 愤怒 -->
+  <text x="16" y="137" font-size="12.5" font-weight="600" fill="#1f2937">故事3「愤怒」(@2931→@3298)</text>
+  <rect x="218" y="123" width="180" height="18" rx="3" fill="#f3f4f6"/>
+  <rect x="218" y="123" width="70" height="18" rx="3" fill="#2563eb"/>
+  <text x="406" y="137" font-size="12.5" font-weight="700" fill="#1d4ed8">0.390（转 67.1°）</text>
+
+  <line x1="16" y1="156" x2="564" y2="156" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- Bottom quantitative dissociation readout -->
+  <text x="16" y="178" font-size="13.5" font-weight="700" fill="#111827">单格原位 KV 移植的“电影失忆症”双轴读数（零 GDN 泄漏）</text>
+
+  <text x="16" y="205" font-size="12.5" fill="#1f2937">第一人称深层情绪触发率</text>
+  <rect x="218" y="191" width="66" height="16" rx="3" fill="#9ca3af"/>
+  <text x="290" y="204" font-size="12" fill="#4b5563">早期 12/36</text>
+  <rect x="368" y="191" width="110" height="16" rx="3" fill="#d97706"/>
+  <text x="484" y="204" font-size="12.5" font-weight="700" fill="#b45309">终局 20/36</text>
+
+  <text x="16" y="233" font-size="12.5" fill="#1f2937">被删专有名词恢复率</text>
+  <rect x="218" y="219" width="180" height="16" rx="3" fill="#fee2e2"/>
+  <rect x="218" y="219" width="3" height="16" rx="1.5" fill="#dc2626"/>
+  <text x="229" y="232" font-size="12" font-weight="700" fill="#b91c1c">0 / 1,440（严格为零，原档基线 189 / 720）</text>
+</svg>
