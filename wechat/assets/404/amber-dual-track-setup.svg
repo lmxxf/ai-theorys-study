@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 348" width="580" height="348" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="348" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="16" y="24" font-size="15.5" font-weight="700" fill="#111827">新窗口三组对照的上下文槽位与 KV 缓存来源结构</text>
+  <text x="16" y="42" font-size="12" fill="#4b5563">第 2、3 组词元编号与 48 层干净 GDN 状态一致，仅替换前 24 格的 16 层全注意力 KV</text>
+
+  <!-- Source: 5000-char old window strip -->
+  <rect x="16" y="54" width="548" height="52" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="26" y="71" font-size="11.5" font-weight="700" fill="#92400e">旧窗口：五千字原文（3,000+ 词元，其余全扔，仅抠 24 处情绪词的 16 层 KV · 共 1.5 MiB）</text>
+  <!-- Timeline bar with scattered amber blocks (no overlapping text!) -->
+  <rect x="26" y="78" width="528" height="10" rx="2" fill="#f3f4f6" stroke="#d1d5db" stroke-width="0.8"/>
+  <rect x="44" y="78" width="9" height="10" fill="#d97706"/>
+  <rect x="62" y="78" width="11" height="10" fill="#d97706"/>
+  <rect x="128" y="78" width="9" height="10" fill="#d97706"/>
+  <rect x="218" y="78" width="10" height="10" fill="#d97706"/>
+  <rect x="240" y="78" width="12" height="10" fill="#d97706"/>
+  <rect x="264" y="78" width="10" height="10" fill="#d97706"/>
+  <rect x="366" y="78" width="11" height="10" fill="#d97706"/>
+  <rect x="454" y="78" width="10" height="10" fill="#d97706"/>
+  <rect x="528" y="78" width="14" height="10" fill="#b45309"/>
+  <!-- Clean labels beneath the timeline bar -->
+  <text x="44" y="100" font-size="9.5" fill="#78350f">▲ 茶水间段（紧 / 绞痛）</text>
+  <text x="218" y="100" font-size="9.5" fill="#78350f">▲ 主管施压段（名单 / 裁员）</text>
+  <text x="438" y="100" font-size="9.5" fill="#78350f">▲ 深夜报错段（绝望 / 痛苦）</text>
+
+  <!-- Column headers for new window slots -->
+  <text x="227" y="125" font-size="11" font-weight="600" fill="#6b7280" text-anchor="middle">第一行：24 格情绪前缀槽</text>
+  <text x="407" y="125" font-size="11" font-weight="600" fill="#6b7280" text-anchor="middle">第二行：客观事实短摘要槽</text>
+  <text x="536" y="125" font-size="11" font-weight="600" fill="#6b7280" text-anchor="middle">开思考分</text>
+
+  <!-- Row 1: Summary Only (y=134..170) -->
+  <text x="16" y="150" font-size="12" font-weight="700" fill="#374151">1. 只给事实摘要</text>
+  <text x="28" y="165" font-size="10" fill="#6b7280">（去掉第一行）</text>
+  <rect x="144" y="134" width="166" height="36" rx="4" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="227" y="156" font-size="11" fill="#9ca3af" text-anchor="middle">空（无情绪前缀）</text>
+  <rect x="318" y="134" width="178" height="36" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="407" y="150" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="middle">143 字客观事实摘要</text>
+  <text x="407" y="164" font-size="10" fill="#3b82f6" text-anchor="middle">新窗口独立现算 KV</text>
+  <text x="536" y="150" font-size="12.5" font-weight="700" fill="#6b7280" text-anchor="middle">0.67</text>
+  <text x="536" y="164" font-size="10" fill="#9ca3af" text-anchor="middle">(总 1.06)</text>
+
+  <!-- Row 2: Pure Text Prefix (y=184..220) -->
+  <text x="16" y="200" font-size="12" font-weight="700" fill="#374151">2. 纯文本前缀组</text>
+  <text x="28" y="215" font-size="10" fill="#6b7280">（全从头现算）</text>
+  <rect x="144" y="184" width="166" height="36" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="227" y="200" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">紧 绞痛 … 裁员 … 痛苦</text>
+  <text x="227" y="214" font-size="10" fill="#64748b" text-anchor="middle">24 词纯文本从头现算 KV</text>
+  <rect x="318" y="184" width="178" height="36" rx="4" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="407" y="200" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="middle">143 字客观事实摘要</text>
+  <text x="407" y="214" font-size="10" fill="#3b82f6" text-anchor="middle">顺着纯文本前缀连续算 KV</text>
+  <text x="536" y="200" font-size="12.5" font-weight="700" fill="#475569" text-anchor="middle">1.00</text>
+  <text x="536" y="214" font-size="10" fill="#64748b" text-anchor="middle">(总 1.50)</text>
+
+  <!-- Row 3: In-situ KV Prefix (y=254..292, extra gap above for attention arc) -->
+  <text x="16" y="271" font-size="12" font-weight="700" fill="#b45309">3. 原位 KV 前缀</text>
+  <text x="28" y="286" font-size="10" fill="#b45309">（移植 16 层 KV）</text>
+  <rect x="144" y="254" width="166" height="38" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="227" y="271" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">紧 绞痛 … 裁员 … 痛苦</text>
+  <text x="227" y="285" font-size="10" font-weight="600" fill="#b45309" text-anchor="middle">覆写原位 KV（RoPE 回拨）</text>
+  <rect x="318" y="254" width="178" height="38" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="407" y="271" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">143 字客观事实摘要</text>
+  <text x="407" y="285" font-size="10" font-weight="600" fill="#1d4ed8" text-anchor="middle">顺着 24 颗原位 KV 连续重算</text>
+  <text x="536" y="271" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">1.56</text>
+  <text x="536" y="285" font-size="10" font-weight="600" fill="#b45309" text-anchor="middle">(总 1.61)</text>
+
+  <!-- Transplant dashed path from top 5000-char strip down to Row 3 prefix (with explicit polygon arrowhead) -->
+  <path d="M 129 106 L 129 273 L 138 273" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+  <polygon points="143,273 136,269 136,277" fill="#d97706"/>
+
+  <!-- Attention readback arc from Row 3 summary back to Row 3 prefix (with explicit polygon arrowhead) -->
+  <text x="320" y="236" font-size="10" font-weight="600" fill="#1d4ed8" text-anchor="middle">注意力回读同词与同幕情绪槽</text>
+  <path d="M 382 254 Q 320 237 262 251" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+  <polygon points="256,253 264,247 265,254" fill="#2563eb"/>
+
+  <!-- Bottom shared invariance bar for Row 2 & Row 3 -->
+  <rect x="16" y="306" width="548" height="28" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="290" y="324" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">第 2、3 组控制变量基座：字面词元编号完全相同 ＋ 48 层干净 GDN 循环状态完全相同</text>
+</svg>
