@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', 'PingFang SC', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="0.55" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="genBeam" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="0.7" stop-color="#3b82f6" stop-opacity="0.46"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="wallGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef4444"/>
+      <stop offset="0.5" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="900" height="500" fill="url(#bg)"/>
+
+  <!-- 细微网格线 -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="0" y1="100" x2="900" y2="100"/>
+    <line x1="0" y1="200" x2="900" y2="200"/>
+    <line x1="0" y1="300" x2="900" y2="300"/>
+    <line x1="0" y1="400" x2="900" y2="400"/>
+    <line x1="180" y1="0" x2="180" y2="500"/>
+    <line x1="360" y1="0" x2="360" y2="500"/>
+    <line x1="540" y1="0" x2="540" y2="500"/>
+    <line x1="720" y1="0" x2="720" y2="500"/>
+  </g>
+
+  <!-- 顶部期号与栏目角标 -->
+  <rect x="44" y="30" width="166" height="30" rx="15" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="127" y="50" text-anchor="middle" font-size="14" font-weight="bold" fill="#38bdf8">AI 杂谈 · No.405</text>
+
+  <text x="856" y="50" text-anchor="end" font-size="14" fill="#94a3b8">物理 — 化学 — 医药三级衰减 × 职业冲击 × RSI 奇点</text>
+
+  <!-- 左侧标题放在漏斗上方净空区，底部要点放在漏斗下方净空区，绝不压线 -->
+  <text x="52" y="108" font-size="22" font-weight="bold" fill="#f8fafc">生成器（Generator）</text>
+  <text x="52" y="133" font-size="14" fill="#7dd3fc">10 万张显卡无限并联超频 · 草稿边际成本 → 0</text>
+
+  <!-- 主视觉：左侧超宽硅基生成器洪流（y: 148..342） vs 中右极窄物理验证器咽喉 -->
+  <polygon points="48,148 486,218 486,272 48,342" fill="url(#genBeam)"/>
+  <polyline points="48,148 486,218" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+  <polyline points="48,342 486,272" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+
+  <!-- 左侧并发粒子流（严格落在多边形内部净空区） -->
+  <g fill="#bae6fd">
+    <circle cx="88" cy="186" r="4.5"/><circle cx="136" cy="212" r="5"/><circle cx="96" cy="252" r="4.5"/>
+    <circle cx="118" cy="302" r="5"/><circle cx="176" cy="272" r="4.5"/><circle cx="198" cy="204" r="5"/>
+    <circle cx="242" cy="246" r="6"/><circle cx="232" cy="288" r="4.5"/><circle cx="298" cy="222" r="5"/>
+    <circle cx="316" cy="266" r="5"/><circle cx="372" cy="236" r="5.5"/><circle cx="392" cy="258" r="4.5"/>
+    <circle cx="442" cy="241" r="5"/><circle cx="460" cy="252" r="4"/>
+  </g>
+
+  <text x="52" y="372" font-size="13.5" fill="#cbd5e1">• 周末吐出 220 万种零温晶体猜想</text>
+  <text x="52" y="394" font-size="13.5" fill="#cbd5e1">• 每秒生成上万行代码与候选分子</text>
+
+  <!-- 中间：验证器叹息之墙 / 极窄沙漏咽喉 -->
+  <rect x="486" y="96" width="22" height="120" rx="4" fill="url(#wallGlow)"/>
+  <rect x="486" y="274" width="22" height="120" rx="4" fill="url(#wallGlow)"/>
+  <!-- 咽喉闸门刻度 -->
+  <rect x="476" y="216" width="42" height="58" rx="5" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5,3"/>
+
+  <text x="497" y="84" text-anchor="middle" font-size="18" font-weight="bold" fill="#fbbf24">验证器咽喉（Verifier）</text>
+
+  <!-- 穿出咽喉的极细单线真值流 -->
+  <line x1="508" y1="245" x2="846" y2="245" stroke="#fbbf24" stroke-width="3.5"/>
+  <polygon points="844,238 858,245 844,252" fill="#fbbf24"/>
+  <circle cx="595" cy="245" r="5.5" fill="#fde047"/>
+  <circle cx="725" cy="245" r="5.5" fill="#fde047"/>
+
+  <!-- 右上卡片：AI 制药一二期断崖硬数据 -->
+  <rect x="546" y="102" width="310" height="112" rx="8" fill="#1e293b" fill-opacity="0.9" stroke="#f87171" stroke-width="1.5"/>
+  <text x="564" y="128" font-size="15" font-weight="bold" fill="#fca5a5">117 款临床 AI 新药 → 0 款获批上市</text>
+  <text x="564" y="156" font-size="17.5" font-weight="bold" fill="#60a5fa">Phase I：80%–90%</text>
+  <text x="748" y="156" font-size="12.5" fill="#94a3b8">（给锁配钥匙）</text>
+  <text x="564" y="186" font-size="17.5" font-weight="bold" fill="#f87171">Phase II：跌回 ~40%</text>
+  <text x="752" y="186" font-size="12.5" fill="#fca5a5">（活人黑箱）</text>
+  <text x="564" y="205" font-size="11.5" fill="#cbd5e1">马弗炉无一键合并 · 52 周临床时钟无法快进</text>
+
+  <!-- 右下卡片：职业冲击与 RSI 铁律 -->
+  <rect x="546" y="276" width="310" height="112" rx="8" fill="#1e293b" fill-opacity="0.9" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="564" y="303" font-size="15" font-weight="bold" fill="#fde047">为什么做题家比水电师傅先挨刀？</text>
+  <text x="564" y="330" font-size="13.5" fill="#e2e8f0">✗ 免责草稿工 ＋ 封闭规则「协议转换器」</text>
+  <text x="564" y="355" font-size="13.5" font-weight="bold" fill="#fef08a">✓ 押上牌照与肉身签字的「活体验证断路器」</text>
+  <text x="564" y="376" font-size="11.5" fill="#94a3b8">算力超频不了现实验证器，左脚踩右脚奇点必卡死</text>
+
+  <!-- 底部大标题横幅 -->
+  <line x1="44" y1="422" x2="856" y2="422" stroke="#334155" stroke-width="1.5"/>
+  <text x="450" y="463" text-anchor="middle" font-size="27" font-weight="bold" fill="#ffffff">验证器瓶颈定律：当生成草稿归零，谁卡住了行业生死线？</text>
+</svg>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 468" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', 'PingFang SC', sans-serif">
+  <!-- 纯白底适配手机竖屏 -->
+  <rect width="580" height="468" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="290" y="25" text-anchor="middle" font-size="15.8" font-weight="bold" fill="#111827">验证器难度二维相位图：延迟成本 × 保真完备度</text>
+  <text x="290" y="44" text-anchor="middle" font-size="11" fill="#4b5563">算力只能无限超频「生成器」，越往右上角走，现实「验证器」越锁死渗透与自进化上限</text>
+
+  <!-- 坐标轴背景区 (x: 78..556, y: 62..406) -->
+  <rect x="78" y="62" width="478" height="344" fill="#fafafa" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 下半区（y: 234..406 硅基芯片内闭环可加速区）与上半区（y: 62..234 跳出芯片的人眼与现实慢反馈区） -->
+  <rect x="78" y="234" width="478" height="172" fill="#ecfdf5" opacity="0.55"/>
+  <rect x="78" y="62" width="478" height="172" fill="#fef2f2" opacity="0.55"/>
+
+  <!-- 横纵网格虚线 (4×4 象限刻度) -->
+  <line x1="197.5" y1="62" x2="197.5" y2="406" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="317" y1="62" x2="317" y2="406" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="436.5" y1="62" x2="436.5" y2="406" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3,3"/>
+
+  <line x1="78" y1="148" x2="556" y2="148" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="78" y1="320" x2="556" y2="320" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3,3"/>
+
+  <!-- 核心分水岭水平主界线 (y=234) -->
+  <line x1="78" y1="234" x2="556" y2="234" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <rect x="352" y="224" width="196" height="19" rx="4" fill="#fffbeb" stroke="#f59e0b" stroke-width="1"/>
+  <text x="450" y="237" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#b45309">▲ 跳出芯片：无闭合公式 / 物理慢时钟</text>
+
+  <!-- 坐标主轴 -->
+  <line x1="78" y1="406" x2="562" y2="406" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="560,402 568,406 560,410" fill="#334155"/>
+  <line x1="78" y1="406" x2="78" y2="56" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="74,58 78,50 82,58" fill="#334155"/>
+
+  <!-- X 轴对数时间刻度标签 -->
+  <text x="138" y="424" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#047857">毫秒 – 秒级</text>
+  <text x="257" y="424" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0369a1">分钟 – 小时级</text>
+  <text x="377" y="424" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b45309">天 – 周级</text>
+  <text x="496" y="424" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b91c1c">月 – 年级（高代价）</text>
+  <text x="317" y="448" text-anchor="middle" font-size="11.8" font-weight="bold" fill="#111827">单次验证延迟与物理试错成本（对数跨度 10⁻³ 秒 → 10⁸ 秒）→</text>
+
+  <!-- Y 轴保真度盲区刻度标签（越往上越黑箱难验） -->
+  <text x="71" y="360" text-anchor="end" font-size="10" font-weight="bold" fill="#047857">二元完备</text>
+  <text x="71" y="373" text-anchor="end" font-size="9.2" fill="#475569">零歧义真值</text>
+
+  <text x="71" y="274" text-anchor="end" font-size="10" font-weight="bold" fill="#0369a1">近似方程</text>
+  <text x="71" y="287" text-anchor="end" font-size="9.2" fill="#475569">受限于假设</text>
+
+  <text x="71" y="188" text-anchor="end" font-size="10" font-weight="bold" fill="#b45309">人眼尺度</text>
+  <text x="71" y="201" text-anchor="end" font-size="9.2" fill="#475569">无闭合公式</text>
+
+  <text x="71" y="102" text-anchor="end" font-size="10" font-weight="bold" fill="#b91c1c">混沌黑箱</text>
+  <text x="71" y="115" text-anchor="end" font-size="9.2" fill="#475569">不可逆后果</text>
+
+  <!-- L1 簇（左下角：毫秒级 + 二元完备） -->
+  <rect x="88" y="325" width="126" height="20" rx="4" fill="#059669"/>
+  <text x="151" y="339" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#ffffff">L1 完备零延迟验证</text>
+  <circle cx="104" cy="382" r="5.5" fill="#059669"/>
+  <circle cx="142" cy="360" r="5.5" fill="#059669"/>
+  <text x="154" y="364" font-size="10" font-weight="bold" fill="#065f46">Lean 4 证明 / 围棋</text>
+  <text x="118" y="386" font-size="10" fill="#065f46">单算子优化（RLVR 通关）</text>
+
+  <!-- L2 簇（中下：小时~天级 + 近似物理方程） -->
+  <rect x="218" y="244" width="136" height="20" rx="4" fill="#0284c7"/>
+  <text x="286" y="258" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#ffffff">L2 近似方程模拟器</text>
+  <circle cx="246" cy="278" r="5.5" fill="#0284c7"/>
+  <circle cx="288" cy="274" r="5.5" fill="#0284c7"/>
+  <circle cx="328" cy="282" r="5.5" fill="#0284c7"/>
+  <text x="288" y="301" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#075985">DFT 势函数 / 芯片仿真 / 一期分子对接</text>
+  <text x="288" y="314" text-anchor="middle" font-size="9.3" fill="#0369a1">（硅基闭环提速万倍，上限焊死在近似方程）</text>
+
+  <!-- L3 簇（中上偏左：分钟级 + 人眼主观尺度） -->
+  <rect x="166" y="153" width="146" height="20" rx="4" fill="#d97706"/>
+  <text x="239" y="167" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#ffffff">L3 廉价人眼抽检尺度</text>
+  <circle cx="204" cy="186" r="5.5" fill="#d97706"/>
+  <circle cx="242" cy="182" r="5.5" fill="#d97706"/>
+  <circle cx="276" cy="189" r="5.5" fill="#d97706"/>
+  <text x="239" y="207" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#92400e">公文初稿 / 立绘 / 翻译 / 单页 CRUD</text>
+  <text x="239" y="220" text-anchor="middle" font-size="9.3" fill="#b45309">（清退免责草稿工，无人自审三轮即崩）</text>
+
+  <!-- 伪装成 L1 的业务软件工程节点 -->
+  <circle cx="356" cy="175" r="5.5" fill="#ea580c"/>
+  <text x="368" y="179" font-size="9.6" font-weight="bold" fill="#9a3412">复杂业务软件系统（单测全绿 ≠ 架构可用）</text>
+
+  <!-- L4 簇（右上角：月~年级 + 昂贵不可逆黑箱） -->
+  <rect x="386" y="68" width="158" height="21" rx="4" fill="#dc2626"/>
+  <text x="465" y="83" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#ffffff">L4 昂贵不可逆黑箱验证</text>
+  <circle cx="422" cy="103" r="6" fill="#dc2626"/>
+  <circle cx="454" cy="116" r="6" fill="#dc2626"/>
+  <circle cx="492" cy="99" r="6" fill="#dc2626"/>
+  <circle cx="522" cy="118" r="6" fill="#dc2626"/>
+  <text x="466" y="136" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#991b1b">新药二三期临床 / 商业政治博弈 / 万亿基座检验</text>
+  <text x="466" y="149" text-anchor="middle" font-size="9.3" fill="#b91c1c">（算力推土机熄火，人类签字背锅人质驻守）</text>
+</svg>

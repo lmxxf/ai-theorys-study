@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 436" font-family="'WenQuanYi Micro Hei', 'Noto Sans CJK SC', 'PingFang SC', sans-serif">
+  <!-- 纯白底适配手机竖屏 -->
+  <rect width="580" height="436" fill="#ffffff"/>
+
+  <!-- 标题与副标题 -->
+  <text x="290" y="25" text-anchor="middle" font-size="15.8" font-weight="bold" fill="#111827">AI 候选新药的「一二期临床断崖」与真实管线漏斗</text>
+  <text x="290" y="44" text-anchor="middle" font-size="11.2" fill="#4b5563">数据来源：BCG《Drug Discovery Today》临床成功率统计 &amp; ASCO 63 家药企管线追踪</text>
+
+  <!-- 上半区：分组柱状对比图（Phase I vs Phase II 通过率） -->
+  <rect x="20" y="56" width="540" height="212" rx="6" fill="#fcfcfd" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- 图例 -->
+  <rect x="150" y="68" width="12" height="12" rx="2" fill="#2563eb"/>
+  <text x="167" y="78" font-size="11" font-weight="bold" fill="#1e3a8a">AI 发现候选分子</text>
+  <rect x="304" y="68" width="12" height="12" rx="2" fill="#94a3b8"/>
+  <text x="321" y="78" font-size="11" font-weight="bold" fill="#475569">传统药企历史均值</text>
+
+  <!-- Y轴刻度线 (0%, 25%, 50%, 75%, 100% -> y=224 到 y=94, 高130px, 1%=1.3px) -->
+  <line x1="68" y1="224" x2="532" y2="224" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="68" y1="191.5" x2="532" y2="191.5" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="68" y1="159" x2="532" y2="159" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="68" y1="126.5" x2="532" y2="126.5" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+  <line x1="68" y1="94" x2="532" y2="94" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3"/>
+
+  <text x="60" y="228" text-anchor="end" font-size="10.2" fill="#64748b">0%</text>
+  <text x="60" y="195" text-anchor="end" font-size="10.2" fill="#64748b">25%</text>
+  <text x="60" y="163" text-anchor="end" font-size="10.2" fill="#64748b">50%</text>
+  <text x="60" y="130" text-anchor="end" font-size="10.2" fill="#64748b">75%</text>
+  <text x="60" y="98" text-anchor="end" font-size="10.2" fill="#64748b">100%</text>
+
+  <!-- 左组：一期临床 Phase I -->
+  <!-- AI: 85% (80%-90%中点, 110.5px, y=113.5) -->
+  <rect x="122" y="113.5" width="48" height="110.5" rx="3" fill="#2563eb"/>
+  <!-- 误差棒 80%-90% (y=120 to y=107) -->
+  <line x1="146" y1="107" x2="146" y2="120" stroke="#1e3a8a" stroke-width="1.6"/>
+  <line x1="138" y1="107" x2="154" y2="107" stroke="#1e3a8a" stroke-width="1.6"/>
+  <line x1="138" y1="120" x2="154" y2="120" stroke="#1e3a8a" stroke-width="1.6"/>
+  <text x="146" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">80%–90%</text>
+
+  <!-- 传统: ~52% (67.6px, y=156.4) -->
+  <rect x="178" y="156.4" width="48" height="67.6" rx="3" fill="#94a3b8"/>
+  <text x="202" y="150" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#475569">~52%</text>
+
+  <text x="174" y="242" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">一期临床（Phase I）</text>
+  <text x="174" y="258" text-anchor="middle" font-size="10.2" fill="#2563eb">考局部理化性质与安全性（给锁配钥匙）</text>
+
+  <!-- 右组：二期临床 Phase II -->
+  <!-- AI: ~40% (52px, y=172) -->
+  <rect x="366" y="172" width="48" height="52" rx="3" fill="#dc2626"/>
+  <text x="390" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">~40%</text>
+
+  <!-- 传统: ~40% (52px, y=172) -->
+  <rect x="422" y="172" width="48" height="52" rx="3" fill="#94a3b8"/>
+  <text x="446" y="165" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#475569">~40%</text>
+
+  <text x="418" y="242" text-anchor="middle" font-size="12" font-weight="bold" fill="#111827">二期临床（Phase II）</text>
+  <text x="418" y="258" text-anchor="middle" font-size="10.2" fill="#dc2626">考活人疾病网络真实疗效（打回历史均值）</text>
+
+  <!-- 断崖红色箭头连线 -->
+  <path d="M 182 112 C 265 112, 295 162, 356 168" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <polygon points="355,164 363,169 354,172" fill="#dc2626"/>
+  <rect x="234" y="120" width="98" height="22" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="283" y="135" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b91c1c">断崖回落 -45%</text>
+
+  <!-- 下半区：截至 2026 年底全球 AI 临床管线定量漏斗条 -->
+  <text x="290" y="291" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#111827">截至 2026 年底全球 AI 临床在研新药真实进度漏斗</text>
+
+  <!-- 阶梯 1：117 款 -->
+  <rect x="28" y="303" width="430" height="30" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="38" y="322" font-size="11.5" font-weight="bold" fill="#1e3a8a">进入人体临床总管线（63 家企业）</text>
+  <text x="546" y="323" text-anchor="end" font-size="13" font-weight="bold" fill="#1d4ed8">117 款</text>
+
+  <!-- 阶梯 2：三期独苗 1 款 -->
+  <rect x="28" y="343" width="46" height="30" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="84" y="357" font-size="11" font-weight="bold" fill="#92400e">全 AI 靶点＋分子进入三期临床（Rentosertib，2026.09 首例给药）</text>
+  <text x="84" y="371" font-size="9.8" fill="#78350f">需跨 47 家中心入组约 320 名患者，经历 52 周双盲随访周期</text>
+  <text x="546" y="363" text-anchor="end" font-size="13" font-weight="bold" fill="#b45309">1 款</text>
+
+  <!-- 阶梯 3：获批上市 0 款 -->
+  <rect x="28" y="385" width="6" height="30" rx="2" fill="#dc2626"/>
+  <text x="46" y="404" font-size="11.5" font-weight="bold" fill="#991b1b">AI 从零发现新靶点并设计分子获 FDA 正式批准上市</text>
+  <text x="546" y="405" text-anchor="end" font-size="14" font-weight="bold" fill="#dc2626">0 款</text>
+</svg>
