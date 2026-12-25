@@ -25,58 +25,56 @@
   </g>
 
   <!-- Badge & Issue Number -->
-  <rect x="46" y="30" width="242" height="30" rx="15" fill="#0f291e" stroke="#10b981" stroke-width="1.2"/>
-  <text x="167" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6ee7b7">放弃买新机 · 盘活 Gemini 算力池</text>
-  <text x="854" y="50" text-anchor="end" font-size="14" font-weight="600" fill="#94a3b8">No.406 · 随身本 CLI 接管云端 80G/96G</text>
+  <rect x="46" y="30" width="268" height="30" rx="15" fill="#0f291e" stroke="#10b981" stroke-width="1.2"/>
+  <text x="180" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6ee7b7">省下四五万硬件钱 · 盘活订阅隐藏福利</text>
+  <text x="854" y="50" text-anchor="end" font-size="14" font-weight="600" fill="#94a3b8">No.406 · 本地 CLI 直控云端 80G/96G</text>
 
   <!-- Main Title -->
-  <text x="46" y="100" font-size="28" font-weight="800" fill="#f8fafc">用 Gemini 自带的 Colab 点数微调 Qwen3.8-27B BF16</text>
-  <text x="46" y="131" font-size="15.5" fill="#cbd5e1">算清 27B 全精度显存四块开销与选卡门道 · CLI 穿透网页外壳 · 128 词分块直降 14 GiB</text>
+  <text x="46" y="100" font-size="27.5" font-weight="800" fill="#f8fafc">怎么把 Gemini 订阅白送的 Colab 显卡算力用回本？</text>
+  <text x="46" y="131" font-size="15.5" fill="#cbd5e1">1:10 等额点数池 · 80G/96G 选卡防降级 · 原生接口剥掉网页壳子 · 27B BF16 无人值守微调</text>
 
-  <!-- Left Panel: Subscription CU Bank + Shell Piercing -->
-  <rect x="46" y="160" width="386" height="264" rx="14" fill="#1e293b" fill-opacity="0.82" stroke="#475569" stroke-width="1.2"/>
-  <text x="66" y="190" font-size="15" font-weight="700" fill="#fcd34d">1. 盘活罐子里的预付点数（90 天滚动累加）</text>
+  <!-- Left Panel: Subscription CU Bank + Native API Takeover -->
+  <rect x="46" y="160" width="394" height="264" rx="14" fill="#1e293b" fill-opacity="0.82" stroke="#475569" stroke-width="1.2"/>
+  <text x="66" y="190" font-size="15" font-weight="700" fill="#fcd34d">1. 订阅全额返显卡券（90 天滚动 · 预付零超支）</text>
 
-  <rect x="66" y="204" width="346" height="58" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
-  <text x="80" y="227" font-size="13" font-weight="700" fill="#fef3c7">AI Ultra 每月 +2,000 CU（连攒四月 = 8,000 CU）</text>
-  <text x="80" y="248" font-size="12" fill="#94a3b8">96GB RTX PRO 6000（约 12 CU/h）可跑 600 多小时</text>
+  <rect x="66" y="204" width="354" height="58" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+  <text x="80" y="227" font-size="11.8" font-weight="700" fill="#fef3c7">$20 送 200 点 · $100 送 1,000 点 · $200 送 2,000 点</text>
+  <text x="80" y="248" font-size="11.5" fill="#94a3b8">96GB RTX PRO 6000（约 12 点/h）攒四月够跑 600 多小时</text>
 
-  <text x="66" y="290" font-size="15" font-weight="700" fill="#7dd3fc">2. 本地 CLI Agent 剥掉「网页作业本」外壳</text>
+  <text x="66" y="290" font-size="15" font-weight="700" fill="#7dd3fc">2. 免第三方穿透：原生接口直控 root 容器</text>
 
-  <rect x="66" y="304" width="166" height="98" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
-  <text x="149" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e0f2fe">网页首格（保活诱饵）</text>
-  <text x="149" y="350" text-anchor="middle" font-size="11.5" fill="#94a3b8">sleep 86400 持续转圈</text>
-  <text x="149" y="370" text-anchor="middle" font-size="11.5" fill="#94a3b8">反向 WebSocket 打洞</text>
-  <text x="149" y="390" text-anchor="middle" font-size="11" fill="#38bdf8">完事 DOM JS 自动拉闸</text>
+  <rect x="66" y="304" width="170" height="98" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="151" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e0f2fe">浏览器提取临时凭证</text>
+  <text x="151" y="350" text-anchor="middle" font-size="11.5" fill="#94a3b8">官方 WebSocket 跑命令</text>
+  <text x="151" y="370" text-anchor="middle" font-size="11.5" fill="#94a3b8">/files 接口满速传大包</text>
+  <text x="151" y="390" text-anchor="middle" font-size="11" fill="#38bdf8">训完自动拉闸删除停表</text>
 
-  <rect x="246" y="304" width="166" height="98" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
-  <text x="329" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d1fae5">底层 Ubuntu 容器</text>
-  <text x="329" y="350" text-anchor="middle" font-size="11.5" fill="#94a3b8">独占 80G/96G 物理显卡</text>
-  <text x="329" y="370" text-anchor="middle" font-size="11.5" fill="#94a3b8">nohup 跑 BF16 全精度</text>
-  <text x="329" y="390" text-anchor="middle" font-size="11" fill="#34d399">vLLM 24 路并发秒测</text>
+  <rect x="250" y="304" width="170" height="98" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+  <text x="335" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d1fae5">破除四道防薅限制</text>
+  <text x="335" y="350" text-anchor="middle" font-size="11.5" fill="#94a3b8">首格 sleep 解锁 24h 脱机</text>
+  <text x="335" y="370" text-anchor="middle" font-size="11.5" fill="#94a3b8">识破「正在连接」假死坑</text>
+  <text x="335" y="390" text-anchor="middle" font-size="11" fill="#34d399">单号限 1 台 → 热机流水线</text>
 
-  <!-- Right Panel: Two Surgical Optimizations & Blind Test Result -->
-  <rect x="454" y="160" width="400" height="264" rx="14" fill="#0f2336" fill-opacity="0.88" stroke="#10b981" stroke-width="1.3"/>
-  <text x="474" y="190" font-size="15" font-weight="700" fill="#6ee7b7">3. Qwen3.8-27B（BF16）全精度微调实测</text>
+  <!-- Right Panel: GPU Selection + 27B BF16 Cheat Sheet -->
+  <rect x="458" y="160" width="396" height="264" rx="14" fill="#0f2336" fill-opacity="0.88" stroke="#10b981" stroke-width="1.3"/>
+  <text x="478" y="190" font-size="15" font-weight="700" fill="#6ee7b7">3. 选卡防降级与 Qwen3.8-27B BF16 实测</text>
 
-  <!-- Speed bar -->
-  <text x="474" y="218" font-size="12.5" fill="#cbd5e1">装 flash-linear-attention（48 层 GDN 融合核）：</text>
-  <rect x="474" y="228" width="356" height="20" rx="5" fill="#1e293b"/>
-  <rect x="474" y="228" width="132" height="20" rx="5" fill="url(#greenBar)"/>
-  <text x="616" y="243" font-size="12" font-weight="700" fill="#a7f3d0">单步 95 秒 → 34 秒（提速 2.8 倍）</text>
+  <rect x="478" y="204" width="356" height="84" rx="9" fill="#091926" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="492" y="227" font-size="13" font-weight="700" fill="#7dd3fc">27B BF16 全精度水位（58–73 GiB）选卡潜规则</text>
+  <text x="492" y="250" font-size="12" font-weight="700" fill="#f8fafc">✓ 首选 G4 高内存（96G）· 早高峰备选 A100 高内存（80G）</text>
+  <text x="492" y="271" font-size="11.5" fill="#fca5a5">! 北京零点撞美西早高峰易静默降级 L4，连上必跑 nvidia-smi</text>
 
-  <!-- VRAM bar -->
-  <text x="474" y="274" font-size="12.5" fill="#cbd5e1">仅监督词元 128 词分块过 25 万词表（零误差）：</text>
-  <rect x="474" y="284" width="356" height="20" rx="5" fill="#3f1d24" stroke="#ef4444" stroke-width="0.8"/>
-  <rect x="474" y="284" width="262" height="20" rx="5" fill="url(#greenBar)"/>
-  <text x="484" y="299" font-size="11.5" font-weight="700" fill="#062c1e">峰值约 73 → 58 GiB（省约 14 GiB）</text>
+  <!-- Speed & VRAM compact bars -->
+  <text x="478" y="313" font-size="12" fill="#cbd5e1">补装线性注意力融合核（单步 95 秒 → 34 秒）：</text>
+  <rect x="478" y="321" width="356" height="18" rx="5" fill="#1e293b"/>
+  <rect x="478" y="321" width="132" height="18" rx="5" fill="url(#greenBar)"/>
+  <text x="620" y="335" font-size="11.5" font-weight="700" fill="#a7f3d0">提速近 3 倍</text>
 
-  <!-- GPU selection & VRAM ledger box (replaces domain-specific grading box) -->
-  <rect x="474" y="320" width="360" height="84" rx="9" fill="#091926" stroke="#38bdf8" stroke-width="1.1"/>
-  <text x="490" y="344" font-size="13" font-weight="700" fill="#7dd3fc">27B BF16 显存水位（58–73 GiB）选卡指南</text>
-  <text x="490" y="368" font-size="12.5" font-weight="700" fill="#f8fafc">✓ G4 高内存（96G）首选 · A100 高内存（80G）现货</text>
-  <text x="490" y="390" font-size="11.5" fill="#94a3b8">✗ 40G 普通档 / L4（24G）装不下 54 GiB 全精度底座</text>
+  <text x="478" y="363" font-size="12" fill="#cbd5e1">仅有效输出 128 词分块过 25 万词表（零精度误差）：</text>
+  <rect x="478" y="371" width="356" height="18" rx="5" fill="#3f1d24" stroke="#ef4444" stroke-width="0.8"/>
+  <rect x="478" y="371" width="262" height="18" rx="5" fill="url(#greenBar)"/>
+  <text x="488" y="384" font-size="11" font-weight="700" fill="#062c1e">峰值约 73 → 58 GiB（省约 14 GiB）</text>
 
   <!-- Footer -->
-  <text x="450" y="464" text-anchor="middle" font-size="13.5" fill="#94a3b8">人掌底盘图纸与显存边界 · 本地 CLI Agent 全程无人值守开关机炼丹</text>
+  <text x="450" y="464" text-anchor="middle" font-size="13.5" fill="#94a3b8">把文章贴给你的本地 AI Agent，不用买四五万新机器照样无人值守调 27B</text>
 </svg>

@@ -1,54 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 386" width="580" height="386" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
-  <rect width="580" height="386" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 398" width="580" height="398" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="398" fill="#ffffff"/>
 
   <!-- Header -->
-  <text x="16" y="24" font-size="15.5" font-weight="700" fill="#111827">本地 CLI Agent 接管 Colab 底层 80G/96G 显卡容器的双轨拓扑</text>
-  <text x="16" y="42" font-size="12" fill="#4b5563">网页格子只干「24h 保活＋打洞」，重活全部回到本地终端按标准 Linux 节点调度</text>
+  <text x="16" y="24" font-size="15.5" font-weight="700" fill="#111827">本地 CLI Agent 剥掉 Colab 网页壳子、直控云端 80G/96G 容器拓扑</text>
+  <text x="16" y="42" font-size="12" fill="#4b5563">连第三方穿透隧道都不用搭：复用浏览器原生 Runtime 凭证直连官方终端与文件接口</text>
 
   <!-- Top Box: Local Machine -->
   <rect x="16" y="56" width="548" height="92" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="28" y="76" font-size="13" font-weight="700" fill="#0f172a">随身轻薄办公本（16 GB 内存 · 零虚拟网卡 · 不改企业路由）</text>
+  <text x="28" y="76" font-size="13" font-weight="700" fill="#0f172a">随身轻薄办公本（16 GB 内存 · 零虚拟网卡 · 合盖后云端照跑 24 小时）</text>
 
-  <rect x="28" y="88" width="252" height="48" rx="5" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
-  <text x="154" y="107" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">本地 CLI Agent（终端调度器）</text>
-  <text x="154" y="125" font-size="10.5" fill="#1d4ed8" text-anchor="middle">发代码 / 盯 nohup 日志 / 校验 SHA-256</text>
+  <rect x="28" y="88" width="260" height="48" rx="5" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
+  <text x="158" y="107" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">本地 CLI Agent ＋ 看门狗脚本</text>
+  <text x="158" y="125" font-size="10.5" fill="#1d4ed8" text-anchor="middle">原生接口满速传包 / 盯流水线 / 校验哈希</text>
 
-  <rect x="296" y="88" width="256" height="48" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-  <text x="424" y="107" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">已登录浏览器标签页（DOM JS 直控）</text>
-  <text x="424" y="125" font-size="10.5" fill="#b45309" text-anchor="middle">一键唤醒运行 · 完事自动断开删除停表</text>
+  <rect x="300" y="88" width="252" height="48" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="426" y="107" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">已登录浏览器标签页（AppleScript JS）</text>
+  <text x="426" y="125" font-size="10.5" fill="#b45309" text-anchor="middle">提取 proxyToken · 完事自动断开删除停表</text>
 
   <!-- Upper arrows stopping cleanly at top of barrier -->
-  <line x1="154" y1="148" x2="154" y2="167" stroke="#2563eb" stroke-width="1.8"/>
-  <line x1="424" y1="148" x2="424" y2="167" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <line x1="158" y1="148" x2="158" y2="167" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="426" y1="148" x2="426" y2="167" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
 
-  <!-- Middle Barrier: Google Colab Three Commercial Locks (opaque fill, no line crossing text!) -->
-  <rect x="16" y="168" width="548" height="44" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1" stroke-dasharray="5 3"/>
-  <text x="290" y="186" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="middle">Colab 网页外壳三道限制：无公网入站 IP · 看门狗只认网页格子转圈 · 断开即清空磁盘</text>
-  <text x="290" y="203" font-size="10.5" fill="#b91c1c" text-anchor="middle">出站 HTTPS 443 反向 WebSocket（chisel） ＋ 原生 Runtime /files 与 Kernel 接口双路穿透</text>
+  <!-- Middle Barrier: Google Colab Four Commercial Locks -->
+  <rect x="16" y="168" width="548" height="48" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="290" y="186" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">Colab 四道防薅锁：无公网入站 IP · 单账号大卡限开 1 台 · 看门狗只认格子转圈 · 断连即焚盘</text>
+  <text x="290" y="205" font-size="10.5" fill="#b91c1c" text-anchor="middle">正门直通：官方 *.colab.dev 原生 Terminal WebSocket ＋ /api/contents 分块直传（备用反向隧道）</text>
 
   <!-- Lower arrows emerging cleanly below barrier -->
-  <line x1="154" y1="212" x2="154" y2="230" stroke="#2563eb" stroke-width="1.8"/>
-  <polygon points="154,236 149,228 159,228" fill="#2563eb"/>
-  <line x1="424" y1="212" x2="424" y2="230" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
-  <polygon points="424,236 419,228 429,228" fill="#d97706"/>
+  <line x1="158" y1="216" x2="158" y2="236" stroke="#2563eb" stroke-width="1.8"/>
+  <polygon points="158,242 153,234 163,234" fill="#2563eb"/>
+  <line x1="426" y1="216" x2="426" y2="236" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <polygon points="426,242 421,234 431,234" fill="#d97706"/>
 
   <!-- Bottom Box: Colab Ubuntu Root Container -->
-  <rect x="16" y="238" width="548" height="134" rx="6" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.3"/>
-  <text x="28" y="259" font-size="12" font-weight="700" fill="#14532d">云端独占 Ubuntu root 容器（96 GB RTX PRO 6000 / 80 GB A100 ＋ 176 GiB 内存）</text>
+  <rect x="16" y="244" width="548" height="140" rx="6" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="28" y="265" font-size="12" font-weight="700" fill="#14532d">云端独占 Ubuntu root 容器（96 GB RTX PRO 6000 / 80 GB A100 ＋ 176 GiB 内存）</text>
 
   <!-- Left inside container: Real Linux workload -->
-  <rect x="28" y="271" width="268" height="58" rx="5" fill="#ffffff" stroke="#22c55e" stroke-width="1.1"/>
-  <text x="162" y="290" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">sshd(22222, UsePAM=no) ＋ 后台独立进程</text>
-  <text x="162" y="306" font-size="10.5" fill="#15803d" text-anchor="middle">16-bit BF16 全精度 LoRA 训练（nohup 防断连）</text>
-  <text x="162" y="321" font-size="10.5" fill="#15803d" text-anchor="middle">vLLM 0.35.0 --enable-lora 24 路并发评测</text>
+  <rect x="28" y="277" width="272" height="62" rx="5" fill="#ffffff" stroke="#22c55e" stroke-width="1.1"/>
+  <text x="164" y="296" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">单机流水线接力（nohup 独立后台进程）</text>
+  <text x="164" y="313" font-size="10.5" fill="#15803d" text-anchor="middle">BF16 全精度微调 → vLLM 并发评测 → STaR 造数据</text>
+  <text x="164" y="329" font-size="10.5" fill="#15803d" text-anchor="middle">同台热容器无缝衔接多轮任务，绕开单会话锁</text>
 
   <!-- Right inside container: Cell 1 watchdog decoy -->
-  <rect x="308" y="271" width="244" height="58" rx="5" fill="#ffffff" stroke="#eab308" stroke-width="1.1"/>
-  <text x="430" y="290" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">网页第 1 格代码框（仅作保活诱饵）</text>
-  <text x="430" y="306" font-size="10.5" fill="#a16207" text-anchor="middle">拉起反向隧道后执行 sleep 86400</text>
-  <text x="430" y="321" font-size="10.5" fill="#a16207" text-anchor="middle">保持格子转圈 → 解锁 24h 关网页免回收</text>
+  <rect x="312" y="277" width="240" height="62" rx="5" fill="#ffffff" stroke="#eab308" stroke-width="1.1"/>
+  <text x="432" y="296" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">网页第 1 格代码框（24h 保活诱饵）</text>
+  <text x="432" y="313" font-size="10.5" fill="#a16207" text-anchor="middle">nvidia-smi 验卡防降级 ＋ sleep 86400</text>
+  <text x="432" y="329" font-size="10.5" fill="#a16207" text-anchor="middle">激活 Background Execution（合盖断网照跑）</text>
 
   <!-- Persistence Strip at bottom -->
-  <rect x="28" y="338" width="524" height="24" rx="4" fill="#dcfce7"/>
-  <text x="290" y="354" font-size="10.5" font-weight="600" fill="#14532d" text-anchor="middle">机房内网 84 秒现拉 30.7 GB 权重 · 完赛将 152 MB LoRA 适配器回传本机并同步 30 TB Google Drive</text>
+  <rect x="28" y="348" width="524" height="24" rx="4" fill="#dcfce7"/>
+  <text x="290" y="364" font-size="10.5" font-weight="600" fill="#14532d" text-anchor="middle">机房千兆网一两分钟拉完基座 · 训完自动回传本机并同步 30 TB Google Drive · 验完哈希秒停表</text>
 </svg>
