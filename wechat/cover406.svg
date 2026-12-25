@@ -25,13 +25,13 @@
   </g>
 
   <!-- Badge & Issue Number -->
-  <rect x="46" y="30" width="216" height="30" rx="15" fill="#0f291e" stroke="#10b981" stroke-width="1.2"/>
-  <text x="154" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6ee7b7">Gemini 订阅隐藏算力矿山</text>
-  <text x="854" y="50" text-anchor="end" font-size="14" font-weight="600" fill="#94a3b8">No.406 · 本地 CLI 接管云端 80G/96G 炼丹</text>
+  <rect x="46" y="30" width="242" height="30" rx="15" fill="#0f291e" stroke="#10b981" stroke-width="1.2"/>
+  <text x="167" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6ee7b7">放弃买新机 · 盘活 Gemini 算力池</text>
+  <text x="854" y="50" text-anchor="end" font-size="14" font-weight="600" fill="#94a3b8">No.406 · 随身本 CLI 接管云端 80G/96G</text>
 
   <!-- Main Title -->
   <text x="46" y="100" font-size="28" font-weight="800" fill="#f8fafc">用 Gemini 自带的 Colab 点数微调 Qwen3.8-27B BF16</text>
-  <text x="46" y="131" font-size="15.5" fill="#cbd5e1">2,000 点/月预付池绝不倒扣信用卡 · CLI Agent 穿透网页防盗壳 · 128 词分块直降 14.4 GiB 显存</text>
+  <text x="46" y="131" font-size="15.5" fill="#cbd5e1">算清 27B 全精度显存四本账与选卡门道 · CLI 穿透网页外壳 · 128 词分块直降 14.4 GiB</text>
 
   <!-- Left Panel: Subscription CU Bank + Shell Piercing -->
   <rect x="46" y="160" width="386" height="264" rx="14" fill="#1e293b" fill-opacity="0.82" stroke="#475569" stroke-width="1.2"/>
@@ -71,11 +71,11 @@
   <rect x="474" y="284" width="262" height="20" rx="5" fill="url(#greenBar)"/>
   <text x="484" y="299" font-size="11.5" font-weight="700" fill="#062c1e">峰值 72.6 → 58.2 GiB（省 14.4 GiB）</text>
 
-  <!-- Blind test result box -->
+  <!-- GPU selection & VRAM ledger box (replaces domain-specific grading box) -->
   <rect x="474" y="320" width="360" height="84" rx="9" fill="#091926" stroke="#38bdf8" stroke-width="1.1"/>
-  <text x="490" y="344" font-size="13" font-weight="700" fill="#7dd3fc">2,584 份图文样本 × 2 轮（零重合留出集盲测）</text>
-  <text x="490" y="368" font-size="13" font-weight="700" fill="#f8fafc">关思考直出 MAE：1.95 → 1.49（误差降 23.6%）</text>
-  <text x="490" y="390" font-size="11.5" fill="#94a3b8">±2 分命中率 72.3% → 81.5% · 引文像素回投 100% 通过</text>
+  <text x="490" y="344" font-size="13" font-weight="700" fill="#7dd3fc">27B BF16 显存水位（58–73 GiB）选卡指南</text>
+  <text x="490" y="368" font-size="12.5" font-weight="700" fill="#f8fafc">✓ G4 高内存（96G）首选 · A100 高内存（80G）现货</text>
+  <text x="490" y="390" font-size="11.5" fill="#94a3b8">✗ 40G 普通档 / L4（24G）装不下 54 GiB 全精度底座</text>
 
   <!-- Footer -->
   <text x="450" y="464" text-anchor="middle" font-size="13.5" fill="#94a3b8">人掌底盘图纸与显存边界 · 本地 CLI Agent 全程无人值守开关机炼丹</text>
