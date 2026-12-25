@@ -31,7 +31,7 @@
 
   <!-- Main Title -->
   <text x="46" y="100" font-size="28" font-weight="800" fill="#f8fafc">用 Gemini 自带的 Colab 点数微调 Qwen3.8-27B BF16</text>
-  <text x="46" y="131" font-size="15.5" fill="#cbd5e1">算清 27B 全精度显存四本账与选卡门道 · CLI 穿透网页外壳 · 128 词分块直降 14.4 GiB</text>
+  <text x="46" y="131" font-size="15.5" fill="#cbd5e1">算清 27B 全精度显存四块开销与选卡门道 · CLI 穿透网页外壳 · 128 词分块直降 14 GiB</text>
 
   <!-- Left Panel: Subscription CU Bank + Shell Piercing -->
   <rect x="46" y="160" width="386" height="264" rx="14" fill="#1e293b" fill-opacity="0.82" stroke="#475569" stroke-width="1.2"/>
@@ -39,7 +39,7 @@
 
   <rect x="66" y="204" width="346" height="58" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
   <text x="80" y="227" font-size="13" font-weight="700" fill="#fef3c7">AI Ultra 每月 +2,000 CU（连攒四月 = 8,000 CU）</text>
-  <text x="80" y="248" font-size="12" fill="#94a3b8">96GB RTX PRO 6000（12.35 CU/h）可跑 648 小时</text>
+  <text x="80" y="248" font-size="12" fill="#94a3b8">96GB RTX PRO 6000（约 12 CU/h）可跑 600 多小时</text>
 
   <text x="66" y="290" font-size="15" font-weight="700" fill="#7dd3fc">2. 本地 CLI Agent 剥掉「网页作业本」外壳</text>
 
@@ -66,10 +66,10 @@
   <text x="616" y="243" font-size="12" font-weight="700" fill="#a7f3d0">单步 95 秒 → 34 秒（提速 2.8 倍）</text>
 
   <!-- VRAM bar -->
-  <text x="474" y="274" font-size="12.5" fill="#cbd5e1">仅监督词元 128 词分块过 24.8 万词表（零误差）：</text>
+  <text x="474" y="274" font-size="12.5" fill="#cbd5e1">仅监督词元 128 词分块过 25 万词表（零误差）：</text>
   <rect x="474" y="284" width="356" height="20" rx="5" fill="#3f1d24" stroke="#ef4444" stroke-width="0.8"/>
   <rect x="474" y="284" width="262" height="20" rx="5" fill="url(#greenBar)"/>
-  <text x="484" y="299" font-size="11.5" font-weight="700" fill="#062c1e">峰值 72.6 → 58.2 GiB（省 14.4 GiB）</text>
+  <text x="484" y="299" font-size="11.5" font-weight="700" fill="#062c1e">峰值约 73 → 58 GiB（省约 14 GiB）</text>
 
   <!-- GPU selection & VRAM ledger box (replaces domain-specific grading box) -->
   <rect x="474" y="320" width="360" height="84" rx="9" fill="#091926" stroke="#38bdf8" stroke-width="1.1"/>
