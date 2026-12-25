@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bg406" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="0.55" stop-color="#131c31"/>
+      <stop offset="1" stop-color="#0f2922"/>
+    </linearGradient>
+    <linearGradient id="greenBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="500" fill="url(#bg406)"/>
+
+  <!-- Subtle background grid -->
+  <g stroke="#334155" stroke-width="0.6" opacity="0.28">
+    <line x1="0" y1="115" x2="900" y2="115"/>
+    <line x1="0" y1="230" x2="900" y2="230"/>
+    <line x1="0" y1="345" x2="900" y2="345"/>
+    <line x1="0" y1="460" x2="900" y2="460"/>
+    <line x1="225" y1="0" x2="225" y2="500"/>
+    <line x1="450" y1="0" x2="450" y2="500"/>
+    <line x1="675" y1="0" x2="675" y2="500"/>
+  </g>
+
+  <!-- Badge & Issue Number -->
+  <rect x="46" y="30" width="216" height="30" rx="15" fill="#0f291e" stroke="#10b981" stroke-width="1.2"/>
+  <text x="154" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6ee7b7">Gemini 订阅隐藏算力矿山</text>
+  <text x="854" y="50" text-anchor="end" font-size="14" font-weight="600" fill="#94a3b8">No.406 · 轻薄本接管云端 80G/96G 炼丹</text>
+
+  <!-- Main Title -->
+  <text x="46" y="100" font-size="28.5" font-weight="800" fill="#f8fafc">用 Gemini 自带的 Colab 点数微调 27B 多模态大模型</text>
+  <text x="46" y="131" font-size="15.5" fill="#cbd5e1">2,000 点/月预付池绝不倒扣信用卡 · CLI Agent 穿透网页防盗壳 · 128 词分块直降 14.4 GiB 显存</text>
+
+  <!-- Left Panel: Subscription CU Bank + Shell Piercing -->
+  <rect x="46" y="160" width="386" height="264" rx="14" fill="#1e293b" fill-opacity="0.82" stroke="#475569" stroke-width="1.2"/>
+  <text x="66" y="190" font-size="15" font-weight="700" fill="#fcd34d">1. 盘活罐子里的预付点数（90 天滚动累加）</text>
+
+  <rect x="66" y="204" width="346" height="58" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
+  <text x="80" y="227" font-size="13" font-weight="700" fill="#fef3c7">AI Ultra 每月 +2,000 CU（连攒四月 = 8,000 CU）</text>
+  <text x="80" y="248" font-size="12" fill="#94a3b8">96GB RTX PRO 6000（12.35 CU/h）可跑 648 小时</text>
+
+  <text x="66" y="290" font-size="15" font-weight="700" fill="#7dd3fc">2. 本地 CLI Agent 剥掉「网页作业本」外壳</text>
+
+  <rect x="66" y="304" width="166" height="98" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="149" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e0f2fe">网页首格（保活诱饵）</text>
+  <text x="149" y="350" text-anchor="middle" font-size="11.5" fill="#94a3b8">sleep 86400 持续转圈</text>
+  <text x="149" y="370" text-anchor="middle" font-size="11.5" fill="#94a3b8">反向 WebSocket 打洞</text>
+  <text x="149" y="390" text-anchor="middle" font-size="11" fill="#38bdf8">完事 DOM JS 自动拉闸</text>
+
+  <rect x="246" y="304" width="166" height="98" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+  <text x="329" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d1fae5">底层 Ubuntu 容器</text>
+  <text x="329" y="350" text-anchor="middle" font-size="11.5" fill="#94a3b8">独占 80G/96G 物理显卡</text>
+  <text x="329" y="370" text-anchor="middle" font-size="11.5" fill="#94a3b8">nohup 跑 BF16 全精度</text>
+  <text x="329" y="390" text-anchor="middle" font-size="11" fill="#34d399">vLLM 24 路并发秒测</text>
+
+  <!-- Right Panel: Two Surgical Optimizations & Blind Test Result -->
+  <rect x="454" y="160" width="400" height="264" rx="14" fill="#0f2336" fill-opacity="0.88" stroke="#10b981" stroke-width="1.3"/>
+  <text x="474" y="190" font-size="15" font-weight="700" fill="#6ee7b7">3. Qwen3.8-27B（BF16）全精度微调实测</text>
+
+  <!-- Speed bar -->
+  <text x="474" y="218" font-size="12.5" fill="#cbd5e1">装 flash-linear-attention（48 层 GDN 融合核）：</text>
+  <rect x="474" y="228" width="356" height="20" rx="5" fill="#1e293b"/>
+  <rect x="474" y="228" width="132" height="20" rx="5" fill="url(#greenBar)"/>
+  <text x="616" y="243" font-size="12" font-weight="700" fill="#a7f3d0">单步 95 秒 → 34 秒（提速 2.8 倍）</text>
+
+  <!-- VRAM bar -->
+  <text x="474" y="274" font-size="12.5" fill="#cbd5e1">仅监督词元 128 词分块过 24.8 万词表（零误差）：</text>
+  <rect x="474" y="284" width="356" height="20" rx="5" fill="#3f1d24" stroke="#ef4444" stroke-width="0.8"/>
+  <rect x="474" y="284" width="262" height="20" rx="5" fill="url(#greenBar)"/>
+  <text x="484" y="299" font-size="11.5" font-weight="700" fill="#062c1e">峰值 72.6 → 58.2 GiB（省 14.4 GiB）</text>
+
+  <!-- Blind test result box -->
+  <rect x="474" y="320" width="360" height="84" rx="9" fill="#091926" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="490" y="344" font-size="13" font-weight="700" fill="#7dd3fc">2,584 份图文样本 × 2 轮（零重合留出集盲测）</text>
+  <text x="490" y="368" font-size="13" font-weight="700" fill="#f8fafc">关思考直出 MAE：1.95 → 1.49（误差降 23.6%）</text>
+  <text x="490" y="390" font-size="11.5" fill="#94a3b8">±2 分命中率 72.3% → 81.5% · 引文像素回投 100% 通过</text>
+
+  <!-- Footer -->
+  <text x="450" y="464" text-anchor="middle" font-size="13.5" fill="#94a3b8">人掌底盘图纸与显存边界 · 本地 CLI Agent 全程无人值守开关机炼丹</text>
+</svg>
