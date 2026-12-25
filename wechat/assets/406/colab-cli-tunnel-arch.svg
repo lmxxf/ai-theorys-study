@@ -1,54 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 398" width="580" height="398" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
-  <rect width="580" height="398" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 404" width="580" height="404" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="404" fill="#ffffff"/>
 
   <!-- Header -->
-  <text x="16" y="24" font-size="15.5" font-weight="700" fill="#111827">本地 CLI Agent 剥掉 Colab 网页壳子、直控云端 80G/96G 容器拓扑</text>
-  <text x="16" y="42" font-size="12" fill="#4b5563">连第三方穿透隧道都不用搭：复用浏览器原生 Runtime 凭证直连官方终端与文件接口</text>
+  <text x="16" y="24" font-size="15.5" font-weight="700" fill="#111827">免 SSH、免第三方穿透：本地 AI 经 443 官方接口直控 Colab 容器</text>
+  <text x="16" y="42" font-size="12" fill="#4b5563">借已登录浏览器提取临时 proxyToken，直连容器专属 *.colab.dev 的终端与文件接口</text>
 
   <!-- Top Box: Local Machine -->
-  <rect x="16" y="56" width="548" height="92" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="28" y="76" font-size="13" font-weight="700" fill="#0f172a">随身轻薄办公本（16 GB 内存 · 零虚拟网卡 · 合盖后云端照跑 24 小时）</text>
+  <rect x="16" y="56" width="548" height="96" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="28" y="76" font-size="13" font-weight="700" fill="#0f172a">随身轻薄办公本（零虚拟网卡 · 关浏览器合盖后云端照跑 · 24h 到期前联网收菜）</text>
 
-  <rect x="28" y="88" width="260" height="48" rx="5" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
-  <text x="158" y="107" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">本地 CLI Agent ＋ 看门狗脚本</text>
-  <text x="158" y="125" font-size="10.5" fill="#1d4ed8" text-anchor="middle">原生接口满速传包 / 盯流水线 / 校验哈希</text>
+  <rect x="28" y="88" width="272" height="52" rx="5" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
+  <text x="164" y="107" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">本地 Python 看门狗 / CLI Agent</text>
+  <text x="164" y="123" font-size="10.2" fill="#1d4ed8" text-anchor="middle">跑命令：WSS /terminals/websocket（443 端口）</text>
+  <text x="164" y="136" font-size="10.2" fill="#1d4ed8" text-anchor="middle">传文件：PUT /api/contents · GET /files（断点续传）</text>
 
-  <rect x="300" y="88" width="252" height="48" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-  <text x="426" y="107" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">已登录浏览器标签页（AppleScript JS）</text>
-  <text x="426" y="125" font-size="10.5" fill="#b45309" text-anchor="middle">提取 proxyToken · 完事自动断开删除停表</text>
+  <rect x="312" y="88" width="240" height="52" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="432" y="107" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">已登录 Edge / Chrome（AppleScript）</text>
+  <text x="432" y="123" font-size="10.2" fill="#b45309" text-anchor="middle">读 getKernelXhr() 拿域名与临时 proxyToken</text>
+  <text x="432" y="136" font-size="10.2" fill="#b45309" text-anchor="middle">无需导出账号 Cookie · 收工自动断连删除停表</text>
 
   <!-- Upper arrows stopping cleanly at top of barrier -->
-  <line x1="158" y1="148" x2="158" y2="167" stroke="#2563eb" stroke-width="1.8"/>
-  <line x1="426" y1="148" x2="426" y2="167" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <line x1="164" y1="152" x2="164" y2="171" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="432" y1="152" x2="432" y2="171" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
 
-  <!-- Middle Barrier: Google Colab Four Commercial Locks -->
-  <rect x="16" y="168" width="548" height="48" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1" stroke-dasharray="5 3"/>
-  <text x="290" y="186" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">Colab 四道防薅锁：无公网入站 IP · 单账号大卡限开 1 台 · 看门狗只认格子转圈 · 断连即焚盘</text>
-  <text x="290" y="205" font-size="10.5" fill="#b91c1c" text-anchor="middle">正门直通：官方 *.colab.dev 原生 Terminal WebSocket ＋ /api/contents 分块直传（备用反向隧道）</text>
+  <!-- Middle Barrier: Google Official Proxy Gateway -->
+  <rect x="16" y="172" width="548" height="48" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="290" y="190" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">Colab 四道限制：无公网入站 IP · 单号大卡限开 1 台 · 看门狗认格子进程 · 硬寿命 24 小时清盘</text>
+  <text x="290" y="209" font-size="10.5" fill="#b91c1c" text-anchor="middle">官方反向代理正门：https://8080-gpu-...prod.r.colab.dev:443（凭 proxyToken ＋ xsrf 放行）</text>
 
   <!-- Lower arrows emerging cleanly below barrier -->
-  <line x1="158" y1="216" x2="158" y2="236" stroke="#2563eb" stroke-width="1.8"/>
-  <polygon points="158,242 153,234 163,234" fill="#2563eb"/>
-  <line x1="426" y1="216" x2="426" y2="236" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
-  <polygon points="426,242 421,234 431,234" fill="#d97706"/>
+  <line x1="164" y1="220" x2="164" y2="240" stroke="#2563eb" stroke-width="1.8"/>
+  <polygon points="164,246 159,238 169,238" fill="#2563eb"/>
+  <line x1="432" y1="220" x2="432" y2="240" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <polygon points="432,246 427,238 437,238" fill="#d97706"/>
 
   <!-- Bottom Box: Colab Ubuntu Root Container -->
-  <rect x="16" y="244" width="548" height="140" rx="6" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.3"/>
-  <text x="28" y="265" font-size="12" font-weight="700" fill="#14532d">云端独占 Ubuntu root 容器（96 GB RTX PRO 6000 / 80 GB A100 ＋ 176 GiB 内存）</text>
+  <rect x="16" y="248" width="548" height="142" rx="6" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="28" y="269" font-size="12" font-weight="700" fill="#14532d">云端独占 Ubuntu root 容器（96 GB RTX PRO 6000 / 80 GB A100 ＋ 176 GiB 内存）</text>
 
   <!-- Left inside container: Real Linux workload -->
-  <rect x="28" y="277" width="272" height="62" rx="5" fill="#ffffff" stroke="#22c55e" stroke-width="1.1"/>
-  <text x="164" y="296" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">单机流水线接力（nohup 独立后台进程）</text>
-  <text x="164" y="313" font-size="10.5" fill="#15803d" text-anchor="middle">BF16 全精度微调 → vLLM 并发评测 → STaR 造数据</text>
-  <text x="164" y="329" font-size="10.5" fill="#15803d" text-anchor="middle">同台热容器无缝衔接多轮任务，绕开单会话锁</text>
+  <rect x="28" y="281" width="272" height="64" rx="5" fill="#ffffff" stroke="#22c55e" stroke-width="1.1"/>
+  <text x="164" y="300" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">云端自接力守护进程（nohup 脱机自运行）</text>
+  <text x="164" y="317" font-size="10.5" fill="#15803d" text-anchor="middle">出门关电脑前一次性注入多阶段排队脚本</text>
+  <text x="164" y="333" font-size="10.5" fill="#15803d" text-anchor="middle">自动串联训练 → 评测 → 造数据，榨干单机配额</text>
 
   <!-- Right inside container: Cell 1 watchdog decoy -->
-  <rect x="312" y="277" width="240" height="62" rx="5" fill="#ffffff" stroke="#eab308" stroke-width="1.1"/>
-  <text x="432" y="296" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">网页第 1 格代码框（24h 保活诱饵）</text>
-  <text x="432" y="313" font-size="10.5" fill="#a16207" text-anchor="middle">nvidia-smi 验卡防降级 ＋ sleep 86400</text>
-  <text x="432" y="329" font-size="10.5" fill="#a16207" text-anchor="middle">激活 Background Execution（合盖断网照跑）</text>
+  <rect x="312" y="281" width="240" height="64" rx="5" fill="#ffffff" stroke="#eab308" stroke-width="1.1"/>
+  <text x="432" y="300" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">网页第 1 格代码框（免点击保活）</text>
+  <text x="432" y="317" font-size="10.5" fill="#a16207" text-anchor="middle">nvidia-smi 验卡防降级 ＋ time.sleep(86400)</text>
+  <text x="432" y="333" font-size="10.5" fill="#a16207" text-anchor="middle">无需开网页模拟点击，机房后台直跑满 24h</text>
 
   <!-- Persistence Strip at bottom -->
-  <rect x="28" y="348" width="524" height="24" rx="4" fill="#dcfce7"/>
-  <text x="290" y="364" font-size="10.5" font-weight="600" fill="#14532d" text-anchor="middle">机房千兆网一两分钟拉完基座 · 训完自动回传本机并同步 30 TB Google Drive · 验完哈希秒停表</text>
+  <rect x="28" y="354" width="524" height="24" rx="4" fill="#dcfce7"/>
+  <text x="290" y="370" font-size="10.5" font-weight="600" fill="#14532d" text-anchor="middle">未挂 Google Drive 时须在 24h 清盘前联网拉回 /content 产物；挂好 30 TB 云盘则跑完自动永久落盘</text>
 </svg>
