@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="0.55" stop-color="#111827"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <marker id="cArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="cArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="500" fill="url(#bg)"/>
+
+  <!-- Subtle background grid lines -->
+  <line x1="0" y1="125" x2="900" y2="125" stroke="#1e293b" stroke-width="1"/>
+  <line x1="0" y1="250" x2="900" y2="250" stroke="#1e293b" stroke-width="1"/>
+  <line x1="0" y1="375" x2="900" y2="375" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Top Tag & Title -->
+  <rect x="44" y="34" width="222" height="30" rx="15" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="155" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#93c5fd">GLM-5.4 · Loop Transformer</text>
+  <text x="856" y="54" text-anchor="end" font-size="14" font-weight="700" fill="#64748b">No. 407</text>
+
+  <text x="44" y="102" font-size="31" font-weight="700" fill="#f8fafc">754B 老底座不重训，把中间 28 层拧成「双圈循环」</text>
+  <text x="44" y="136" font-size="17.5" fill="#94a3b8">没发新 PDF 报告，核心公式全在 PR #52355 的 997 行建模源码里</text>
+
+  <!-- Center Visual: Prelude -> Loop x2 -> Coda Pipeline -->
+  <!-- Prelude -->
+  <rect x="44" y="210" width="154" height="118" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.6"/>
+  <text x="121" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#e2e8f0">Prelude 前奏</text>
+  <text x="121" y="272" text-anchor="middle" font-size="13.5" fill="#94a3b8">L1 – L26 (26 层)</text>
+  <text x="121" y="298" text-anchor="middle" font-size="12" fill="#38bdf8">+ 24 层 ViT 视觉塔</text>
+
+  <line x1="198" y1="269" x2="236" y2="269" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#cArr)"/>
+
+  <!-- Center Loop Core -->
+  <rect x="240" y="166" width="420" height="206" rx="14" fill="#0f172a" stroke="url(#loopGrad)" stroke-width="2.5"/>
+  <text x="450" y="196" text-anchor="middle" font-size="16.5" font-weight="700" fill="#38bdf8">L27 – L54 共享权重连跑 2 圈（等效 106 层）</text>
+
+  <!-- Pass 1 Pill -->
+  <rect x="260" y="212" width="364" height="60" rx="8" fill="#172554" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="442" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#bfdbfe">第 1 圈：7 个 Indexer 选 Top-2048 全局前缀</text>
+  <text x="442" y="258" text-anchor="middle" font-size="12.5" fill="#93c5fd">阻尼门 1：x1 = x0 + β1(h1 − x0) ［起步 β=0.5 稳尺度］</text>
+
+  <!-- Pass 2 Pill -->
+  <rect x="260" y="290" width="364" height="62" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.4"/>
+  <text x="442" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#a7f3d0">第 2 圈：0 检索 · 复用前缀 ∪ 128 词局部滑窗</text>
+  <text x="442" y="337" text-anchor="middle" font-size="12.5" fill="#6ee7b7">1M 上下文额外缓存仅 +3.94 MiB · &lt;think&gt; 缩短 10%–15%</text>
+
+  <!-- Loopback curved arrow inside loop -->
+  <path d="M 624 242 C 648 242, 648 321, 624 321" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#cArrG)"/>
+
+  <line x1="660" y1="269" x2="698" y2="269" stroke="#34d399" stroke-width="2.4" marker-end="url(#cArrG)"/>
+
+  <!-- Coda -->
+  <rect x="702" y="210" width="154" height="118" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.6"/>
+  <text x="779" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#e2e8f0">Coda 尾声</text>
+  <text x="779" y="272" text-anchor="middle" font-size="13.5" fill="#94a3b8">L55 – L78 (24 层)</text>
+  <text x="779" y="298" text-anchor="middle" font-size="12" fill="#34d399">+ 单层 MTP 预测头</text>
+
+  <!-- Bottom Metrics Strip -->
+  <rect x="44" y="402" width="812" height="62" rx="10" fill="#111827" stroke="#334155" stroke-width="1.4"/>
+  <text x="450" y="427" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f1f5f9">主干单步计算 +36%  ｜  双阻尼门仅 12,290 参数  ｜  30B 同参消融 AIME25 +11.3 分 / GPQA +8.7 分</text>
+  <text x="450" y="450" text-anchor="middle" font-size="13" fill="#94a3b8">官方盲评胜率：胜 GLM-5.3 (51.1% vs 23.1%) · 胜 2.8T Kimi K3.1 Pro (41.8% vs 31.3%) · 平 DeepSeek-V4.1 (36.6% vs 33.2%)</text>
+</svg>

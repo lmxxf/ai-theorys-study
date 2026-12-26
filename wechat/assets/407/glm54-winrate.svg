@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 310" width="580" height="310" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="310" fill="#ffffff"/>
+
+  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">GLM-5.4（754B）官方盲评胜率对比（Win / Tie / Lose）</text>
+  <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">源：官方开发者文档 docs.z.ai/guides/llm/glm-5.4（主博客未展示此图）</text>
+
+  <!-- Row 1: vs GLM-5.3 -->
+  <text x="156" y="88" text-anchor="end" font-size="13" font-weight="700" fill="#111827">对比 GLM-5.3</text>
+  <text x="156" y="105" text-anchor="end" font-size="11" fill="#6b7280">（同 744B 底座无循环）</text>
+  <rect x="170" y="75" width="194.2" height="32" rx="3" fill="#2563eb"/>
+  <rect x="364.2" y="75" width="97.7" height="32" fill="#374151"/>
+  <rect x="461.9" y="75" width="88.1" height="32" rx="3" fill="#10b981"/>
+  <text x="267" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">胜 51.1%</text>
+  <text x="413" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">平 25.7%</text>
+  <text x="506" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">负 23.1%</text>
+
+  <!-- Row 2: vs Kimi K3.1 Pro -->
+  <text x="156" y="148" text-anchor="end" font-size="13" font-weight="700" fill="#111827">对比 Kimi K3.1 Pro</text>
+  <text x="156" y="165" text-anchor="end" font-size="11" fill="#6b7280">（2.8T 参数巨无霸）</text>
+  <rect x="170" y="135" width="158.8" height="32" rx="3" fill="#2563eb"/>
+  <rect x="328.8" y="135" width="102.2" height="32" fill="#374151"/>
+  <rect x="431.0" y="135" width="119.0" height="32" rx="3" fill="#10b981"/>
+  <text x="249" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">胜 41.8%</text>
+  <text x="380" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">平 26.9%</text>
+  <text x="490" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">负 31.3%</text>
+
+  <!-- Row 3: vs DeepSeek-V4.1-Flash-1017 -->
+  <text x="156" y="208" text-anchor="end" font-size="13" font-weight="700" fill="#111827">对比 DeepSeek-V4.1</text>
+  <text x="156" y="225" text-anchor="end" font-size="11" fill="#6b7280">（Flash-1017 · 748B）</text>
+  <rect x="170" y="195" width="139.1" height="32" rx="3" fill="#2563eb"/>
+  <rect x="309.1" y="195" width="114.8" height="32" fill="#374151"/>
+  <rect x="423.9" y="195" width="126.1" height="32" rx="3" fill="#10b981"/>
+  <text x="239" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">胜 36.6%</text>
+  <text x="366" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">平 30.2%</text>
+  <text x="487" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">负 33.2%</text>
+
+  <!-- Legend -->
+  <rect x="170" y="254" width="16" height="12" rx="2" fill="#2563eb"/>
+  <text x="192" y="265" font-size="12" font-weight="700" fill="#111827">GLM-5.4 胜（Win）</text>
+
+  <rect x="318" y="254" width="16" height="12" rx="2" fill="#374151"/>
+  <text x="340" y="265" font-size="12" font-weight="700" fill="#111827">打平（Tie）</text>
+
+  <rect x="428" y="254" width="16" height="12" rx="2" fill="#10b981"/>
+  <text x="450" y="265" font-size="12" font-weight="700" fill="#111827">对手胜（Lose）</text>
+
+  <text x="290" y="293" text-anchor="middle" font-size="11" fill="#4b5563">净胜差：胜 GLM-5.3 达 +28.0%；胜 2.8T Kimi 达 +10.5%；对 V4.1-Flash 略占优 (+3.4%)</text>
+</svg>

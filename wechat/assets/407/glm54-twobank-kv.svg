@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 480" width="580" height="480" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="480" fill="#ffffff"/>
+
+  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">第二圈双库混合稀疏注意力与 1M 上下文额外缓存体积</text>
+  <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">源：model_54.png + GlmLoopAttention.forward (PR #52355 第 356–436 行)</text>
+
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <!-- Upper box: Two-Bank Sparse MLA mechanism -->
+  <rect x="24" y="64" width="532" height="224" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.3"/>
+  <text x="42" y="88" font-size="13.5" font-weight="700" fill="#111827">第二圈（L27–L54）单层注意力：不跑 Indexer，拼两座库做单次 Softmax</text>
+
+  <!-- Bank 1 -->
+  <rect x="42" y="102" width="236" height="74" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="160" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">库 1：第一圈全局稀疏前缀</text>
+  <text x="160" y="143" text-anchor="middle" font-size="12" fill="#047857">直接复用 Pass 1 挑出的 Top-2048</text>
+  <text x="160" y="161" text-anchor="middle" font-size="11.5" fill="#065f46">0 额外显存 · 0 索引计算</text>
+
+  <!-- Union sign -->
+  <text x="290" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">∪</text>
+
+  <!-- Bank 2 -->
+  <rect x="302" y="102" width="236" height="74" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="420" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">库 2：第二圈局部滑动窗口</text>
+  <text x="420" y="143" text-anchor="middle" font-size="12" fill="#1d4ed8">仅存最近 128 词新鲜 KV (576 维)</text>
+  <text x="420" y="161" text-anchor="middle" font-size="11.5" fill="#1e3a8a">loop_swa_window = 128</text>
+
+  <line x1="160" y1="176" x2="235" y2="206" stroke="#374151" stroke-width="1.5" marker-end="url(#a1)"/>
+  <line x1="420" y1="176" x2="345" y2="206" stroke="#374151" stroke-width="1.5" marker-end="url(#a1)"/>
+
+  <!-- Unified Softmax -->
+  <rect x="70" y="208" width="440" height="64" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+  <text x="290" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">torch.cat 拼接 → 与第二圈 Query 做同一次 Softmax</text>
+  <text x="290" y="250" text-anchor="middle" font-size="11.5" fill="#4b5563">注：源码保留重叠位置不合并（Overlapping tokens occur twice），</text>
+  <text x="290" y="266" text-anchor="middle" font-size="11.5" fill="#4b5563">使模型可同时对照近期词在第一圈的初稿表征与第二圈的精修表征</text>
+
+  <!-- Lower box: 1M KV Cache Bar Comparison -->
+  <text x="24" y="318" font-size="13.5" font-weight="700" fill="#111827">满 1M（1,048,576 词）上下文下键值缓存开销对比（BF16 口径，576 维/层/词）</text>
+
+  <!-- Bar 1: Base 78 layers -->
+  <text x="210" y="348" text-anchor="end" font-size="12" fill="#374151">基础 78 层（1 圈主缓存）</text>
+  <rect x="220" y="333" width="188" height="22" rx="4" fill="#94a3b8"/>
+  <text x="416" y="349" font-size="12" font-weight="700" fill="#334155">87.75 GiB (FP8: 43.88G)</text>
+
+  <!-- Bar 2: Naive Pass 2 -->
+  <text x="210" y="388" text-anchor="end" font-size="12" fill="#374151">常规第 2 圈（重存 28 层）</text>
+  <rect x="220" y="373" width="68" height="22" rx="4" fill="#fca5a5" stroke="#ef4444" stroke-width="1"/>
+  <text x="296" y="389" font-size="12" font-weight="700" fill="#b91c1c">+31.50 GiB（显存涨 36%）</text>
+
+  <!-- Bar 3: GLM-5.4 Pass 2 -->
+  <text x="210" y="428" text-anchor="end" font-size="12" font-weight="700" fill="#065f46">GLM-5.4 第 2 圈（128 词窗）</text>
+  <rect x="220" y="413" width="3" height="22" rx="1.5" fill="#059669"/>
+  <text x="231" y="429" font-size="12.5" font-weight="700" fill="#059669">+3.94 MiB（常规方案的 1 / 8192）</text>
+
+  <text x="24" y="462" font-size="11" fill="#6b7280">核算式：28 层 × 128 词 × (512 潜向量 + 64 旋转键) × 2 字节 = 4,128,768 字节 ≈ 3.94 MiB</text>
+</svg>

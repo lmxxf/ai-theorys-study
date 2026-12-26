@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 410" width="580" height="410" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="410" fill="#ffffff"/>
+
+  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">30B 同架构同参数消融：准确率上升，思考词元反而缩短</text>
+  <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">源：z.ai/blog/glm-5.4（仅多花约 10% 训练算力，200K 长上下文 SFT 后开启思考模式）</text>
+
+  <!-- Table Header -->
+  <rect x="24" y="66" width="532" height="34" rx="6" fill="#111827"/>
+  <text x="95" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">评测基准</text>
+  <text x="205" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d1d5db">无循环基线</text>
+  <text x="295" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#93c5fd">+ 双圈循环</text>
+  <text x="378" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6ee7b7">得分提升</text>
+  <text x="482" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fde68a">平均输出长度变化</text>
+
+  <!-- Row 1: AIME25 -->
+  <rect x="24" y="106" width="532" height="48" rx="4" fill="#f8fafc"/>
+  <text x="95" y="135" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">AIME25</text>
+  <text x="205" y="135" text-anchor="middle" font-size="13.5" fill="#6b7280">19.17</text>
+  <text x="295" y="135" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2563eb">30.42</text>
+  <text x="378" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">+11.3</text>
+  <text x="482" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">-635 词 (-2.0%)</text>
+
+  <!-- Row 2: GPQA-Diamond -->
+  <rect x="24" y="160" width="532" height="48" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="95" y="189" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">GPQA-Diamond</text>
+  <text x="205" y="189" text-anchor="middle" font-size="13.5" fill="#6b7280">47.58</text>
+  <text x="295" y="189" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2563eb">56.26</text>
+  <text x="378" y="189" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">+8.7</text>
+  <text x="482" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">-2,473 词 (-11.7%)</text>
+
+  <!-- Row 3: AA-LCR -->
+  <rect x="24" y="214" width="532" height="48" rx="4" fill="#f8fafc"/>
+  <text x="95" y="243" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">AA-LCR (长上下文)</text>
+  <text x="205" y="243" text-anchor="middle" font-size="13.5" fill="#6b7280">40.33</text>
+  <text x="295" y="243" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2563eb">47.67</text>
+  <text x="378" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">+7.3</text>
+  <text x="482" y="243" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">-539 词 (-9.7%)</text>
+
+  <!-- Row 4: MMLU-Pro -->
+  <rect x="24" y="268" width="532" height="48" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="95" y="297" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">MMLU-Pro</text>
+  <text x="205" y="297" text-anchor="middle" font-size="13.5" fill="#6b7280">71.65</text>
+  <text x="295" y="297" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2563eb">75.05</text>
+  <text x="378" y="297" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">+3.4</text>
+  <text x="482" y="297" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">-863 词 (-14.9%)</text>
+
+  <!-- Row 5: IFBench -->
+  <rect x="24" y="322" width="532" height="48" rx="4" fill="#f8fafc"/>
+  <text x="95" y="351" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">IFBench</text>
+  <text x="205" y="351" text-anchor="middle" font-size="13.5" fill="#6b7280">50.20</text>
+  <text x="295" y="351" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2563eb">53.47</text>
+  <text x="378" y="351" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">+3.3</text>
+  <text x="482" y="351" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">-763 词 (-13.0%)</text>
+
+  <text x="290" y="394" text-anchor="middle" font-size="12" fill="#374151">核心现象：部分推理从嘴边吐出的显式 &lt;think&gt; 词元，转移进了残差流内部多绕一圈的隐式深度</text>
+</svg>
