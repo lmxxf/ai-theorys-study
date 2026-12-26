@@ -39,7 +39,8 @@
   <text x="121" y="272" text-anchor="middle" font-size="13.5" fill="#94a3b8">L1 – L26 (26 层)</text>
   <text x="121" y="298" text-anchor="middle" font-size="12" fill="#38bdf8">+ 24 层 ViT 视觉塔</text>
 
-  <line x1="198" y1="269" x2="236" y2="269" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#cArr)"/>
+  <line x1="198" y1="269" x2="230" y2="269" stroke="#38bdf8" stroke-width="2.4"/>
+  <polygon points="238,269 229,263 229,275" fill="#38bdf8"/>
 
   <!-- Center Loop Core -->
   <rect x="240" y="166" width="420" height="206" rx="14" fill="#0f172a" stroke="url(#loopGrad)" stroke-width="2.5"/>
@@ -56,9 +57,11 @@
   <text x="442" y="337" text-anchor="middle" font-size="12.5" fill="#6ee7b7">1M 上下文额外缓存仅 +3.94 MiB · &lt;think&gt; 缩短 10%–15%</text>
 
   <!-- Loopback curved arrow inside loop -->
-  <path d="M 624 242 C 648 242, 648 321, 624 321" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#cArrG)"/>
+  <path d="M 624 242 C 648 242, 648 321, 631 321" fill="none" stroke="#34d399" stroke-width="2.2"/>
+  <polygon points="624,321 632,316 632,326" fill="#34d399"/>
 
-  <line x1="660" y1="269" x2="698" y2="269" stroke="#34d399" stroke-width="2.4" marker-end="url(#cArrG)"/>
+  <line x1="660" y1="269" x2="692" y2="269" stroke="#34d399" stroke-width="2.4"/>
+  <polygon points="700,269 691,263 691,275" fill="#34d399"/>
 
   <!-- Coda -->
   <rect x="702" y="210" width="154" height="118" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.6"/>

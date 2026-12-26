@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 430" width="580" height="430" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="430" fill="#ffffff"/>
+
+  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">纯文本老底盘“零破坏”后挂视觉塔与交错 MRoPE 兼容机制</text>
+  <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">源：GLM-5.3 / GLM-OCR / GLM-5.4 config.json + PR #52355 第 40–296 行</text>
+
+  <!-- Section 1: Vision Tower Grafting -->
+  <rect x="24" y="64" width="532" height="142" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="42" y="87" font-size="13.5" font-weight="700" fill="#0f172a">1. 视觉塔直接继承现成 GlmOcrVisionModel，仅改出口投影对齐 6144 维</text>
+
+  <rect x="40" y="102" width="166" height="86" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="123" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">24 层 ViT 视觉编码器</text>
+  <text x="123" y="144" text-anchor="middle" font-size="11.5" fill="#1e3a8a">hidden=1024, FFN=4096</text>
+  <text x="123" y="162" text-anchor="middle" font-size="11.5" fill="#1e3a8a">16 头 · patch=14 · 448px</text>
+  <text x="123" y="179" text-anchor="middle" font-size="10.5" fill="#2563eb">(与 GLM-OCR / 5.3-Flash 同规)</text>
+
+  <line x1="206" y1="145" x2="230" y2="145" stroke="#2563eb" stroke-width="1.8"/>
+  <polygon points="237,145 229,140 229,150" fill="#2563eb"/>
+
+  <rect x="238" y="102" width="144" height="86" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+  <text x="310" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">PatchMerger 投影</text>
+  <text x="310" y="144" text-anchor="middle" font-size="11.5" fill="#047857">2×2×2 时空合并</text>
+  <text x="310" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">出口改为 6,144 维</text>
+  <text x="310" y="179" text-anchor="middle" font-size="10.5" fill="#047857">(取消 SwiGLU 截断上限)</text>
+
+  <line x1="382" y1="145" x2="405" y2="145" stroke="#374151" stroke-width="1.8"/>
+  <polygon points="412,145 404,140 404,150" fill="#374151"/>
+
+  <rect x="413" y="102" width="127" height="86" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+  <text x="476.5" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">78 层老文本底盘</text>
+  <text x="476.5" y="146" text-anchor="middle" font-size="11.5" fill="#374151">743.38B 参数</text>
+  <text x="476.5" y="164" text-anchor="middle" font-size="11" fill="#6b7280">与文本词元拼成同维</text>
+  <text x="476.5" y="179" text-anchor="middle" font-size="11" fill="#6b7280">6,144 序列送入 L1</text>
+
+  <!-- Section 2: 1D RoPE -> Interleaved MRoPE [8, 12, 12] -->
+  <rect x="24" y="222" width="532" height="192" rx="8" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="42" y="245" font-size="13.5" font-weight="700" fill="#0f172a">2. 保持 qk_rope_head_dim=64 (32 对频率, θ=8e6) 不变，按 [8, 12, 12] 交错分轴</text>
+
+  <!-- Frequency bar: 8 + 12 + 12 = 32 pairs -->
+  <rect x="42" y="260" width="124" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="104" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">时间 T 轴：8 对频率</text>
+
+  <rect x="172" y="260" width="182" height="32" rx="4" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="263" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">高度 H 轴：12 对频率</text>
+
+  <rect x="360" y="260" width="178" height="32" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="449" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">宽度 W 轴：12 对频率</text>
+
+  <!-- Two cases below -->
+  <rect x="42" y="306" width="240" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="162" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">读纯文本词元时</text>
+  <text x="162" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">传入 (T, H, W) = (pos, pos, pos)</text>
+  <text x="162" y="369" text-anchor="middle" font-size="11.5" fill="#374151">32 对频率乘同一序号，与 GLM-5.3</text>
+  <text x="162" y="386" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">原一维 RoPE 数学上 100% 恒等</text>
+
+  <rect x="298" y="306" width="240" height="92" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="418" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">读图像 / 视频词元时</text>
+  <text x="418" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">传入各自网格 (t_idx, h_idx, w_idx)</text>
+  <text x="418" y="369" text-anchor="middle" font-size="11.5" fill="#374151">三轴按 [T,H,W,T,H,W...] 交错旋转，</text>
+  <text x="418" y="386" text-anchor="middle" font-size="11.5" fill="#374151">在继续训练中与双圈循环一锅接通</text>
+</svg>
