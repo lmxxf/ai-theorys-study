@@ -1,62 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 480" width="580" height="480" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-  <rect width="580" height="480" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 410" width="580" height="410" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="410" fill="#ffffff"/>
 
-  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">第二圈双库混合稀疏注意力与 1M 上下文额外缓存体积</text>
-  <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">源：model_54.png + GlmLoopAttention.forward (PR #52355 第 356–436 行)</text>
+  <text x="290" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Two-Bank Sparse MLA 序列寻址拓扑与 1M 缓存体积对比</text>
 
-  <defs>
-    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
-    </marker>
-  </defs>
+  <!-- Upper Diagram: Sequence Timeline &KV Concatenation Topology -->
+  <rect x="20" y="44" width="540" height="202" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
 
-  <!-- Upper box: Two-Bank Sparse MLA mechanism -->
-  <rect x="24" y="64" width="532" height="224" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.3"/>
-  <text x="42" y="88" font-size="13" font-weight="700" fill="#111827">第二遍单层注意力：并非只看 128 词，而是拼齐 2048 + 128 = 2176 个位置一起看</text>
+  <!-- Pass 1 Sequence Timeline (1M tokens, sparse 2048 green ticks) -->
+  <text x="36" y="68" font-size="12" font-weight="700" fill="#065f46">第 1 遍历史缓存（1,048,576 词全量已存，挑出 2,048 个稀疏重点）：</text>
+  <rect x="36" y="76" width="508" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <!-- Sparse green selected blocks across the 1M bar -->
+  <rect x="52" y="76" width="8" height="22" fill="#10b981"/>
+  <rect x="88" y="76" width="8" height="22" fill="#10b981"/>
+  <rect x="142" y="76" width="8" height="22" fill="#10b981"/>
+  <rect x="165" y="76" width="8" height="22" fill="#10b981"/>
+  <rect x="228" y="76" width="8" height="22" fill="#10b981"/>
+  <rect x="294" y="76" width="8" height="22" fill="#10b981"/>
+  <rect x="336" y="76" width="8" height="22" fill="#10b981"/>
+  <rect x="404" y="76" width="8" height="22" fill="#10b981"/>
+  <rect x="466" y="76" width="8" height="22" fill="#10b981"/>
+  <rect x="512" y="76" width="8" height="22" fill="#10b981"/>
 
-  <!-- Bank 1 -->
-  <rect x="42" y="102" width="236" height="74" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-  <text x="160" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">前 2048 个位置：看全局远端</text>
-  <text x="160" y="143" text-anchor="middle" font-size="11.5" fill="#047857">借用第一遍现成的 Top-2048 老 KV</text>
-  <text x="160" y="161" text-anchor="middle" font-size="11.5" fill="#065f46">0 新增显存 · 0 重复检索</text>
+  <!-- Pass 2 Sequence Timeline (Empty grey except rightmost 128-token blue window!) -->
+  <text x="36" y="120" font-size="12" font-weight="700" fill="#1e40af">第 2 遍新增缓存（前文不存，仅在队尾保留 128 词滑动窗口）：</text>
+  <rect x="36" y="128" width="432" height="22" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="252" y="143" text-anchor="middle" font-size="10.5" fill="#94a3b8">前 1,048,448 词不存第 2 遍 KV（0 字节）</text>
+  <rect x="468" y="128" width="76" height="22" rx="3" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="506" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">128 词新 KV</text>
 
-  <!-- Union sign -->
-  <text x="290" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">+</text>
+  <!-- Arrows down into Concatenated 2,176 KV Tensor & Softmax -->
+  <path d="M 232 98 L 232 182" fill="none" stroke="#10b981" stroke-width="1.8"/>
+  <polygon points="232,189 227,181 237,181" fill="#10b981"/>
 
-  <!-- Bank 2 -->
-  <rect x="302" y="102" width="236" height="74" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="420" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">后 128 个位置：看眼跟前局部</text>
-  <text x="420" y="143" text-anchor="middle" font-size="11.5" fill="#1d4ed8">仅存最近 128 词第二遍新 KV</text>
-  <text x="420" y="161" text-anchor="middle" font-size="11.5" fill="#1e3a8a">loop_swa_window = 128 (+3.94 MiB)</text>
+  <path d="M 506 150 L 506 170 L 368 170 L 368 182" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <polygon points="368,189 363,181 373,181" fill="#2563eb"/>
 
-  <line x1="160" y1="176" x2="229" y2="203" stroke="#374151" stroke-width="1.6"/>
-  <polygon points="236,206 226,207 230,198" fill="#374151"/>
-  <line x1="420" y1="176" x2="351" y2="203" stroke="#374151" stroke-width="1.6"/>
-  <polygon points="344,206 350,198 354,207" fill="#374151"/>
+  <!-- Concatenated KV Tensor [2048 | 128] -->
+  <rect x="128" y="190" width="204" height="36" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="230" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">2,048 个第 1 遍老 KV</text>
 
-  <!-- Unified Softmax -->
-  <rect x="70" y="208" width="440" height="64" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
-  <text x="290" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">torch.cat 拼成 2,176 个位置 → 与第二遍 Query 做同一次 Softmax</text>
-  <text x="290" y="250" text-anchor="middle" font-size="11.5" fill="#4b5563">注：源码保留重叠位置不合并（Overlapping tokens occur twice），</text>
-  <text x="290" y="266" text-anchor="middle" font-size="11.5" fill="#4b5563">使模型可同时对照近期词在第一圈的初稿表征与第二圈的精修表征</text>
+  <rect x="332" y="190" width="96" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">128 新 KV</text>
 
-  <!-- Lower box: 1M KV Cache Bar Comparison -->
-  <text x="24" y="318" font-size="13.5" font-weight="700" fill="#111827">满 1M（1,048,576 词）上下文下键值缓存开销对比（BF16 口径，576 维/层/词）</text>
+  <!-- Query Q2 -> Single Softmax over 2,176 -->
+  <rect x="36" y="190" width="66" height="36" rx="4" fill="#111827"/>
+  <text x="69" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Query₂</text>
+  <line x1="102" y1="208" x2="120" y2="208" stroke="#111827" stroke-width="1.8"/>
+  <polygon points="127,208 119,203 119,213" fill="#111827"/>
 
-  <!-- Bar 1: Base 78 layers -->
-  <text x="210" y="348" text-anchor="end" font-size="12" fill="#374151">基础 78 层（1 圈主缓存）</text>
-  <rect x="220" y="333" width="188" height="22" rx="4" fill="#94a3b8"/>
-  <text x="416" y="349" font-size="12" font-weight="700" fill="#334155">87.75 GiB (FP8: 43.88G)</text>
+  <line x1="428" y1="208" x2="450" y2="208" stroke="#111827" stroke-width="1.8"/>
+  <polygon points="457,208 449,203 449,213" fill="#111827"/>
+  <rect x="458" y="190" width="86" height="36" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="501" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">单次 Softmax</text>
+  <text x="501" y="220" text-anchor="middle" font-size="10" fill="#b45309">(共 2,176 词)</text>
 
-  <!-- Bar 2: Naive Pass 2 -->
-  <text x="210" y="388" text-anchor="end" font-size="12" fill="#374151">常规第 2 圈（重存 28 层）</text>
-  <rect x="220" y="373" width="68" height="22" rx="4" fill="#fca5a5" stroke="#ef4444" stroke-width="1"/>
-  <text x="296" y="389" font-size="12" font-weight="700" fill="#b91c1c">+31.50 GiB（显存涨 36%）</text>
+  <!-- Lower Bar Chart: 1M KV Cache Size Comparison -->
+  <text x="24" y="274" font-size="13.5" font-weight="700" fill="#111827">1M 上下文键值缓存体积对比（BF16，每层每词 576 维）</text>
 
-  <!-- Bar 3: GLM-5.4 Pass 2 -->
-  <text x="210" y="428" text-anchor="end" font-size="12" font-weight="700" fill="#065f46">GLM-5.4 第 2 圈（128 词窗）</text>
-  <rect x="220" y="413" width="3" height="22" rx="1.5" fill="#059669"/>
-  <text x="231" y="429" font-size="12.5" font-weight="700" fill="#059669">+3.94 MiB（常规方案的 1 / 8192）</text>
+  <text x="206" y="306" text-anchor="end" font-size="12" fill="#374151">基础 78 层（第 1 遍）</text>
+  <rect x="216" y="291" width="196" height="22" rx="4" fill="#94a3b8"/>
+  <text x="420" y="307" font-size="12" font-weight="700" fill="#334155">87.75 GiB (FP8: 43.9G)</text>
 
-  <text x="24" y="462" font-size="11" fill="#6b7280">核算式：28 层 × 128 词 × (512 潜向量 + 64 旋转键) × 2 字节 = 4,128,768 字节 ≈ 3.94 MiB</text>
+  <text x="206" y="344" text-anchor="end" font-size="12" fill="#374151">常规重存 28 层（第 2 遍）</text>
+  <rect x="216" y="329" width="70" height="22" rx="4" fill="#fca5a5" stroke="#ef4444" stroke-width="1"/>
+  <text x="294" y="345" font-size="12" font-weight="700" fill="#b91c1c">+31.50 GiB</text>
+
+  <text x="206" y="382" text-anchor="end" font-size="12" font-weight="700" fill="#065f46">GLM-5.4 仅存 128 词滑窗</text>
+  <rect x="216" y="367" width="3" height="22" rx="1.5" fill="#059669"/>
+  <text x="227" y="383" font-size="12.5" font-weight="700" fill="#059669">+3.94 MiB（1 / 8192）</text>
 </svg>

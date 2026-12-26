@@ -1,61 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 430" width="580" height="430" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-  <rect width="580" height="430" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 330" width="580" height="330" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="330" fill="#ffffff"/>
 
-  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">纯文本老底盘“零破坏”后挂视觉塔与交错 MRoPE 兼容机制</text>
-  <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">源：GLM-5.3 / GLM-OCR / GLM-5.4 config.json + PR #52355 第 40–296 行</text>
+  <text x="290" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">GLM-5.3 纯文本底盘 vs GLM-5.4 后挂视觉塔与交错 MRoPE 结构变化</text>
 
-  <!-- Section 1: Vision Tower Grafting -->
-  <rect x="24" y="64" width="532" height="142" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="42" y="87" font-size="13.5" font-weight="700" fill="#0f172a">1. 视觉塔直接继承现成 GlmOcrVisionModel，仅改出口投影对齐 6144 维</text>
+  <!-- Top: Input Topology Diff -->
+  <!-- Image/Video Branch (Added in 5.4) -->
+  <rect x="24" y="48" width="110" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="79" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">图像 / 视频块</text>
+  <text x="79" y="84" text-anchor="middle" font-size="10.5" fill="#2563eb">448px · patch 14</text>
 
-  <rect x="40" y="102" width="166" height="86" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
-  <text x="123" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">24 层 ViT 视觉编码器</text>
-  <text x="123" y="144" text-anchor="middle" font-size="11.5" fill="#1e3a8a">hidden=1024, FFN=4096</text>
-  <text x="123" y="162" text-anchor="middle" font-size="11.5" fill="#1e3a8a">16 头 · patch=14 · 448px</text>
-  <text x="123" y="179" text-anchor="middle" font-size="10.5" fill="#2563eb">(与 GLM-OCR / 5.3-Flash 同规)</text>
+  <line x1="134" y1="70" x2="156" y2="70" stroke="#2563eb" stroke-width="1.6"/>
+  <polygon points="163,70 155,65 155,75" fill="#2563eb"/>
 
-  <line x1="206" y1="145" x2="230" y2="145" stroke="#2563eb" stroke-width="1.8"/>
-  <polygon points="237,145 229,140 229,150" fill="#2563eb"/>
+  <rect x="164" y="48" width="124" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="226" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">24 层 ViT (0.63B)</text>
+  <text x="226" y="84" text-anchor="middle" font-size="10.5" fill="#1e40af">1024 维 (同 GLM-OCR)</text>
 
-  <rect x="238" y="102" width="144" height="86" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
-  <text x="310" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">PatchMerger 投影</text>
-  <text x="310" y="144" text-anchor="middle" font-size="11.5" fill="#047857">2×2×2 时空合并</text>
-  <text x="310" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">出口改为 6,144 维</text>
-  <text x="310" y="179" text-anchor="middle" font-size="10.5" fill="#047857">(取消 SwiGLU 截断上限)</text>
+  <line x1="288" y1="70" x2="310" y2="70" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="317,70 309,65 309,75" fill="#059669"/>
 
-  <line x1="382" y1="145" x2="405" y2="145" stroke="#374151" stroke-width="1.8"/>
-  <polygon points="412,145 404,140 404,150" fill="#374151"/>
+  <rect x="318" y="48" width="118" height="44" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="377" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">PatchMerger</text>
+  <text x="377" y="84" text-anchor="middle" font-size="10.5" fill="#047857">1024 → 6144 维</text>
 
-  <rect x="413" y="102" width="127" height="86" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
-  <text x="476.5" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">78 层老文本底盘</text>
-  <text x="476.5" y="146" text-anchor="middle" font-size="11.5" fill="#374151">743.38B 参数</text>
-  <text x="476.5" y="164" text-anchor="middle" font-size="11" fill="#6b7280">与文本词元拼成同维</text>
-  <text x="476.5" y="179" text-anchor="middle" font-size="11" fill="#6b7280">6,144 序列送入 L1</text>
+  <!-- Text Branch (Original 5.3) -->
+  <rect x="164" y="108" width="124" height="38" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text x="226" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">文本 Token ID</text>
 
-  <!-- Section 2: 1D RoPE -> Interleaved MRoPE [8, 12, 12] -->
-  <rect x="24" y="222" width="532" height="192" rx="8" fill="#f9fafb" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="42" y="245" font-size="13.5" font-weight="700" fill="#0f172a">2. 保持 qk_rope_head_dim=64 (32 对频率, θ=8e6) 不变，按 [8, 12, 12] 交错分轴</text>
+  <line x1="288" y1="127" x2="310" y2="127" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="317,127 309,122 309,132" fill="#475569"/>
 
-  <!-- Frequency bar: 8 + 12 + 12 = 32 pairs -->
-  <rect x="42" y="260" width="124" height="32" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
-  <text x="104" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">时间 T 轴：8 对频率</text>
+  <rect x="318" y="108" width="118" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="377" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Embed 词表</text>
+  <text x="377" y="140" text-anchor="middle" font-size="10" fill="#475569">154,880 × 6144</text>
 
-  <rect x="172" y="260" width="182" height="32" rx="4" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
-  <text x="263" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">高度 H 轴：12 对频率</text>
+  <!-- Merge into 78L Backbone -->
+  <path d="M 436 70 L 456 70 L 456 98 L 468 98" fill="none" stroke="#059669" stroke-width="1.6"/>
+  <path d="M 436 127 L 456 127 L 456 98 L 468 98" fill="none" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="475,98 467,93 467,103" fill="#111827"/>
 
-  <rect x="360" y="260" width="178" height="32" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="449" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">宽度 W 轴：12 对频率</text>
+  <rect x="476" y="64" width="82" height="68" rx="6" fill="#111827"/>
+  <text x="517" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">78 层主干</text>
+  <text x="517" y="112" text-anchor="middle" font-size="11" fill="#cbd5e1">[S × 6144]</text>
 
-  <!-- Two cases below -->
-  <rect x="42" y="306" width="240" height="92" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
-  <text x="162" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">读纯文本词元时</text>
-  <text x="162" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">传入 (T, H, W) = (pos, pos, pos)</text>
-  <text x="162" y="369" text-anchor="middle" font-size="11.5" fill="#374151">32 对频率乘同一序号，与 GLM-5.3</text>
-  <text x="162" y="386" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">原一维 RoPE 数学上 100% 恒等</text>
+  <line x1="24" y1="162" x2="556" y2="162" stroke="#e5e7eb" stroke-width="1.2"/>
 
-  <rect x="298" y="306" width="240" height="92" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.3"/>
-  <text x="418" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">读图像 / 视频词元时</text>
-  <text x="418" y="349" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">传入各自网格 (t_idx, h_idx, w_idx)</text>
-  <text x="418" y="369" text-anchor="middle" font-size="11.5" fill="#374151">三轴按 [T,H,W,T,H,W...] 交错旋转，</text>
-  <text x="418" y="386" text-anchor="middle" font-size="11.5" fill="#374151">在继续训练中与双圈循环一锅接通</text>
+  <!-- Bottom: 64-dim RoPE (32 frequency pairs) layout comparison -->
+  <text x="24" y="184" font-size="13" font-weight="700" fill="#111827">旋转位置编码 64 维（32 对正余弦频率，θ = 8,000,000）槽位排布对比</text>
+
+  <!-- GLM-5.3 1D RoPE -->
+  <text x="118" y="213" text-anchor="end" font-size="12" font-weight="700" fill="#475569">GLM-5.3 (1D)</text>
+  <g transform="translate(128, 198)">
+    <rect x="0" y="0" width="424" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="212" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">全部 32 对频率均乘一维序号：[ pos, pos, pos, ..., pos ]</text>
+  </g>
+
+  <!-- GLM-5.4 Interleaved MRoPE [8, 12, 12] = 32 cells -->
+  <text x="118" y="253" text-anchor="end" font-size="12" font-weight="700" fill="#1e40af">GLM-5.4 (3D)</text>
+  <text x="118" y="268" text-anchor="end" font-size="10.5" fill="#647480">[8, 12, 12] 交错</text>
+
+  <!-- Draw 16 representative interleaved cells + ellipsis to show [T,H,W, T,H,W ... H,W, H,W] -->
+  <g transform="translate(128, 238)">
+    <!-- 8 triples of (T,H,W) = 24 pairs, then 4 pairs of (H,W) = 8 pairs -> total 32 pairs! Draw exact 32 slots! width=12.2px each, gap=1px -> 32*13.2 = 422.4px! -->
+    <rect x="0" y="0" width="12" height="24" rx="2" fill="#3b82f6"/><text x="6" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+    <rect x="13.2" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="19.2" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="26.4" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="32.4" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+
+    <rect x="39.6" y="0" width="12" height="24" rx="2" fill="#3b82f6"/><text x="45.6" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+    <rect x="52.8" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="58.8" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="66.0" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="72.0" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+
+    <rect x="79.2" y="0" width="12" height="24" rx="2" fill="#3b82f6"/><text x="85.2" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+    <rect x="92.4" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="98.4" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="105.6" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="111.6" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+
+    <rect x="118.8" y="0" width="12" height="24" rx="2" fill="#3b82f6"/><text x="124.8" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+    <rect x="132.0" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="138.0" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="145.2" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="151.2" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+
+    <rect x="158.4" y="0" width="12" height="24" rx="2" fill="#3b82f6"/><text x="164.4" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+    <rect x="171.6" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="177.6" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="184.8" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="190.8" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+
+    <rect x="198.0" y="0" width="12" height="24" rx="2" fill="#3b82f6"/><text x="204.0" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+    <rect x="211.2" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="217.2" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="224.4" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="230.4" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+
+    <rect x="237.6" y="0" width="12" height="24" rx="2" fill="#3b82f6"/><text x="243.6" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+    <rect x="250.8" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="256.8" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="264.0" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="270.0" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+
+    <rect x="277.2" y="0" width="12" height="24" rx="2" fill="#3b82f6"/><text x="283.2" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+    <rect x="290.4" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="296.4" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="303.6" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="309.6" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+
+    <!-- Remaining 4 (H, W) pairs when T=8 runs out! (Exact compute_mrope_axes algorithm!) -->
+    <rect x="316.8" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="322.8" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="330.0" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="336.0" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+    <rect x="343.2" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="349.2" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="356.4" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="362.4" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+    <rect x="369.6" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="375.6" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="382.8" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="388.8" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+    <rect x="396.0" y="0" width="12" height="24" rx="2" fill="#10b981"/><text x="402.0" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">H</text>
+    <rect x="409.2" y="0" width="12" height="24" rx="2" fill="#f59e0b"/><text x="415.2" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">W</text>
+  </g>
+
+  <!-- Minimal Axis Legend -->
+  <rect x="128" y="278" width="12" height="12" rx="2" fill="#3b82f6"/>
+  <text x="145" y="289" font-size="11.5" fill="#1e40af">时间 T (8 对)</text>
+  <rect x="234" y="278" width="12" height="12" rx="2" fill="#10b981"/>
+  <text x="251" y="289" font-size="11.5" fill="#065f46">高度 H (12 对)</text>
+  <rect x="346" y="278" width="12" height="12" rx="2" fill="#f59e0b"/>
+  <text x="363" y="289" font-size="11.5" fill="#92400e">宽度 W (12 对)</text>
+  <text x="128" y="313" font-size="11.5" font-weight="700" fill="#334155">纯文本时 T = H = W = pos → 32 格整体退化回上方 GLM-5.3 一维序列</text>
 </svg>

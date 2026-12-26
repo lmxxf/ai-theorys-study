@@ -1,77 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 690" width="580" height="690" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-  <rect width="580" height="690" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 420" width="580" height="420" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="420" fill="#ffffff"/>
 
-  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">GLM-5.4 循环架构：物理 78 层展开为 106 个逻辑槽位</text>
-  <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">源：config.json + transformers PR #52355 (modular_glm_loop.py)</text>
+  <text x="290" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">主干层拓扑对比：GLM-5.3 单向 78 层 vs GLM-5.4 中段折返 106 步</text>
 
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
-    </marker>
-    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
-    </marker>
-  </defs>
+  <!-- Left Column: GLM-5.3 (78 steps) -->
+  <rect x="28" y="46" width="224" height="354" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="140" y="70" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">GLM-5.3（纯文本）</text>
+  <text x="140" y="88" text-anchor="middle" font-size="11.5" fill="#64748b">78 层物理权重 · 走 78 步 (40.3B 激活)</text>
 
-  <!-- Input -->
-  <rect x="44" y="66" width="492" height="44" rx="6" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
-  <text x="290" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">输入层：文本词表 (154,880 × 6144) + 24 层 ViT 视觉特征 (~0.63B)</text>
-  <text x="290" y="102" text-anchor="middle" font-size="11" fill="#4b5563">支持文本 / 图像 / 视频输入，交错 MRoPE [8, 12, 12]，上下文上限 1,048,576 词元</text>
+  <rect x="64" y="106" width="152" height="44" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="140" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">L1 – L26 (26 层)</text>
+  <text x="140" y="142" text-anchor="middle" font-size="10.5" fill="#64748b">3 Dense + 23 MoE</text>
 
-  <line x1="290" y1="110" x2="290" y2="123" stroke="#374151" stroke-width="1.6"/>
-  <polygon points="290,130 285,122 295,122" fill="#374151"/>
+  <line x1="140" y1="150" x2="140" y2="178" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="140,185 135,177 145,177" fill="#475569"/>
 
-  <!-- Prelude -->
-  <rect x="44" y="130" width="492" height="58" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
-  <text x="64" y="152" font-size="13.5" font-weight="700" fill="#0f172a">1. 前奏区 Prelude（物理 L1–L26 · 共 26 层 · 执行 1 遍）</text>
-  <text x="64" y="173" font-size="11.5" fill="#334155">前 3 层稠密 FFN (12288) + 后 23 层 MoE (256 选 8 + 1 共享)；配 8 个物理 Indexer</text>
+  <rect x="64" y="186" width="152" height="64" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="140" y="214" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">L27 – L54 (28 层)</text>
+  <text x="140" y="233" text-anchor="middle" font-size="11" fill="#475569">仅单向执行 1 遍</text>
 
-  <line x1="290" y1="188" x2="290" y2="208" stroke="#374151" stroke-width="1.6"/>
-  <polygon points="290,215 285,207 295,207" fill="#374151"/>
-  <text x="302" y="204" font-size="12" font-weight="700" fill="#111827">入口状态 x0</text>
+  <line x1="140" y1="250" x2="140" y2="282" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="140,289 135,281 145,281" fill="#475569"/>
 
-  <!-- Loop Outer Zone -->
-  <rect x="24" y="216" width="532" height="298" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <text x="42" y="238" font-size="12.5" font-weight="700" fill="#1d4ed8">2. 权重共享循环区 Loop（同一组物理 L27–L54 · 28 层连续跑 2 圈 = 56 逻辑层）</text>
+  <rect x="64" y="290" width="152" height="44" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="140" y="310" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">L55 – L78 (24 层)</text>
+  <text x="140" y="326" text-anchor="middle" font-size="10.5" fill="#64748b">24 MoE</text>
 
-  <!-- Pass 1 -->
-  <rect x="42" y="250" width="496" height="106" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="58" y="272" font-size="13" font-weight="700" fill="#1e40af">第一圈 Pass 1：全局铺底（跑 7 个物理 Indexer，每 4 层共享 1 个）</text>
-  <text x="58" y="292" font-size="11.5" fill="#374151">• 经过 L27–L54 算出候选状态 h1，并缓存每层压缩 KV (576 维) 与 Top-2048 索引</text>
-  <rect x="58" y="302" width="464" height="44" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
-  <text x="290" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">单标量阻尼门 Damp Gate 1：β1 = σ(Linear 6144→1 (RMSNorm(x0)))</text>
-  <text x="290" y="339" text-anchor="middle" font-size="11.5" fill="#1e40af">凸组合写回：x1 = x0 + β1 · (h1 − x0)  ［实测权重 L2=0.2746, bias=-0.0334］</text>
+  <line x1="140" y1="334" x2="140" y2="354" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="140,361 135,353 145,353" fill="#475569"/>
 
-  <line x1="290" y1="356" x2="290" y2="377" stroke="#2563eb" stroke-width="1.8"/>
-  <polygon points="290,384 285,376 295,376" fill="#2563eb"/>
-  <text x="304" y="373" font-size="12" font-weight="700" fill="#1d4ed8">第一圈输出 x1 送回 L27 重跑</text>
+  <rect x="78" y="362" width="124" height="26" rx="5" fill="#334155"/>
+  <text x="140" y="379" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">LM Head (+MTP)</text>
 
-  <!-- Pass 2 -->
-  <rect x="42" y="384" width="496" height="116" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
-  <text x="58" y="406" font-size="13" font-weight="700" fill="#065f46">第二圈 Pass 2：局部精修（复用 L27–L54 权重 · 0 个 Indexer）</text>
-  <text x="58" y="426" font-size="11.5" fill="#374151">• 100% 复用第一圈 Top-2048 稀疏前缀 KV，本圈仅新建 128 词滑动窗口新鲜 KV</text>
-  <text x="58" y="444" font-size="11.5" fill="#374151">• 主干单步激活计算量仅增加 +14.18B（+36.0%，由 40.30B 升至等效 54.48B）</text>
-  <rect x="58" y="453" width="464" height="39" rx="6" fill="#d1fae5" stroke="#34d399" stroke-width="1"/>
-  <text x="290" y="470" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">单标量阻尼门 Damp Gate 2：x2 = x1 + β2 · (h2 − x1)</text>
-  <text x="290" y="486" text-anchor="middle" font-size="11" fill="#047857">起步初始化 β1=β2=0.5 保尺度不炸；实测两门探针余弦 -0.1167 近乎正交</text>
+  <!-- Right Column: GLM-5.4 (106 effective slots from same 78 layers) -->
+  <rect x="272" y="46" width="280" height="354" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="412" y="70" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">GLM-5.4（Loop 多模态）</text>
+  <text x="412" y="88" text-anchor="middle" font-size="11.5" fill="#1d4ed8">同 78 层权重 · 走 106 步 (54.5B 等效激活)</text>
 
-  <line x1="290" y1="514" x2="290" y2="533" stroke="#059669" stroke-width="1.6"/>
-  <polygon points="290,540 285,532 295,532" fill="#059669"/>
-  <text x="302" y="530" font-size="12" font-weight="700" fill="#065f46">出圈状态 x2（续接第一圈 L51 索引链）</text>
+  <!-- Prelude + ViT side input -->
+  <rect x="286" y="106" width="54" height="44" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="313" y="125" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">+ViT</text>
+  <text x="313" y="140" text-anchor="middle" font-size="10" fill="#2563eb">24 层</text>
+  <line x1="340" y1="128" x2="352" y2="128" stroke="#2563eb" stroke-width="1.5"/>
 
-  <!-- Coda -->
-  <rect x="44" y="540" width="492" height="58" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
-  <text x="64" y="562" font-size="13.5" font-weight="700" fill="#0f172a">3. 尾声区 Coda（物理 L55–L78 · 共 24 层 · 执行 1 遍）</text>
-  <text x="64" y="583" font-size="11.5" fill="#334155">24 层 MoE + 6 个物理 Indexer；向输出词表空间坍缩收敛</text>
+  <rect x="354" y="106" width="148" height="44" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="428" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Prelude L1–L26</text>
+  <text x="428" y="142" text-anchor="middle" font-size="10.5" fill="#2563eb">8 Indexers · 输出 x₀</text>
 
-  <line x1="290" y1="598" x2="290" y2="615" stroke="#374151" stroke-width="1.6"/>
-  <polygon points="290,622 285,614 295,614" fill="#374151"/>
+  <line x1="428" y1="150" x2="428" y2="168" stroke="#2563eb" stroke-width="1.6"/>
+  <polygon points="428,175 423,167 433,167" fill="#2563eb"/>
 
-  <!-- Output -->
-  <rect x="44" y="622" width="492" height="48" rx="6" fill="#111827"/>
-  <text x="290" y="643" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Final RMSNorm + LM Head（外加单层 MTP 投机预测头 9.95B）</text>
-  <text x="290" y="661" text-anchor="middle" font-size="11" fill="#d1d5db">全仓总参数 753.99B = 文本 743.38B + MTP 9.95B + 视觉 0.63B + 双阻尼门 12,290 参数</text>
+  <!-- Shared Physical L27-54 Block with Explicit 2-Turn Loop Arrow -->
+  <rect x="318" y="176" width="184" height="94" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="410" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">共享 L27 – L54 (28 层)</text>
+
+  <!-- Pass 1 bar & Pass 2 bar inside same physical block -->
+  <rect x="330" y="207" width="160" height="24" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="410" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">第 1 圈 (7 Indexers) → Gate β₁</text>
+
+  <rect x="330" y="237" width="160" height="24" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="410" y="253" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">第 2 圈 (0 Indexer) → Gate β₂</text>
+
+  <!-- Loopback curved arrow on the right of L27-54 -->
+  <path d="M 502 219 C 538 219, 538 249, 509 249" fill="none" stroke="#059669" stroke-width="2.2"/>
+  <polygon points="502,249 510,244 510,254" fill="#059669"/>
+  <text x="536" y="208" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">×2 圈</text>
+
+  <line x1="428" y1="270" x2="428" y2="283" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="428,290 423,282 433,282" fill="#059669"/>
+
+  <rect x="354" y="290" width="148" height="44" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="428" y="310" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Coda L55–L78</text>
+  <text x="428" y="326" text-anchor="middle" font-size="10.5" fill="#2563eb">6 Indexers · 24 层</text>
+
+  <line x1="428" y1="334" x2="428" y2="354" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="428,361 423,353 433,353" fill="#111827"/>
+
+  <rect x="366" y="362" width="124" height="26" rx="5" fill="#111827"/>
+  <text x="428" y="379" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">LM Head (+MTP)</text>
 </svg>

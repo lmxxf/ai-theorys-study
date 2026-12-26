@@ -1,63 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 490" width="580" height="490" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-  <rect width="580" height="490" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 350" width="580" height="350" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="350" fill="#ffffff"/>
 
-  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">单标量阻尼门 GlmLoopDampGate 电路与热改装缓冲原理</text>
-  <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">源：PR #52355 modular_glm_loop.py 第 482–604 行 + GLM-5.4-BF16 权重实测</text>
+  <text x="290" y="26" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">GlmLoopDampGate 双圈算子电路（GLM-5.3 直通 vs GLM-5.4 门控折返）</text>
 
-  <!-- Top Box: Circuit Diagram of One Loop Cycle -->
-  <rect x="24" y="64" width="532" height="222" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
-  <text x="42" y="88" font-size="13.5" font-weight="700" fill="#0f172a">单圈门控计算流（以第 c 圈为例，c ∈ {1, 2}，每个词元独立计算 1 个标量 β）</text>
+  <!-- Left Mini Reference: GLM-5.3 Single Pass -->
+  <rect x="20" y="48" width="132" height="282" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="86" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">原 GLM-5.3</text>
+  <text x="86" y="86" text-anchor="middle" font-size="11" fill="#64748b">单遍无门控</text>
 
-  <!-- Cycle Input x -->
-  <rect x="40" y="138" width="92" height="54" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
-  <text x="86" y="161" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">入口状态 x</text>
-  <text x="86" y="179" text-anchor="middle" font-size="11" fill="#6b7280">[1, 6144] 向量</text>
+  <rect x="40" y="104" width="92" height="30" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="86" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">x₀ [1×6144]</text>
 
-  <!-- Branch 1 (Upper): 28 Shared Layers -> h -->
-  <path d="M 86 138 L 86 118 L 166 118" fill="none" stroke="#374151" stroke-width="1.6"/>
-  <polygon points="173,118 165,113 165,123" fill="#374151"/>
-  <rect x="174" y="98" width="190" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="269" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">跑 28 层共享块 (L27–L54)</text>
-  <text x="269" y="134" text-anchor="middle" font-size="11" fill="#1d4ed8">输出候选状态 h [1, 6144]</text>
+  <line x1="86" y1="134" x2="86" y2="168" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="86,175 81,167 91,167" fill="#475569"/>
 
-  <!-- Branch 2 (Middle straight): direct skip x -->
-  <line x1="132" y1="165" x2="391" y2="165" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <polygon points="398,165 390,160 390,170" fill="#64748b"/>
-  <text x="269" y="158" text-anchor="middle" font-size="11" fill="#475569">保留原状态基准 x</text>
+  <rect x="34" y="176" width="104" height="54" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+  <text x="86" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">L27 – L54</text>
+  <text x="86" y="217" text-anchor="middle" font-size="11" fill="#475569">(28 层 · 跑 1 遍)</text>
 
-  <!-- Branch 3 (Lower): F.rms_norm -> Linear(6144, 1) -> Sigmoid -> beta -->
-  <path d="M 86 192 L 86 238 L 138 238" fill="none" stroke="#2563eb" stroke-width="1.6"/>
-  <polygon points="145,238 137,233 137,243" fill="#2563eb"/>
-  <rect x="146" y="212" width="246" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="269" y="233" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">无参 RMSNorm → Linear(6144→1) → σ</text>
-  <text x="269" y="252" text-anchor="middle" font-size="11" fill="#1e40af">仅 6,145 参数/圈，输出单标量步长 β ∈ (0, 1)</text>
+  <line x1="86" y1="230" x2="86" y2="268" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="86,275 81,267 91,267" fill="#475569"/>
 
-  <!-- Merge into Convex Interpolation -->
-  <path d="M 364 120 L 470 120 L 470 131" fill="none" stroke="#374151" stroke-width="1.6"/>
-  <polygon points="470,138 465,130 475,130" fill="#374151"/>
-  <path d="M 392 238 L 470 238 L 470 201" fill="none" stroke="#2563eb" stroke-width="1.6"/>
-  <polygon points="470,194 465,202 475,202" fill="#2563eb"/>
+  <rect x="40" y="276" width="92" height="32" rx="5" fill="#1e293b"/>
+  <text x="86" y="297" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">直交 L55</text>
 
-  <rect x="400" y="138" width="140" height="56" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
-  <text x="470" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">凸组合加权写回</text>
-  <text x="470" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">x + β · (h − x)</text>
+  <!-- Right Main Circuit: GLM-5.4 Two-Cycle Damp Gate Circuit -->
+  <rect x="168" y="48" width="392" height="282" rx="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="364" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">GLM-5.4 双圈门控电路（共享 L27–L54 + 两个 6144×1 矩阵）</text>
 
-  <!-- Bottom Two Cards: Init Step 0 vs Trained Checkpoint Weights -->
-  <rect x="24" y="302" width="258" height="172" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="40" y="325" font-size="13" font-weight="700" fill="#92400e">改装第 0 步：按圈数均分步幅防炸</text>
-  <text x="40" y="348" font-size="11.5" fill="#78350f">• 源码初始化：weight = 0</text>
-  <text x="40" y="368" font-size="11.5" font-weight="700" fill="#92400e">• bias = -ln(loop_cycles - 1)</text>
-  <text x="40" y="389" font-size="11.5" fill="#78350f">• 当 K=2 圈时：bias = 0 → β1 = β2 = 0.5</text>
-  <text x="40" y="409" font-size="11.5" fill="#78350f">  （若 K 圈则每圈初始 β = 1 / K）</text>
-  <text x="40" y="433" font-size="11.5" font-weight="700" fill="#b45309">效果：两圈各迈半步，总改动幅度仍≈1 步，</text>
-  <text x="40" y="452" font-size="11.5" font-weight="700" fill="#b45309">下游第 55 层尺度不越界且两圈均有梯度</text>
+  <!-- Input x0 -->
+  <rect x="184" y="88" width="76" height="28" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="222" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">x₀ [6144]</text>
 
-  <rect x="298" y="302" width="258" height="172" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
-  <text x="314" y="325" font-size="13" font-weight="700" fill="#1e40af">训练完成后：BF16 权重分片实测读数</text>
-  <text x="314" y="348" font-size="11.5" fill="#1e3a8a">• Gate 1 (loop_region_gate_1_0)：</text>
-  <text x="314" y="367" font-size="11.5" font-weight="700" fill="#1d4ed8">  ||w||₂ = 0.2746, bias = -0.0334 (±21.5)</text>
-  <text x="314" y="388" font-size="11.5" fill="#1e3a8a">• Gate 2 (loop_region_gate_1_1)：</text>
-  <text x="314" y="407" font-size="11.5" font-weight="700" fill="#1d4ed8">  ||w||₂ = 0.1719, bias = -0.0150 (±13.5)</text>
-  <text x="314" y="433" font-size="11.5" font-weight="700" fill="#065f46">两根 6144 维探针夹角余弦 = -0.1167</text>
-  <text x="314" y="452" font-size="11.5" fill="#1e3a8a">（近乎正交，各司“按难度打底”与“精修”）</text>
+  <!-- ===== CYCLE 1 ROW (y=88..185) ===== -->
+  <!-- x0 -> L27-54 (Pass 1) -->
+  <line x1="260" y1="102" x2="286" y2="102" stroke="#2563eb" stroke-width="1.6"/>
+  <polygon points="293,102 285,97 285,107" fill="#2563eb"/>
+  <rect x="294" y="84" width="102" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="345" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">L27–L54 (圈1)</text>
+  <text x="345" y="114" text-anchor="middle" font-size="10.5" fill="#1d4ed8">h₁ [6144]</text>
+
+  <!-- Minus node: h1 - x0 -->
+  <line x1="396" y1="102" x2="420" y2="102" stroke="#2563eb" stroke-width="1.6"/>
+  <polygon points="427,102 419,97 419,107" fill="#2563eb"/>
+  <!-- skip x0 up-over to minus & plus -->
+  <path d="M 222 88 L 222 76 L 440 76 L 440 83" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <circle cx="440" cy="102" r="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="440" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">−</text>
+  <text x="466" y="89" font-size="10.5" font-weight="700" fill="#1e40af">Δ₁</text>
+
+  <!-- Gate 1 branch: x0 -> RMSNorm -> W1 [6144x1] + b1 -> sigma -> beta1 -->
+  <path d="M 222 116 L 222 146 L 242 146" fill="none" stroke="#d97706" stroke-width="1.6"/>
+  <polygon points="249,146 241,141 241,151" fill="#d97706"/>
+  <rect x="250" y="129" width="66" height="34" rx="4" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="283" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">RMSNorm</text>
+
+  <line x1="316" y1="146" x2="332" y2="146" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="333" y="126" width="76" height="40" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="371" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">× W₁ + b₁</text>
+  <text x="371" y="159" text-anchor="middle" font-size="10" fill="#b45309">[6144 × 1]</text>
+
+  <line x1="409" y1="146" x2="427" y2="146" stroke="#d97706" stroke-width="1.6"/>
+  <circle cx="440" cy="146" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="440" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">σ</text>
+
+  <!-- Multiply node: beta1 * (h1 - x0) -->
+  <line x1="452" y1="102" x2="488" y2="102" stroke="#2563eb" stroke-width="1.6"/>
+  <path d="M 452 146 L 488 146 L 488 137" fill="none" stroke="#d97706" stroke-width="1.6"/>
+  <text x="470" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">β₁ (1×1)</text>
+  <circle cx="488" cy="124" r="12" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="488" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">×</text>
+  <line x1="488" y1="102" x2="488" y2="112" stroke="#2563eb" stroke-width="1.6"/>
+
+  <!-- Plus node: x0 + beta1 * Delta1 = x1 -->
+  <path d="M 440 76 L 528 76 L 528 112" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="500" y1="124" x2="516" y2="124" stroke="#059669" stroke-width="1.6"/>
+  <circle cx="528" cy="124" r="12" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="528" y="129" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">+</text>
+
+  <!-- Loopback wire from x1 down to Cycle 2 input -->
+  <path d="M 528 136 L 528 182 L 222 182 L 222 200" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <polygon points="222,207 217,199 227,199" fill="#059669"/>
+  <rect x="234" y="171" width="90" height="20" rx="4" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+  <text x="279" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">x₁ 折返进第 2 圈</text>
+
+  <!-- ===== CYCLE 2 ROW (y=208..315) ===== -->
+  <rect x="184" y="208" width="76" height="28" rx="5" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+  <text x="222" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">x₁ [6144]</text>
+
+  <line x1="260" y1="222" x2="286" y2="222" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="293,222 285,217 285,227" fill="#059669"/>
+  <rect x="294" y="204" width="102" height="36" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="345" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">L27–L54 (圈2)</text>
+  <text x="345" y="234" text-anchor="middle" font-size="10.5" fill="#047857">共享权重 → h₂</text>
+
+  <!-- Shared weights vertical dashed link between L27-54 Pass 1 & Pass 2 -->
+  <line x1="345" y1="120" x2="345" y2="204" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="2,2"/>
+
+  <!-- Minus node 2: h2 - x1 -->
+  <line x1="396" y1="222" x2="420" y2="222" stroke="#059669" stroke-width="1.6"/>
+  <polygon points="427,222 419,217 419,227" fill="#059669"/>
+  <path d="M 222 208 L 222 197 L 440 197 L 440 209" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <circle cx="440" cy="222" r="12" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="440" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">−</text>
+  <text x="466" y="211" font-size="10.5" font-weight="700" fill="#065f46">Δ₂</text>
+
+  <!-- Gate 2 branch: x1 -> RMSNorm -> W2 [6144x1] + b2 -> sigma -> beta2 -->
+  <path d="M 222 236 L 222 266 L 242 266" fill="none" stroke="#d97706" stroke-width="1.6"/>
+  <polygon points="249,266 241,261 241,271" fill="#d97706"/>
+  <rect x="250" y="249" width="66" height="34" rx="4" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="283" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">RMSNorm</text>
+
+  <line x1="316" y1="266" x2="332" y2="266" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="333" y="246" width="76" height="40" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="371" y="263" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">× W₂ + b₂</text>
+  <text x="371" y="279" text-anchor="middle" font-size="10" fill="#b45309">[6144 × 1]</text>
+
+  <line x1="409" y1="266" x2="427" y2="266" stroke="#d97706" stroke-width="1.6"/>
+  <circle cx="440" cy="266" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="440" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">σ</text>
+
+  <!-- Multiply node 2 -->
+  <line x1="452" y1="222" x2="488" y2="222" stroke="#059669" stroke-width="1.6"/>
+  <path d="M 452 266 L 488 266 L 488 257" fill="none" stroke="#d97706" stroke-width="1.6"/>
+  <text x="470" y="280" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">β₂ (1×1)</text>
+  <circle cx="488" cy="244" r="12" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="488" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">×</text>
+  <line x1="488" y1="222" x2="488" y2="232" stroke="#059669" stroke-width="1.6"/>
+
+  <!-- Plus node 2 -> x2 -> L55 -->
+  <path d="M 440 197 L 528 197 L 528 232" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="500" y1="244" x2="516" y2="244" stroke="#059669" stroke-width="1.6"/>
+  <circle cx="528" cy="244" r="12" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="528" y="249" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">+</text>
+
+  <line x1="528" y1="256" x2="528" y2="290" stroke="#111827" stroke-width="1.8"/>
+  <polygon points="528,297 523,289 533,289" fill="#111827"/>
+  <rect x="472" y="298" width="76" height="24" rx="4" fill="#111827"/>
+  <text x="510" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">x₂ → L55</text>
 </svg>
