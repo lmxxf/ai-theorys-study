@@ -29,7 +29,7 @@
   <text x="155" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#93c5fd">GLM-5.4 · Loop Transformer</text>
   <text x="856" y="54" text-anchor="end" font-size="14" font-weight="700" fill="#64748b">No. 407</text>
 
-  <text x="44" y="102" font-size="31" font-weight="700" fill="#f8fafc">754B 老底座不重训，把中间 28 层拧成「双圈循环」</text>
+  <text x="44" y="102" font-size="30" font-weight="700" fill="#f8fafc">754B 老底座不从零重训，把中间 28 层拧成「双圈循环」</text>
   <text x="44" y="136" font-size="17.5" fill="#94a3b8">没发新 PDF 报告，核心公式全在 PR #52355 的 997 行建模源码里</text>
 
   <!-- Center Visual: Prelude -> Loop x2 -> Coda Pipeline -->
@@ -53,8 +53,8 @@
 
   <!-- Pass 2 Pill -->
   <rect x="260" y="290" width="364" height="62" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.4"/>
-  <text x="442" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#a7f3d0">第 2 圈：0 检索 · 复用前缀 ∪ 128 词局部滑窗</text>
-  <text x="442" y="337" text-anchor="middle" font-size="12.5" fill="#6ee7b7">1M 上下文额外缓存仅 +3.94 MiB · &lt;think&gt; 缩短 10%–15%</text>
+  <text x="442" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#a7f3d0">第 2 圈：不重算索引 · 复用全局 2048 + 128 词滑窗</text>
+  <text x="442" y="337" text-anchor="middle" font-size="12.5" fill="#6ee7b7">1M 上下文滑窗增量约 +3.94 MiB · 30B 平均输出缩短 2%–15%</text>
 
   <!-- Loopback curved arrow inside loop -->
   <path d="M 624 242 C 648 242, 648 321, 631 321" fill="none" stroke="#34d399" stroke-width="2.2"/>

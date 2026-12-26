@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 310" width="580" height="310" font-family="'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
   <rect width="580" height="310" fill="#ffffff"/>
 
-  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">GLM-5.4（754B）官方盲评胜率对比（Win / Tie / Lose）</text>
+  <text x="290" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">GLM-5.4（754B）官方公布的对战胜率（Win / Tie / Lose）</text>
   <text x="290" y="48" text-anchor="middle" font-size="12" fill="#6b7280">源：官方开发者文档 docs.z.ai/guides/llm/glm-5.4（主博客未展示此图）</text>
 
   <!-- Row 1: vs GLM-5.3 -->
@@ -44,5 +44,5 @@
   <rect x="428" y="254" width="16" height="12" rx="2" fill="#10b981"/>
   <text x="450" y="265" font-size="12" font-weight="700" fill="#111827">对手胜（Lose）</text>
 
-  <text x="290" y="293" text-anchor="middle" font-size="11" fill="#4b5563">净胜差：胜 GLM-5.3 达 +28.0%；胜 2.8T Kimi 达 +10.5%；对 V4.1-Flash 略占优 (+3.4%)</text>
+  <text x="290" y="293" text-anchor="middle" font-size="11" fill="#4b5563">净胜幅度：胜 GLM-5.3 达 +28.0 个百分点；胜 2.8T Kimi 达 +10.5 个百分点；胜 V4.1-1017 仅 +3.4 个百分点</text>
 </svg>

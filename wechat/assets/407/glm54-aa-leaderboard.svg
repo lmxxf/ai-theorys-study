@@ -2,11 +2,11 @@
   <rect width="580" height="430" fill="#ffffff"/>
 
   <text x="290" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Artificial Analysis 独立榜单：智能指数与单任务评测成本</text>
-  <text x="290" y="48" text-anchor="middle" font-size="11.5" fill="#6b7280">源：artificialanalysis.ai/leaderboards/models（2026 年 12 月最新同台实测）</text>
+  <text x="290" y="48" text-anchor="middle" font-size="11.5" fill="#6b7280">源：artificialanalysis.ai/leaderboards/models（2026-12-26 官网快照）</text>
 
   <!-- Header -->
-  <text x="176" y="74" text-anchor="end" font-size="11.5" font-weight="700" fill="#4b5563">模型（最高思考档）</text>
-  <text x="190" y="74" font-size="11.5" font-weight="700" fill="#4b5563">AA 智能指数（括号为精确值）</text>
+  <text x="176" y="74" text-anchor="end" font-size="11.5" font-weight="700" fill="#4b5563">榜单所列模型</text>
+  <text x="190" y="74" font-size="11.5" font-weight="700" fill="#4b5563">AA 智能指数（括号保留两位）</text>
   <text x="554" y="74" text-anchor="end" font-size="11.5" font-weight="700" fill="#4b5563">单任务花费</text>
   <line x1="24" y1="82" x2="556" y2="82" stroke="#e5e7eb" stroke-width="1.2"/>
 
@@ -14,7 +14,7 @@
   <!-- Row 1: Kimi K3.2 Flash Max (44, $1.64) -->
   <text x="176" y="108" text-anchor="end" font-size="12.5" font-weight="700" fill="#111827">Kimi K3.2 Flash (Max)</text>
   <rect x="188" y="92" width="240" height="22" rx="4" fill="#3b82f6"/>
-  <text x="435" y="108" font-size="12" font-weight="700" fill="#1e40af">44</text>
+  <text x="435" y="108" font-size="12" font-weight="700" fill="#1e40af">44 (43.65)</text>
   <text x="554" y="108" text-anchor="end" font-size="12" fill="#374151">$1.64</text>
 
   <!-- Row 2: MiniMax-M4 Max (43.39, $1.80) -->
@@ -32,7 +32,7 @@
   <!-- Row 4: Ling 3.3 Flash (41) -->
   <text x="176" y="216" text-anchor="end" font-size="12.5" fill="#374151">Ling 3.3 Flash</text>
   <rect x="188" y="200" width="223.5" height="22" rx="4" fill="#94a3b8"/>
-  <text x="419" y="216" font-size="12" font-weight="700" fill="#475569">41</text>
+  <text x="419" y="216" font-size="12" font-weight="700" fill="#475569">41 (41.10)</text>
   <text x="554" y="216" text-anchor="end" font-size="12" fill="#9ca3af">--</text>
 
   <!-- Row 5: DeepSeek V4.1 Flash 1214 Max (39.57, $1.17) -->
@@ -54,11 +54,11 @@
   <text x="398" y="324" font-size="12.5" font-weight="700" fill="#b91c1c">37 (37.17)</text>
   <text x="554" y="324" text-anchor="end" font-size="12.5" font-weight="700" fill="#b91c1c">$6.57 (5.6×)</text>
 
-  <!-- Row 8: Step 5 & Mistral 5 Flash Max (37) -->
-  <text x="176" y="360" text-anchor="end" font-size="12" fill="#4b5563">Step 5 / Mistral 5 Flash</text>
+  <!-- Row 8: Mistral 5 Flash Max (36.74) / Step 5 (36.55) -->
+  <text x="176" y="360" text-anchor="end" font-size="12" fill="#4b5563">Mistral 5 Flash / Step 5</text>
   <rect x="188" y="344" width="200.2" height="22" rx="4" fill="#cbd5e1"/>
-  <text x="396" y="360" font-size="12" font-weight="700" fill="#475569">37 (36.74)</text>
-  <text x="554" y="360" text-anchor="end" font-size="12" fill="#4b5563">$1.90 / $0.97</text>
+  <text x="395" y="360" font-size="11.5" font-weight="700" fill="#475569">37 (36.74 / 36.55)</text>
+  <text x="554" y="360" text-anchor="end" font-size="11.5" fill="#4b5563">$0.97 / $1.90</text>
 
   <line x1="24" y1="382" x2="556" y2="382" stroke="#e5e7eb" stroke-width="1"/>
   <text x="290" y="402" text-anchor="middle" font-size="11.5" fill="#374151">反差：官方自评称胜 Kimi K3.1 Pro，但在第三方独立榜落后 6 分，也低于未改架构的 V4.1-1214；</text>

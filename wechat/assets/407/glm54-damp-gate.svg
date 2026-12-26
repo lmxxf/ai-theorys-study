@@ -44,7 +44,7 @@
   <line x1="396" y1="102" x2="420" y2="102" stroke="#2563eb" stroke-width="1.6"/>
   <polygon points="427,102 419,97 419,107" fill="#2563eb"/>
   <!-- skip x0 up-over to minus & plus -->
-  <path d="M 222 88 L 222 76 L 440 76 L 440 83" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <path d="M 222 88 L 222 76 L 440 76 L 440 90" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>
   <circle cx="440" cy="102" r="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
   <text x="440" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">−</text>
   <text x="466" y="89" font-size="10.5" font-weight="700" fill="#1e40af">Δ₁</text>
@@ -94,8 +94,8 @@
   <text x="345" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">L27–L54 (圈2)</text>
   <text x="345" y="234" text-anchor="middle" font-size="10.5" fill="#047857">共享权重 → h₂</text>
 
-  <!-- Shared weights vertical dashed link between L27-54 Pass 1 & Pass 2 -->
-  <line x1="345" y1="120" x2="345" y2="204" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <!-- Shared weights clean bracket on left of L27-54 Pass 1 & Pass 2 -->
+  <path d="M 304 120 L 304 204" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
 
   <!-- Minus node 2: h2 - x1 -->
   <line x1="396" y1="222" x2="420" y2="222" stroke="#059669" stroke-width="1.6"/>

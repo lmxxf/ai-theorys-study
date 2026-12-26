@@ -35,12 +35,12 @@
   <path d="M 506 150 L 506 170 L 368 170 L 368 182" fill="none" stroke="#2563eb" stroke-width="1.8"/>
   <polygon points="368,189 363,181 373,181" fill="#2563eb"/>
 
-  <!-- Concatenated KV Tensor [2048 | 128] -->
+  <!-- Concatenated KV Tensor [<=2048 | <=128] -->
   <rect x="128" y="190" width="204" height="36" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
-  <text x="230" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">2,048 个第 1 遍老 KV</text>
+  <text x="230" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">至多 2,048 个第 1 遍全局 KV</text>
 
   <rect x="332" y="190" width="96" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="380" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">128 新 KV</text>
+  <text x="380" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">128 滑窗 KV</text>
 
   <!-- Query Q2 -> Single Softmax over 2,176 -->
   <rect x="36" y="190" width="66" height="36" rx="4" fill="#111827"/>
@@ -52,14 +52,14 @@
   <polygon points="457,208 449,203 449,213" fill="#111827"/>
   <rect x="458" y="190" width="86" height="36" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="501" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">单次 Softmax</text>
-  <text x="501" y="220" text-anchor="middle" font-size="10" fill="#b45309">(共 2,176 词)</text>
+  <text x="501" y="220" text-anchor="middle" font-size="10" fill="#b45309">(至多 2,176 项)</text>
 
   <!-- Lower Bar Chart: 1M KV Cache Size Comparison -->
   <text x="24" y="274" font-size="13.5" font-weight="700" fill="#111827">1M 上下文键值缓存体积对比（BF16，每层每词 576 维）</text>
 
   <text x="206" y="306" text-anchor="end" font-size="12" fill="#374151">基础 78 层（第 1 遍）</text>
   <rect x="216" y="291" width="196" height="22" rx="4" fill="#94a3b8"/>
-  <text x="420" y="307" font-size="12" font-weight="700" fill="#334155">87.75 GiB (FP8: 43.9G)</text>
+  <text x="420" y="307" font-size="12" font-weight="700" fill="#334155">87.75 GiB (FP8: 43.88 GiB)</text>
 
   <text x="206" y="344" text-anchor="end" font-size="12" fill="#374151">常规重存 28 层（第 2 遍）</text>
   <rect x="216" y="329" width="70" height="22" rx="4" fill="#fca5a5" stroke="#ef4444" stroke-width="1"/>
