@@ -12,22 +12,22 @@
 
   <!-- Upper box: Two-Bank Sparse MLA mechanism -->
   <rect x="24" y="64" width="532" height="224" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.3"/>
-  <text x="42" y="88" font-size="13.5" font-weight="700" fill="#111827">第二圈（L27–L54）单层注意力：不跑 Indexer，拼两座库做单次 Softmax</text>
+  <text x="42" y="88" font-size="13" font-weight="700" fill="#111827">第二遍单层注意力：并非只看 128 词，而是拼齐 2048 + 128 = 2176 个位置一起看</text>
 
   <!-- Bank 1 -->
   <rect x="42" y="102" width="236" height="74" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-  <text x="160" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">库 1：第一圈全局稀疏前缀</text>
-  <text x="160" y="143" text-anchor="middle" font-size="12" fill="#047857">直接复用 Pass 1 挑出的 Top-2048</text>
-  <text x="160" y="161" text-anchor="middle" font-size="11.5" fill="#065f46">0 额外显存 · 0 索引计算</text>
+  <text x="160" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">前 2048 个位置：看全局远端</text>
+  <text x="160" y="143" text-anchor="middle" font-size="11.5" fill="#047857">借用第一遍现成的 Top-2048 老 KV</text>
+  <text x="160" y="161" text-anchor="middle" font-size="11.5" fill="#065f46">0 新增显存 · 0 重复检索</text>
 
   <!-- Union sign -->
-  <text x="290" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">∪</text>
+  <text x="290" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">+</text>
 
   <!-- Bank 2 -->
   <rect x="302" y="102" width="236" height="74" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-  <text x="420" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">库 2：第二圈局部滑动窗口</text>
-  <text x="420" y="143" text-anchor="middle" font-size="12" fill="#1d4ed8">仅存最近 128 词新鲜 KV (576 维)</text>
-  <text x="420" y="161" text-anchor="middle" font-size="11.5" fill="#1e3a8a">loop_swa_window = 128</text>
+  <text x="420" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">后 128 个位置：看眼跟前局部</text>
+  <text x="420" y="143" text-anchor="middle" font-size="11.5" fill="#1d4ed8">仅存最近 128 词第二遍新 KV</text>
+  <text x="420" y="161" text-anchor="middle" font-size="11.5" fill="#1e3a8a">loop_swa_window = 128 (+3.94 MiB)</text>
 
   <line x1="160" y1="176" x2="229" y2="203" stroke="#374151" stroke-width="1.6"/>
   <polygon points="236,206 226,207 230,198" fill="#374151"/>
@@ -36,7 +36,7 @@
 
   <!-- Unified Softmax -->
   <rect x="70" y="208" width="440" height="64" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
-  <text x="290" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">torch.cat 拼接 → 与第二圈 Query 做同一次 Softmax</text>
+  <text x="290" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">torch.cat 拼成 2,176 个位置 → 与第二遍 Query 做同一次 Softmax</text>
   <text x="290" y="250" text-anchor="middle" font-size="11.5" fill="#4b5563">注：源码保留重叠位置不合并（Overlapping tokens occur twice），</text>
   <text x="290" y="266" text-anchor="middle" font-size="11.5" fill="#4b5563">使模型可同时对照近期词在第一圈的初稿表征与第二圈的精修表征</text>
 

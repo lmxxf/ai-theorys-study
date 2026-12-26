@@ -72,5 +72,5 @@
   <!-- Bottom Metrics Strip -->
   <rect x="44" y="402" width="812" height="62" rx="10" fill="#111827" stroke="#334155" stroke-width="1.4"/>
   <text x="450" y="427" text-anchor="middle" font-size="14.5" font-weight="700" fill="#f1f5f9">主干单步计算 +36%  ｜  双阻尼门仅 12,290 参数  ｜  30B 同参消融 AIME25 +11.3 分 / GPQA +8.7 分</text>
-  <text x="450" y="450" text-anchor="middle" font-size="13" fill="#94a3b8">官方盲评胜率：胜 GLM-5.3 (51.1% vs 23.1%) · 胜 2.8T Kimi K3.1 Pro (41.8% vs 31.3%) · 平 DeepSeek-V4.1 (36.6% vs 33.2%)</text>
+  <text x="450" y="450" text-anchor="middle" font-size="13" fill="#94a3b8">官方自评称胜 2.8T Kimi · 但 AA 独立榜仅 37 分 ($6.57/任务)，低于 M4 (43分) 与 V4.1-1214 (40分)</text>
 </svg>
