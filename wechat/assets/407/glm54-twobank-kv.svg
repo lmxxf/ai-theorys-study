@@ -57,15 +57,15 @@
   <!-- Lower Bar Chart: 1M KV Cache Size Comparison -->
   <text x="24" y="274" font-size="13.5" font-weight="700" fill="#111827">1M 上下文键值缓存体积对比（BF16，每层每词 576 维）</text>
 
-  <text x="206" y="306" text-anchor="end" font-size="12" fill="#374151">基础 78 层（第 1 遍）</text>
-  <rect x="216" y="291" width="196" height="22" rx="4" fill="#94a3b8"/>
-  <text x="420" y="307" font-size="12" font-weight="700" fill="#334155">87.75 GiB (FP8: 43.88 GiB)</text>
+  <text x="192" y="306" text-anchor="end" font-size="12" fill="#374151">基础 78 层（第 1 遍）</text>
+  <rect x="202" y="291" width="150" height="22" rx="4" fill="#94a3b8"/>
+  <text x="360" y="307" font-size="11.5" font-weight="700" fill="#334155">87.75 GiB (FP8: 43.88 GiB)</text>
 
-  <text x="206" y="344" text-anchor="end" font-size="12" fill="#374151">常规重存 28 层（第 2 遍）</text>
-  <rect x="216" y="329" width="70" height="22" rx="4" fill="#fca5a5" stroke="#ef4444" stroke-width="1"/>
-  <text x="294" y="345" font-size="12" font-weight="700" fill="#b91c1c">+31.50 GiB</text>
+  <text x="192" y="344" text-anchor="end" font-size="12" fill="#374151">常规重存 28 层（第 2 遍）</text>
+  <rect x="202" y="329" width="53.8" height="22" rx="4" fill="#fca5a5" stroke="#ef4444" stroke-width="1"/>
+  <text x="264" y="345" font-size="12" font-weight="700" fill="#b91c1c">+31.50 GiB</text>
 
-  <text x="206" y="382" text-anchor="end" font-size="12" font-weight="700" fill="#065f46">GLM-5.4 仅存 128 词滑窗</text>
-  <rect x="216" y="367" width="3" height="22" rx="1.5" fill="#059669"/>
-  <text x="227" y="383" font-size="12.5" font-weight="700" fill="#059669">+3.94 MiB（1 / 8192）</text>
+  <text x="192" y="382" text-anchor="end" font-size="12" font-weight="700" fill="#065f46">GLM-5.4 仅存 128 词滑窗</text>
+  <rect x="202" y="367" width="3" height="22" rx="1.5" fill="#059669"/>
+  <text x="213" y="383" font-size="12.5" font-weight="700" fill="#059669">+3.94 MiB（1 / 8192）</text>
 </svg>

@@ -51,19 +51,19 @@
   <polygon points="428,175 423,167 433,167" fill="#2563eb"/>
 
   <!-- Shared Physical L27-54 Block with Explicit 2-Turn Loop Arrow -->
-  <rect x="318" y="176" width="184" height="94" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-  <text x="410" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">共享 L27 – L54 (28 层)</text>
+  <rect x="310" y="176" width="194" height="94" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="407" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">共享 L27 – L54 (28 层)</text>
 
   <!-- Pass 1 bar & Pass 2 bar inside same physical block -->
-  <rect x="330" y="207" width="160" height="24" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
-  <text x="410" y="223" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">第 1 圈 (7 Indexers) → Gate β₁</text>
+  <rect x="320" y="207" width="174" height="24" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+  <text x="407" y="223" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">第 1 圈 (7 Indexers) → Gate β₁</text>
 
-  <rect x="330" y="237" width="160" height="24" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
-  <text x="410" y="253" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">第 2 圈 (0 Indexer) → Gate β₂</text>
+  <rect x="320" y="237" width="174" height="24" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="407" y="253" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">第 2 圈 (0 Indexer) → Gate β₂</text>
 
   <!-- Loopback curved arrow on the right of L27-54 -->
-  <path d="M 502 219 C 538 219, 538 249, 509 249" fill="none" stroke="#059669" stroke-width="2.2"/>
-  <polygon points="502,249 510,244 510,254" fill="#059669"/>
+  <path d="M 504 219 C 538 219, 538 249, 511 249" fill="none" stroke="#059669" stroke-width="2.2"/>
+  <polygon points="504,249 512,244 512,254" fill="#059669"/>
   <text x="536" y="208" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">×2 圈</text>
 
   <line x1="428" y1="270" x2="428" y2="283" stroke="#059669" stroke-width="1.6"/>
