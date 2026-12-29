@@ -1,56 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 404" width="580" height="404" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
-  <rect width="580" height="404" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 426" width="580" height="426" font-family="'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="580" height="426" fill="#ffffff"/>
 
   <!-- Header -->
-  <text x="16" y="24" font-size="15.5" font-weight="700" fill="#111827">免 SSH、免第三方穿透：本地 AI 经 443 官方接口直控 Colab 容器</text>
-  <text x="16" y="42" font-size="12" fill="#4b5563">借已登录浏览器提取临时 proxyToken，直连容器专属 *.colab.dev 的终端与文件接口</text>
+  <text x="16" y="24" font-size="15" font-weight="700" fill="#111827">同源 443 官方网关下的两条实战路径：Colab CLI vs 网页点卡接管</text>
+  <text x="16" y="42" font-size="11.8" fill="#4b5563">零第三方内网穿透 · 任意公司防火墙直通 · 网页开出的会话与 CLI 共享同一会话池</text>
 
-  <!-- Top Box: Local Machine -->
-  <rect x="16" y="56" width="548" height="96" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="28" y="76" font-size="13" font-weight="700" fill="#0f172a">随身轻薄办公本（零虚拟网卡 · 关浏览器合盖后云端照跑 · 24h 到期前联网收菜）</text>
+  <!-- Top Box: Local Laptop -->
+  <rect x="16" y="56" width="548" height="114" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="28" y="76" font-size="12.5" font-weight="700" fill="#0f172a">本地轻薄办公本（macOS / Linux · 合盖关浏览器后云端照跑 · 每轮权重实时回收）</text>
 
-  <rect x="28" y="88" width="272" height="52" rx="5" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
-  <text x="164" y="107" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">本地 Python 看门狗 / CLI Agent</text>
-  <text x="164" y="123" font-size="10.2" fill="#1d4ed8" text-anchor="middle">跑命令：WSS /terminals/websocket（443 端口）</text>
-  <text x="164" y="136" font-size="10.2" fill="#1d4ed8" text-anchor="middle">传文件：PUT /api/contents · GET /files（断点续传）</text>
+  <!-- Left Path A: Official google-colab-cli v0.8.1 -->
+  <rect x="28" y="88" width="256" height="70" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.1"/>
+  <text x="156" y="106" font-size="11.8" font-weight="700" fill="#1e3a8a" text-anchor="middle">路径 A：官方 google-colab-cli (v0.8.1)</text>
+  <text x="156" y="123" font-size="10.2" fill="#1d4ed8" text-anchor="middle">colab new（A100 加 --high-mem，G4/H100 不加）</text>
+  <text x="156" y="138" font-size="10.2" fill="#1d4ed8" text-anchor="middle">ProxyCommand 解锁原生 SSH / rsync / VS Code</text>
+  <text x="156" y="152" font-size="10" fill="#2563eb" text-anchor="middle">缺卡诚实返 503 不乱塞 L4 · 长任务加 --timeout 0</text>
 
-  <rect x="312" y="88" width="240" height="52" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-  <text x="432" y="107" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">已登录 Edge / Chrome（AppleScript）</text>
-  <text x="432" y="123" font-size="10.2" fill="#b45309" text-anchor="middle">读 /tun/m/assignments 拿域名与临时 proxyToken</text>
-  <text x="432" y="136" font-size="10.2" fill="#b45309" text-anchor="middle">无需导出账号 Cookie · 收工自动断连删除停表</text>
+  <!-- Right Path B: Browser Click + Local AI 443 Takeover -->
+  <rect x="296" y="88" width="256" height="70" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="424" y="106" font-size="11.8" font-weight="700" fill="#92400e" text-anchor="middle">路径 B：网页手点抢卡 ＋ 本地 AI 接管</text>
+  <text x="424" y="123" font-size="10.2" fill="#b45309" text-anchor="middle">人手点网页一眼看清是否降级 L4 / 撞验证 / 降权</text>
+  <text x="424" y="138" font-size="10.2" fill="#b45309" text-anchor="middle">读一次 /tun/m/assignments 拿专属域名与 Token</text>
+  <text x="424" y="152" font-size="10" fill="#d97706" text-anchor="middle">直连 WebSocket 终端跑命令 · /files 断点续传收菜</text>
 
-  <!-- Upper arrows stopping cleanly at top of barrier -->
-  <line x1="164" y1="152" x2="164" y2="171" stroke="#2563eb" stroke-width="1.8"/>
-  <line x1="432" y1="152" x2="432" y2="171" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <!-- Arrows into 443 Gateway -->
+  <line x1="156" y1="170" x2="156" y2="189" stroke="#2563eb" stroke-width="1.8"/>
+  <polygon points="156,195 151,187 161,187" fill="#2563eb"/>
+  <line x1="424" y1="170" x2="424" y2="189" stroke="#d97706" stroke-width="1.8"/>
+  <polygon points="424,195 419,187 429,187" fill="#d97706"/>
 
-  <!-- Middle Barrier: Google Official Proxy Gateway -->
-  <rect x="16" y="172" width="548" height="48" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1" stroke-dasharray="5 3"/>
-  <text x="290" y="190" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">Colab 四道限制：无公网入站 IP · 单号大卡限开 1 台 · 看门狗认格子进程 · 硬寿命 24 小时清盘</text>
-  <text x="290" y="209" font-size="10.5" fill="#b91c1c" text-anchor="middle">官方反向代理正门：https://8080-gpu-...prod.r.colab.dev:443（凭 proxyToken ＋ xsrf 放行）</text>
+  <!-- Middle Gateway: Google Official 443 Tunnel -->
+  <rect x="16" y="196" width="548" height="52" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="290" y="215" font-size="11.2" font-weight="700" fill="#991b1b" text-anchor="middle">谷歌官方 443 加密隧道网关：/tun/m/* 会话池 ＋ https://8080-gpu-...prod.r.colab.dev:443</text>
+  <text x="290" y="235" font-size="10.3" fill="#b91c1c" text-anchor="middle">调度边界：单号总槽位最多 5 台（按卡池水位限流）· 连跑数日大卡触发动态降权 · 24h 条件上限</text>
 
-  <!-- Lower arrows emerging cleanly below barrier -->
-  <line x1="164" y1="220" x2="164" y2="240" stroke="#2563eb" stroke-width="1.8"/>
-  <polygon points="164,246 159,238 169,238" fill="#2563eb"/>
-  <line x1="432" y1="220" x2="432" y2="240" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2"/>
-  <polygon points="432,246 427,238 437,238" fill="#d97706"/>
+  <!-- Arrows into Cloud Container -->
+  <line x1="156" y1="248" x2="156" y2="267" stroke="#2563eb" stroke-width="1.8"/>
+  <polygon points="156,273 151,265 161,265" fill="#2563eb"/>
+  <line x1="424" y1="248" x2="424" y2="267" stroke="#d97706" stroke-width="1.8"/>
+  <polygon points="424,273 419,265 429,265" fill="#d97706"/>
 
   <!-- Bottom Box: Colab Ubuntu Root Container -->
-  <rect x="16" y="248" width="548" height="142" rx="6" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.3"/>
-  <text x="28" y="269" font-size="12" font-weight="700" fill="#14532d">云端独占 Ubuntu root 容器（96 GB RTX PRO 6000 / 80 GB A100 ＋ 176 GiB 内存）</text>
+  <rect x="16" y="274" width="548" height="138" rx="6" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.3"/>
+  <text x="28" y="295" font-size="12" font-weight="700" fill="#14532d">云端独占 Ubuntu root 容器（96 GB RTX PRO 6000 / 80 GB A100 ＋ 167–176 GiB 内存）</text>
 
-  <!-- Left inside container: Real Linux workload -->
-  <rect x="28" y="281" width="272" height="64" rx="5" fill="#ffffff" stroke="#22c55e" stroke-width="1.1"/>
-  <text x="164" y="300" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">云端自接力守护进程（nohup 脱机自运行）</text>
-  <text x="164" y="317" font-size="10.5" fill="#15803d" text-anchor="middle">出门关电脑前一次性注入多阶段排队脚本</text>
-  <text x="164" y="333" font-size="10.5" fill="#15803d" text-anchor="middle">自动串联训练 → 评测 → 造数据，榨干单机配额</text>
+  <!-- Left inside container: SSH & nohup pipeline -->
+  <rect x="28" y="307" width="256" height="62" rx="5" fill="#ffffff" stroke="#22c55e" stroke-width="1.1"/>
+  <text x="156" y="325" font-size="11.3" font-weight="700" fill="#166534" text-anchor="middle">/colab/ssh 原生桥接 ＆ 后台自接力</text>
+  <text x="156" y="342" font-size="10.2" fill="#15803d" text-anchor="middle">公钥直注 root@/content（仅认 ed25519 / ecdsa）</text>
+  <text x="156" y="357" font-size="10.2" fill="#15803d" text-anchor="middle">nohup 串联训练与盲测，每轮产出即时回传</text>
 
-  <!-- Right inside container: Cell 1 watchdog decoy -->
-  <rect x="312" y="281" width="240" height="64" rx="5" fill="#ffffff" stroke="#eab308" stroke-width="1.1"/>
-  <text x="432" y="300" font-size="11.5" font-weight="700" fill="#854d0e" text-anchor="middle">网页第 1 格代码框（免点击保活）</text>
-  <text x="432" y="317" font-size="10.5" fill="#a16207" text-anchor="middle">nvidia-smi 验卡防降级 ＋ time.sleep(86400)</text>
-  <text x="432" y="333" font-size="10.5" fill="#a16207" text-anchor="middle">无需开网页模拟点击，机房后台直跑满 24h</text>
+  <!-- Right inside container: Keepalive & True Unassign -->
+  <rect x="296" y="307" width="256" height="62" rx="5" fill="#ffffff" stroke="#eab308" stroke-width="1.1"/>
+  <text x="424" y="325" font-size="11.3" font-weight="700" fill="#854d0e" text-anchor="middle">脱机保活 ＆ 真退卡停表闭环</text>
+  <text x="424" y="342" font-size="10.2" fill="#a16207" text-anchor="middle">CLI 按活跃保活；网页会话首格挂 sleep(86400)</text>
+  <text x="424" y="357" font-size="10.2" fill="#a16207" text-anchor="middle">收工调 colab stop 或 unassign 返 204 真停表</text>
 
-  <!-- Persistence Strip at bottom -->
-  <rect x="28" y="354" width="524" height="24" rx="4" fill="#dcfce7"/>
-  <text x="290" y="370" font-size="10.5" font-weight="600" fill="#14532d" text-anchor="middle">未挂 Google Drive 时须在 24h 清盘前联网拉回 /content 产物；挂好 30 TB 云盘则跑完自动永久落盘</text>
+  <!-- Bottom Strip -->
+  <rect x="28" y="378" width="524" height="24" rx="4" fill="#dcfce7"/>
+  <text x="290" y="394" font-size="10.4" font-weight="600" fill="#14532d" text-anchor="middle">两条路径随时互通：网页点出来的卡可直接敲 colab sessions 查看并用 colab stop 一键退订</text>
 </svg>

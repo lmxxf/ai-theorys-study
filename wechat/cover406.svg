@@ -25,44 +25,44 @@
   </g>
 
   <!-- Badge & Issue Number -->
-  <rect x="46" y="30" width="268" height="30" rx="15" fill="#0f291e" stroke="#10b981" stroke-width="1.2"/>
-  <text x="180" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6ee7b7">省下四五万硬件钱 · 盘活订阅隐藏福利</text>
-  <text x="854" y="50" text-anchor="end" font-size="14" font-weight="600" fill="#94a3b8">No.406 · 本地 CLI 直控云端 80G/96G</text>
+  <rect x="46" y="30" width="276" height="30" rx="15" fill="#0f291e" stroke="#10b981" stroke-width="1.2"/>
+  <text x="184" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="#6ee7b7">省下四五万硬件钱 · 盘活订阅隐藏福利</text>
+  <text x="854" y="50" text-anchor="end" font-size="13.5" font-weight="600" fill="#94a3b8">No.406 · 官方 Colab CLI ＋ 443 直控大卡</text>
 
   <!-- Main Title -->
   <text x="46" y="100" font-size="27.5" font-weight="800" fill="#f8fafc">怎么把 Gemini 订阅白送的 Colab 显卡算力用回本？</text>
-  <text x="46" y="131" font-size="15.5" fill="#cbd5e1">1:10 等额点数池 · 80G/96G 选卡防降级 · 原生接口剥掉网页壳子 · 27B BF16 无人值守微调</text>
+  <text x="46" y="131" font-size="15" fill="#cbd5e1">1:10 等额点数池 · 官方 Colab CLI 原生 SSH · 网页点卡 443 接管 · 27B/35B BF16 微调</text>
 
-  <!-- Left Panel: Subscription CU Bank + Native API Takeover -->
+  <!-- Left Panel: Subscription CU Bank + Dual 443 Takeover -->
   <rect x="46" y="160" width="394" height="264" rx="14" fill="#1e293b" fill-opacity="0.82" stroke="#475569" stroke-width="1.2"/>
   <text x="66" y="190" font-size="15" font-weight="700" fill="#fcd34d">1. 订阅全额返显卡券（90 天滚动 · 预付零超支）</text>
 
   <rect x="66" y="204" width="354" height="58" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1"/>
-  <text x="80" y="227" font-size="11.8" font-weight="700" fill="#fef3c7">$20 送 200 点 · $100 送 1,000 点 · $200 送 2,000 点</text>
-  <text x="80" y="248" font-size="11.5" fill="#94a3b8">96GB RTX PRO 6000（约 12 点/h）攒四月够跑 600 多小时</text>
+  <text x="243" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="#fef3c7">$20 送 200 点 · $100 送 1,000 点 · $200 送 2,000 点</text>
+  <text x="243" y="248" text-anchor="middle" font-size="11.2" fill="#94a3b8">96GB RTX PRO 6000（约 12 点/h）· 满 90 天批次清零</text>
 
-  <text x="66" y="290" font-size="15" font-weight="700" fill="#7dd3fc">2. 免第三方穿透：原生接口直控 root 容器</text>
+  <text x="66" y="290" font-size="15" font-weight="700" fill="#7dd3fc">2. 免第三方穿透：两条同源 443 官方通道</text>
 
   <rect x="66" y="304" width="170" height="98" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
-  <text x="151" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e0f2fe">浏览器提取临时凭证</text>
-  <text x="151" y="350" text-anchor="middle" font-size="11.5" fill="#94a3b8">官方 WebSocket 跑命令</text>
-  <text x="151" y="370" text-anchor="middle" font-size="11.5" fill="#94a3b8">/files 接口满速传大包</text>
-  <text x="151" y="390" text-anchor="middle" font-size="11" fill="#38bdf8">训完自动拉闸删除停表</text>
+  <text x="151" y="327" text-anchor="middle" font-size="12.2" font-weight="700" fill="#e0f2fe">官方 Colab CLI v0.8.1</text>
+  <text x="151" y="348" text-anchor="middle" font-size="11.2" fill="#94a3b8">ProxyCommand 原生 SSH</text>
+  <text x="151" y="367" text-anchor="middle" font-size="11.2" fill="#94a3b8">rsync 直传 · G4 禁加 hm</text>
+  <text x="151" y="387" text-anchor="middle" font-size="10.8" fill="#38bdf8">长任务加 --timeout 0</text>
 
   <rect x="250" y="304" width="170" height="98" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
-  <text x="335" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d1fae5">破除四道防薅限制</text>
-  <text x="335" y="350" text-anchor="middle" font-size="11.5" fill="#94a3b8">首格 sleep 解锁 24h 脱机</text>
-  <text x="335" y="370" text-anchor="middle" font-size="11.5" fill="#94a3b8">识破「正在连接」假死坑</text>
-  <text x="335" y="390" text-anchor="middle" font-size="11" fill="#34d399">单号限 1 台 → 热机流水线</text>
+  <text x="335" y="327" text-anchor="middle" font-size="12.2" font-weight="700" fill="#d1fae5">网页点卡 ＋ AI 接管</text>
+  <text x="335" y="348" text-anchor="middle" font-size="11.2" fill="#94a3b8">一眼看清是否塞 L4 / 验证</text>
+  <text x="335" y="367" text-anchor="middle" font-size="11.2" fill="#94a3b8">首格 sleep 关电脑照跑</text>
+  <text x="335" y="387" text-anchor="middle" font-size="10.8" fill="#34d399">colab stop / 204 真停表</text>
 
   <!-- Right Panel: GPU Selection + 27B BF16 Cheat Sheet -->
   <rect x="458" y="160" width="396" height="264" rx="14" fill="#0f2336" fill-opacity="0.88" stroke="#10b981" stroke-width="1.3"/>
-  <text x="478" y="190" font-size="15" font-weight="700" fill="#6ee7b7">3. 选卡防降级与 Qwen3.8-27B BF16 实测</text>
+  <text x="478" y="190" font-size="15" font-weight="700" fill="#6ee7b7">3. 选卡防降权与 Qwen3.8-27B BF16 实测</text>
 
   <rect x="478" y="204" width="356" height="84" rx="9" fill="#091926" stroke="#38bdf8" stroke-width="1.1"/>
-  <text x="492" y="227" font-size="13" font-weight="700" fill="#7dd3fc">27B BF16 全精度水位（58–73 GiB）选卡潜规则</text>
-  <text x="492" y="250" font-size="12" font-weight="700" fill="#f8fafc">✓ 首选 G4 高内存（96G）· 早高峰备选 A100 高内存（80G）</text>
-  <text x="492" y="271" font-size="11.5" fill="#fca5a5">! 北京零点撞美西早高峰易静默降级 L4，连上必跑 nvidia-smi</text>
+  <text x="492" y="226" font-size="12.6" font-weight="700" fill="#7dd3fc">58.2–72.6 GiB 选卡与配额潜规则</text>
+  <text x="492" y="248" font-size="11.6" font-weight="700" fill="#f8fafc">✓ 首选 G4（96G）· 兜底 A100 高内存（80G / 167G）</text>
+  <text x="492" y="269" font-size="11.2" fill="#fca5a5">· 总槽位 5 台按池限流 · 连跑数日大卡会触发短期降权</text>
 
   <!-- Speed & VRAM compact bars -->
   <text x="478" y="313" font-size="12" fill="#cbd5e1">补装线性注意力融合核（单步 95 秒 → 34 秒）：</text>
@@ -70,11 +70,11 @@
   <rect x="478" y="321" width="132" height="18" rx="5" fill="url(#greenBar)"/>
   <text x="620" y="335" font-size="11.5" font-weight="700" fill="#a7f3d0">提速近 3 倍</text>
 
-  <text x="478" y="363" font-size="12" fill="#cbd5e1">仅有效输出 128 词分块过 25 万词表（零精度误差）：</text>
+  <text x="478" y="363" font-size="12" fill="#cbd5e1">仅监督输出 128 词分块过 25 万词表（零精度误差）：</text>
   <rect x="478" y="371" width="356" height="18" rx="5" fill="#3f1d24" stroke="#ef4444" stroke-width="0.8"/>
   <rect x="478" y="371" width="262" height="18" rx="5" fill="url(#greenBar)"/>
-  <text x="488" y="384" font-size="11" font-weight="700" fill="#062c1e">峰值约 73 → 58 GiB（省约 14 GiB）</text>
+  <text x="488" y="384" font-size="11" font-weight="700" fill="#062c1e">峰值 72.6 → 58.2 GiB（省 14.4 GiB）</text>
 
   <!-- Footer -->
-  <text x="450" y="464" text-anchor="middle" font-size="13.5" fill="#94a3b8">把文章贴给你的本地 AI Agent，不用买四五万新机器照样无人值守调 27B</text>
+  <text x="450" y="464" text-anchor="middle" font-size="13.5" fill="#94a3b8">把文章连同官方 Colab CLI 贴给你的本地 AI Agent，不用买四五万新机器照样无人值守微调</text>
 </svg>
