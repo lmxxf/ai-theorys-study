@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <defs>
+    <linearGradient id="bg408" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090f1d"/>
+      <stop offset="0.52" stop-color="#111c33"/>
+      <stop offset="1" stop-color="#0d2629"/>
+    </linearGradient>
+    <linearGradient id="sparkBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="sshBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="vncBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="500" fill="url(#bg408)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#334155" stroke-width="0.6" opacity="0.26">
+    <line x1="0" y1="110" x2="900" y2="110"/>
+    <line x1="0" y1="225" x2="900" y2="225"/>
+    <line x1="0" y1="340" x2="900" y2="340"/>
+    <line x1="0" y1="455" x2="900" y2="455"/>
+    <line x1="180" y1="0" x2="180" y2="500"/>
+    <line x1="360" y1="0" x2="360" y2="500"/>
+    <line x1="540" y1="0" x2="540" y2="500"/>
+    <line x1="720" y1="0" x2="720" y2="500"/>
+  </g>
+
+  <!-- Top Badge & Issue Tag -->
+  <rect x="44" y="26" width="298" height="28" rx="14" fill="#0f2922" stroke="#10b981" stroke-width="1.2"/>
+  <text x="193" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#6ee7b7">信创 arm64 生态就位 · 本机 AI 抹平门槛</text>
+  <text x="856" y="45" text-anchor="end" font-size="13" font-weight="600" fill="#94a3b8">No.408 · AI 工程实战</text>
+
+  <!-- Main Headline -->
+  <text x="44" y="92" font-size="26" font-weight="800" fill="#f8fafc">把 128GB 的 DGX Spark 扶正成 7×24h 唯一 Linux 工作机</text>
+  <text x="44" y="120" font-size="14" fill="#cbd5e1">告别背笔记本与双层远程套娃：VS Code Remote-SSH 写代码 ＋ 网页 noVNC 调原生桌面应用</text>
+
+  <!-- Left Core Hub: 1.2kg 128GB ARM64 Linux Base -->
+  <rect x="44" y="146" width="276" height="214" rx="14" fill="url(#sparkBox)" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="60" y="160" width="128" height="22" rx="5" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="124" y="175" text-anchor="middle" font-size="11.2" font-weight="700" fill="#fcd34d">唯一有状态主基地</text>
+  <text x="304" y="175" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8">1.2 kg · 7×24h</text>
+
+  <text x="60" y="204" font-size="17" font-weight="800" fill="#f8fafc">DGX Spark (GB10)</text>
+  <text x="60" y="225" font-size="12.2" font-weight="700" fill="#38bdf8">128 GB LPDDR5x 统一内存 · Ubuntu 24.04</text>
+
+  <rect x="60" y="238" width="244" height="52" rx="7" fill="#091322" stroke="#334155" stroke-width="1"/>
+  <text x="72" y="257" font-size="11.2" fill="#e2e8f0">· 常驻代码仓 / 本地大模型 / CLI Agent</text>
+  <text x="72" y="276" font-size="11.2" fill="#94a3b8">· 原生 arm64 微信 / 企业 VPN / Chrome</text>
+
+  <rect x="60" y="298" width="244" height="48" rx="7" fill="#172033" stroke="#475569" stroke-width="1"/>
+  <text x="72" y="316" font-size="11" font-weight="700" fill="#fcd34d">底座排雷已固化：</text>
+  <text x="72" y="334" font-size="10.6" fill="#cbd5e1">gai.conf IPv4 优先 · 百万 inotify · Fcitx 5</text>
+
+  <!-- Optional Bottom Blade under Master -->
+  <line x1="182" y1="360" x2="182" y2="382" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="44" y="382" width="276" height="54" rx="10" fill="#0c192c" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text x="182" y="403" text-anchor="middle" font-size="11.6" font-weight="700" fill="#7dd3fc">可选：200 GbE CX7 直连「无状态刀片」</text>
+  <text x="182" y="422" text-anchor="middle" font-size="10.6" fill="#94a3b8">静态 /30 去 802.1X · NFSv4.2 零拷贝同路径挂载</text>
+
+  <!-- Stream 1 Arrow: SSH :22 -->
+  <path d="M 320 206 L 444 206" stroke="url(#sshBeam)" stroke-width="3"/>
+  <polygon points="452,206 441,200 441,212" fill="#818cf8"/>
+  <rect x="334" y="177" width="102" height="20" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <text x="385" y="191" text-anchor="middle" font-size="10.8" font-weight="700" fill="#7dd3fc">SSH :22 代码流</text>
+
+  <!-- Stream 2 Arrow: noVNC :6080 -->
+  <path d="M 320 318 L 444 318" stroke="url(#vncBeam)" stroke-width="3"/>
+  <polygon points="452,318 441,312 441,324" fill="#fbbf24"/>
+  <rect x="328" y="289" width="114" height="20" rx="5" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+  <text x="385" y="303" text-anchor="middle" font-size="10.8" font-weight="700" fill="#6ee7b7">noVNC :6080 窗口流</text>
+
+  <!-- Right Upper Terminal Card: VS Code Remote-SSH -->
+  <rect x="456" y="146" width="400" height="108" rx="12" fill="#131f35" stroke="#6366f1" stroke-width="1.4"/>
+  <circle cx="476" cy="166" r="4.5" fill="#ef4444"/>
+  <circle cx="490" cy="166" r="4.5" fill="#f59e0b"/>
+  <circle cx="504" cy="166" r="4.5" fill="#10b981"/>
+  <text x="520" y="170" font-size="13.2" font-weight="700" fill="#e0e7ff">通道 1：VS Code Remote-SSH（日常 90% 编码）</text>
+  <text x="474" y="196" font-size="11.6" fill="#cbd5e1">· 办公轻薄本 / 家用游戏台式机拨一层 VPN 直连 spark-host</text>
+  <text x="474" y="216" font-size="11.6" fill="#cbd5e1">· 终端 CLI Agent 驻留远端，Web 端口自动映射本地真浏览器</text>
+  <text x="474" y="236" font-size="11.2" font-weight="600" fill="#a5b4fc">· 0.17s 响应无 IPv6 假死 · 1,048,576 文件监听不断连</text>
+
+  <!-- Right Lower Browser VNC Window Card: Three Gates Cleared -->
+  <rect x="456" y="268" width="400" height="168" rx="12" fill="#0d2229" stroke="#10b981" stroke-width="1.5"/>
+  <circle cx="476" cy="288" r="4.5" fill="#ef4444"/>
+  <circle cx="490" cy="288" r="4.5" fill="#f59e0b"/>
+  <circle cx="504" cy="288" r="4.5" fill="#10b981"/>
+  <text x="520" y="292" font-size="13.2" font-weight="700" fill="#d1fae5">通道 2：浏览器 noVNC 调原生桌面（连排三关）</text>
+
+  <rect x="470" y="304" width="372" height="36" rx="6" fill="#07151a" stroke="#059669" stroke-width="1"/>
+  <text x="480" y="319" font-size="10.4" font-weight="700" fill="#6ee7b7">关 1 · 跨域框白板 → 保留合成器 ＋ LIBGL_ALWAYS_SOFTWARE=1</text>
+  <text x="480" y="334" font-size="10.2" fill="#94a3b8">Tauri 2 / WebKit2GTK 禁关 COMPOSITING_MODE，仅关 DMABUF</text>
+
+  <rect x="470" y="346" width="372" height="36" rx="6" fill="#07151a" stroke="#0ea5e9" stroke-width="1"/>
+  <text x="480" y="361" font-size="10.6" font-weight="700" fill="#7dd3fc">关 2 · 能点鼠标敲不进字 → xstartup 改纯净 exec openbox</text>
+  <text x="480" y="376" font-size="10.2" fill="#94a3b8">避开 openbox-session 扫 GNOME 自启死锁，显式激活 X11 键盘焦点</text>
+
+  <rect x="470" y="388" width="372" height="36" rx="6" fill="#07151a" stroke="#f59e0b" stroke-width="1"/>
+  <text x="480" y="403" font-size="10.6" font-weight="700" fill="#fcd34d">关 3 · 本地浏览器敲字无反应 → 切英文键盘避开 canvas IME 229</text>
+  <text x="480" y="418" font-size="10.2" fill="#94a3b8">画布无光标会静默吞掉本地中文待选词，中文走侧栏剪贴板送入</text>
+
+  <!-- Footer -->
+  <text x="450" y="472" text-anchor="middle" font-size="13.2" fill="#94a3b8">算力、环境与 AI 记忆全留在常驻主机里，手头任何电脑都只是随时可替换的「瘦终端」</text>
+</svg>
