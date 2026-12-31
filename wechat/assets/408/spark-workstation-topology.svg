@@ -1,74 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 516" width="580" height="516" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
-  <rect width="580" height="516" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 436" width="580" height="436" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <rect width="580" height="436" fill="#ffffff"/>
 
   <!-- Header -->
-  <text x="16" y="24" font-size="15" font-weight="700" fill="#111827">常驻 ARM64 Linux 工作机双通道拓扑与四项底座排雷</text>
-  <text x="16" y="42" font-size="11.4" fill="#4b5563">手头电脑退化为轻量瘦终端 · 单层办公 VPN 直连 128GB 主基地 · 支持双机 200GbE 共享主盘</text>
+  <text x="16" y="24" font-size="15" font-weight="700" fill="#111827">把常驻公司的 ARM64 Linux 主机当唯一开发机：日常极简连接方式</text>
+  <text x="16" y="42" font-size="11.3" fill="#4b5563">工位拿轻薄本直连 · 回家拨一层公司 VPN 接着连 · 告别又糊又卡的整屏远程桌面套娃</text>
 
-  <!-- Top Box: Any Thin Client -->
-  <rect x="16" y="56" width="548" height="106" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="28" y="75" font-size="12.2" font-weight="700" fill="#0f172a">任意随时可换的瘦终端（工位轻薄本 macOS/Linux · 家里游戏台式机 Windows）</text>
+  <!-- Top Row: Two Everyday Terminals -->
+  <rect x="16" y="56" width="266" height="68" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="149" y="77" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">白天在公司工位：16GB 轻薄本</text>
+  <text x="149" y="96" font-size="10.4" fill="#334155" text-anchor="middle">同处公司办公局域网，零配置直接连</text>
+  <text x="149" y="113" font-size="10.1" fill="#64748b" text-anchor="middle">上下班不用背电脑，桌面端仅作显示与键盘</text>
 
-  <!-- Left Client Channel: VS Code -->
-  <rect x="28" y="86" width="256" height="64" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.1"/>
-  <text x="156" y="104" font-size="11.6" font-weight="700" fill="#1e3a8a" text-anchor="middle">通道 A：VS Code Remote-SSH</text>
-  <text x="156" y="121" font-size="10.2" fill="#1d4ed8" text-anchor="middle">写代码 / 调终端 CLI Agent / Git 管理</text>
-  <text x="156" y="137" font-size="10.1" fill="#2563eb" text-anchor="middle">纯 Web 端口转发至本地外部真浏览器</text>
+  <rect x="298" y="56" width="266" height="68" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="431" y="77" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">晚上回到家里：家用台式机 / 电脑</text>
+  <text x="431" y="96" font-size="10.4" fill="#78350f" text-anchor="middle">拨通一层公司办公 VPN 直达工位内网 IP</text>
+  <text x="431" y="113" font-size="10.1" fill="#92400e" text-anchor="middle">无需开 Splashtop / 向日葵传整屏压缩视频流</text>
 
-  <!-- Right Client Channel: Browser noVNC -->
-  <rect x="296" y="86" width="256" height="64" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.1"/>
-  <text x="424" y="104" font-size="11.6" font-weight="700" fill="#065f46" text-anchor="middle">通道 B：外部浏览器直开 noVNC</text>
-  <text x="424" y="121" font-size="10.2" fill="#047857" text-anchor="middle">http://&lt;内网IP&gt;:6080/vnc.html</text>
-  <text x="424" y="137" font-size="10" fill="#059669" text-anchor="middle">?autoconnect=true&amp;resize=remote 自适应铺满</text>
+  <!-- Converging Arrows to Two Channels -->
+  <line x1="149" y1="124" x2="149" y2="152" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="149,158 144,150 154,150" fill="#475569"/>
+  <line x1="431" y1="124" x2="431" y2="152" stroke="#d97706" stroke-width="1.6"/>
+  <polygon points="431,158 426,150 436,150" fill="#d97706"/>
 
-  <!-- Arrows through VPN -->
-  <line x1="156" y1="162" x2="156" y2="181" stroke="#2563eb" stroke-width="1.8"/>
-  <polygon points="156,187 151,179 161,179" fill="#2563eb"/>
-  <line x1="424" y1="162" x2="424" y2="181" stroke="#059669" stroke-width="1.8"/>
-  <polygon points="424,187 419,179 429,179" fill="#059669"/>
+  <!-- Middle Box: Two Lightweight Channels -->
+  <rect x="16" y="160" width="548" height="96" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="28" y="179" font-size="11.6" font-weight="700" fill="#1e293b">按手头干的活儿用两条轻量通道（95% 时间只用左边第一条）：</text>
 
-  <!-- VPN Banner -->
-  <rect x="16" y="188" width="548" height="34" rx="5" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="5 3"/>
-  <text x="290" y="209" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">办公内网直连 / 异地单层企业办公 VPN（左路 TCP :22 SSH · 右路 TCP :6080 WebSocket / :5901 VNC）</text>
+  <rect x="28" y="188" width="256" height="58" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="156" y="206" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">主力通道：VS Code Remote-SSH (:22)</text>
+  <text x="156" y="223" font-size="10.1" fill="#1d4ed8" text-anchor="middle">只传编辑指令与终端字符，本地原生渲染界面</text>
+  <text x="156" y="238" font-size="10" fill="#2563eb" text-anchor="middle">写代码 / 跑终端 CLI Agent / 普通网页自动转端口</text>
 
-  <!-- Arrows into Master Spark -->
-  <line x1="156" y1="222" x2="156" y2="241" stroke="#2563eb" stroke-width="1.8"/>
-  <polygon points="156,247 151,239 161,239" fill="#2563eb"/>
-  <line x1="424" y1="222" x2="424" y2="241" stroke="#059669" stroke-width="1.8"/>
-  <polygon points="424,247 419,239 429,239" fill="#059669"/>
+  <rect x="296" y="188" width="256" height="58" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="424" y="206" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">辅助通道：轻量 VNC 调桌面软件 (:5901)</text>
+  <text x="424" y="223" font-size="10.1" fill="#047857" text-anchor="middle">任意 VNC 客户端 / Mac 屏幕共享直连即可用</text>
+  <text x="424" y="238" font-size="10" fill="#059669" text-anchor="middle">加分项：顺手挂 websockify (:6080) 免装软件网页直开</text>
 
-  <!-- Center Box: Stateful 128GB Master Base -->
-  <rect x="16" y="248" width="548" height="178" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4"/>
-  <text x="28" y="268" font-size="12.2" font-weight="700" fill="#14532d">7×24h 唯一有状态主基地：spark-host（GB10 · 128 GB 统一内存 · Ubuntu 24.04 arm64）</text>
+  <!-- Arrows into Always-On Linux Box -->
+  <line x1="156" y1="256" x2="156" y2="278" stroke="#2563eb" stroke-width="1.8"/>
+  <polygon points="156,284 151,276 161,276" fill="#2563eb"/>
+  <line x1="424" y1="256" x2="424" y2="278" stroke="#059669" stroke-width="1.8"/>
+  <polygon points="424,284 419,276 429,276" fill="#059669"/>
 
-  <!-- Inside Master Left: Services -->
-  <rect x="28" y="279" width="256" height="64" rx="5" fill="#ffffff" stroke="#3b82f6" stroke-width="1.1"/>
-  <text x="156" y="296" font-size="11.2" font-weight="700" fill="#1e3a8a" text-anchor="middle">sshd (:22) ＆ 常驻开发算力环境</text>
-  <text x="156" y="313" font-size="10.1" fill="#334155" text-anchor="middle">VS Code Server · 本机 CLI Agent 会话</text>
-  <text x="156" y="329" font-size="10.1" fill="#334155" text-anchor="middle">全量源码仓 · 本地大模型权重 · 信创套件</text>
+  <!-- Bottom Box: Company Always-on 128GB ARM64 Linux Host -->
+  <rect x="16" y="286" width="548" height="136" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.4"/>
+  <text x="28" y="306" font-size="12.2" font-weight="700" fill="#14532d">放在公司插电不关机的唯一工作机：DGX Spark（128 GB 统一内存 · Ubuntu 24.04 ARM64）</text>
 
-  <!-- Inside Master Right: Lightweight VNC GUI -->
-  <rect x="296" y="279" width="256" height="64" rx="5" fill="#ffffff" stroke="#10b981" stroke-width="1.1"/>
-  <text x="424" y="296" font-size="11.2" font-weight="700" fill="#065f46" text-anchor="middle">轻量虚拟桌面（仅占几十 MB 内存）</text>
-  <text x="424" y="313" font-size="10.1" fill="#334155" text-anchor="middle">websockify (:6080) → Xtigervnc :1 (:5901)</text>
-  <text x="424" y="329" font-size="10.1" fill="#334155" text-anchor="middle">纯净 openbox ＋ tint2 → Tauri 2 客户端</text>
+  <rect x="28" y="316" width="256" height="94" rx="5" fill="#ffffff" stroke="#3b82f6" stroke-width="1.1"/>
+  <text x="38" y="334" font-size="10.8" font-weight="700" fill="#1e3a8a">第一摊排坑：命令行网络与开发配额</text>
+  <text x="38" y="352" font-size="9.9" fill="#334155">· /etc/gai.conf 开 IPv4 优先，灭假 IPv6 的 5s 超时</text>
+  <text x="38" y="369" font-size="9.9" fill="#334155">· ShellCrash 写 user.yaml 保住原订阅私有 DoH</text>
+  <text x="38" y="386" font-size="9.9" fill="#334155">  并清掉脚本误塞的苹果 en0 网卡名</text>
+  <text x="38" y="402" font-size="9.9" fill="#334155">· inotify 文件监听上限调至 1,048,576 防大仓报错</text>
 
-  <!-- Four Base Fixes Strip inside Master -->
-  <rect x="28" y="352" width="524" height="64" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1"/>
-  <text x="38" y="369" font-size="10.8" font-weight="700" fill="#991b1b">常驻开发机必打的四项底座防雷补丁（AI 一步固化）：</text>
-  <text x="38" y="386" font-size="9.9" fill="#7f1d1d">① 直连口清 802.1X 绑 /30 ＋ Wi-Fi 关省电</text>
-  <text x="296" y="386" font-size="9.9" fill="#7f1d1d">② /etc/gai.conf 开 IPv4 优先灭 5s 假死</text>
-  <text x="38" y="403" font-size="9.9" fill="#7f1d1d">③ inotify 监听上限调至 1,048,576 防爆配额</text>
-  <text x="296" y="403" font-size="9.9" fill="#7f1d1d">④ 外接键鼠关 USB 2s 休眠 ＋ 换原生 Fcitx 5</text>
-
-  <!-- Arrow to Stateless Blade -->
-  <line x1="290" y1="426" x2="290" y2="447" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2"/>
-  <polygon points="290,453 285,445 295,445" fill="#0284c7"/>
-  <rect x="128" y="430" width="324" height="17" rx="4" fill="#e0f2fe"/>
-  <text x="290" y="442" font-size="9.9" font-weight="700" fill="#0369a1" text-anchor="middle">200 GbE ConnectX-7 直连线（10.200.7.1/30 ↔ .2 · NFSv4.2 零拷贝）</text>
-
-  <!-- Bottom Optional Box: Stateless Blade -->
-  <rect x="16" y="454" width="548" height="50" rx="6" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="290" y="474" font-size="11.4" font-weight="700" fill="#0c4a6e" text-anchor="middle">双机直连（按需）：200 GbE 连第二台同款主机（NFS 共享主盘，纯出借显卡与 128 GB 内存）</text>
-  <text x="290" y="492" font-size="10.2" fill="#0369a1" text-anchor="middle">同路径软挂载主基地工作目录（本地持久代码与权重 = 0）· 流式读大权重或 drop_caches 防页缓存双占</text>
+  <rect x="296" y="316" width="256" height="94" rx="5" fill="#ffffff" stroke="#10b981" stroke-width="1.1"/>
+  <text x="306" y="334" font-size="10.8" font-weight="700" fill="#065f46">第二摊排坑：几十兆内存的极简 VNC 桌面</text>
+  <text x="306" y="352" font-size="9.9" fill="#334155">· 默认 GNOME 重桌面不登录不启动，零显卡浪费</text>
+  <text x="306" y="369" font-size="9.9" fill="#334155">· WebKit2GTK 留合成器配软件光栅化解跨域白板</text>
+  <text x="306" y="386" font-size="9.9" fill="#334155">· xstartup 跑纯净 openbox 授焦点 ＋ tint2 任务栏</text>
+  <text x="306" y="402" font-size="9.9" fill="#334155">· 网页 noVNC 切英文键盘防 canvas 229 吞按键</text>
 </svg>

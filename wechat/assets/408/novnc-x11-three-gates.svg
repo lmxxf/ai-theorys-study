@@ -2,14 +2,14 @@
   <rect width="580" height="544" fill="#ffffff"/>
 
   <!-- Header -->
-  <text x="16" y="24" font-size="14.8" font-weight="700" fill="#111827">网页 noVNC 远程调试 Tauri 2 桌面应用：三道拦截关卡与解法</text>
-  <text x="16" y="42" font-size="11.3" fill="#4b5563">按信号流二分定位：本地浏览器 &lt;canvas&gt; → websockify:6080 → Xtigervnc:5901 &amp; Openbox → WebKit2GTK</text>
+  <text x="16" y="24" font-size="14.8" font-weight="700" fill="#111827">轻量 VNC 调试 Tauri 2 桌面客户端：渲染、焦点与网页输入排坑</text>
+  <text x="16" y="42" font-size="11.1" fill="#4b5563">任意 VNC 客户端直连 :5901（或网页 noVNC :6080） → Xtigervnc :1 ＆ Openbox/tint2 → WebKit2GTK</text>
 
   <!-- Gate 3 (Top, closest to user hands): Local Browser Canvas & IME 229 -->
   <rect x="16" y="56" width="548" height="122" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3"/>
-  <rect x="28" y="67" width="172" height="20" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
-  <text x="114" y="81" font-size="10.8" font-weight="700" fill="#92400e" text-anchor="middle">第三关 · 本地电脑浏览器端</text>
-  <text x="210" y="81" font-size="11.8" font-weight="700" fill="#111827">noVNC &lt;canvas&gt; 画布与本地中文输入法 IME 229 吞键</text>
+  <rect x="28" y="67" width="184" height="20" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+  <text x="120" y="81" font-size="10.6" font-weight="700" fill="#92400e" text-anchor="middle">加分项 · 网页端 noVNC (:6080)</text>
+  <text x="222" y="81" font-size="11.6" font-weight="700" fill="#111827">用网页打开时的 &lt;canvas&gt; 画布中文输入法 229 吞键</text>
 
   <rect x="28" y="95" width="256" height="72" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
   <text x="38" y="113" font-size="10.8" font-weight="700" fill="#991b1b">踩坑现象（远端通、手敲无反应）</text>
@@ -21,33 +21,33 @@
   <text x="306" y="113" font-size="10.8" font-weight="700" fill="#166534">过关解法（零改配置即刻恢复）</text>
   <text x="306" y="130" font-size="10.1" fill="#14532d">· 本地按 Shift / Win+空格 切纯英文（ENG）</text>
   <text x="306" y="146" font-size="10.1" fill="#14532d">· 字母、数字与快捷键直通 WebSocket :6080</text>
-  <text x="306" y="160" font-size="10.1" fill="#15803d">· 需输中文时走 noVNC 左侧栏文本框/剪贴板</text>
+  <text x="306" y="160" font-size="9.9" fill="#15803d">· 远端暂未配中文输入法，汉字由剪贴板粘入</text>
 
-  <!-- Arrow: websockify :6080 -> Xtigervnc :5901 -->
+  <!-- Arrow: VNC client / websockify :6080 -> Xtigervnc :5901 -->
   <line x1="290" y1="178" x2="290" y2="207" stroke="#475569" stroke-width="1.8"/>
   <polygon points="290,213 285,205 295,205" fill="#475569"/>
-  <rect x="132" y="184" width="316" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
-  <text x="290" y="197" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">websockify (:6080) 转 RFB 协议送入 Xtigervnc :1 (:5901)</text>
+  <rect x="116" y="184" width="348" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="290" y="197" font-size="9.9" font-weight="600" fill="#334155" text-anchor="middle">VNC 客户端直连 :5901（或经 websockify :6080）送入 Xtigervnc :1</text>
 
-  <!-- Gate 2 (Middle): X11 Pointer/Keyboard Split & Openbox Focus -->
+  <!-- Gate 2 (Middle): X11 Pointer/Keyboard Split & Openbox Focus + tint2 -->
   <rect x="16" y="214" width="548" height="136" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
   <rect x="28" y="225" width="172" height="20" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="0.9"/>
-  <text x="114" y="239" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="middle">第二关 · X11 与窗口管理器层</text>
-  <text x="210" y="239" font-size="11.8" font-weight="700" fill="#111827">X11 键鼠分流机制与 openbox-session 自启死锁</text>
+  <text x="114" y="239" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="middle">窗口层 · X11 / Openbox / tint2</text>
+  <text x="210" y="239" font-size="11.6" font-weight="700" fill="#111827">openbox-session 自启失焦与裸桌面最小化丢窗口</text>
 
   <rect x="28" y="253" width="256" height="86" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
-  <text x="36" y="270" font-size="10.6" font-weight="700" fill="#991b1b">踩坑现象（鼠标能点、键盘全丢）</text>
+  <text x="36" y="270" font-size="10.6" font-weight="700" fill="#991b1b">踩坑现象（敲不进字、最小化消失）</text>
   <text x="36" y="286" font-size="9.4" fill="#7f1d1d">· 15 行 GTK3 二分测得 HAS_TOP_FOCUS=False</text>
-  <text x="36" y="302" font-size="9.6" fill="#7f1d1d">· X11 鼠标按坐标直投，键盘须窗口管理器授焦点</text>
-  <text x="36" y="318" font-size="9.6" fill="#7f1d1d">· openbox-session 扫 /etc/xdg/autostart 卡死</text>
-  <text x="36" y="333" font-size="9.6" fill="#7f1d1d">· 残留 GTK_IM_MODULE=fcitx 跨会话拦截输入</text>
+  <text x="36" y="302" font-size="9.6" fill="#7f1d1d">· openbox-session 扫 GNOME 自启卡死未授焦点</text>
+  <text x="36" y="318" font-size="9.6" fill="#7f1d1d">· 裸 Openbox 无任务栏，点最小化后触控板按不出</text>
+  <text x="36" y="333" font-size="9.6" fill="#7f1d1d">  鼠标中键菜单，窗口直接找不回来</text>
 
   <rect x="296" y="253" width="256" height="86" rx="5" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.1"/>
-  <text x="304" y="270" font-size="10.6" font-weight="700" fill="#166534">过关解法（纯净启动脚本授深蓝焦点）</text>
+  <text x="304" y="270" font-size="10.6" font-weight="700" fill="#166534">过关解法（纯净启动 ＋ 2MB 底部任务栏）</text>
   <text x="304" y="286" font-size="9.6" fill="#14532d">· xstartup 弃用 session，改写纯净 exec openbox</text>
-  <text x="304" y="302" font-size="9.3" fill="#14532d">· 独立设 XDG_RUNTIME_DIR，清 SESSION_MANAGER</text>
+  <text x="304" y="302" font-size="9.3" fill="#14532d">· 启动前加 tint2 &amp; 常驻底部任务栏一键恢复窗口</text>
   <text x="304" y="318" font-size="9.2" fill="#14532d">· 显式传 GTK_IM_MODULE=gtk-im-context-simple</text>
-  <text x="304" y="333" font-size="9.6" fill="#15803d">· 窗口标题栏由灰变深蓝，X11 键盘焦点贯通</text>
+  <text x="304" y="333" font-size="9.6" fill="#15803d">· 标题栏变蓝拿稳焦点，多窗口自由切换</text>
 
   <!-- Arrow: X11 Window -> Tauri 2 / WebKit2GTK -->
   <line x1="290" y1="350" x2="290" y2="379" stroke="#475569" stroke-width="1.8"/>
@@ -58,7 +58,7 @@
   <!-- Gate 1 (Bottom): Tauri 2 / WebKit2GTK 4.1 Rendering -->
   <rect x="16" y="386" width="548" height="122" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
   <rect x="28" y="397" width="172" height="20" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.9"/>
-  <text x="114" y="411" font-size="10.8" font-weight="700" fill="#14532d" text-anchor="middle">第一关 · 应用渲染引擎层</text>
+  <text x="114" y="411" font-size="10.8" font-weight="700" fill="#14532d" text-anchor="middle">渲染层 · WebKit2GTK 4.1</text>
   <text x="210" y="411" font-size="11.8" font-weight="700" fill="#111827">Tauri 2 / WebKit2GTK 虚拟屏渲染与跨域子框架合成</text>
 
   <rect x="28" y="425" width="256" height="72" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
