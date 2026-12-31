@@ -7,14 +7,14 @@
 
   <!-- Top Row: Two Everyday Terminals -->
   <rect x="16" y="56" width="266" height="68" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="149" y="77" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">白天在公司工位：16GB 轻薄本</text>
-  <text x="149" y="96" font-size="10.4" fill="#334155" text-anchor="middle">同处公司办公局域网，零配置直接连</text>
-  <text x="149" y="113" font-size="10.1" fill="#64748b" text-anchor="middle">上下班不用背电脑，桌面端仅作显示与键盘</text>
+  <text x="149" y="77" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">在公司办公内网：轻薄本（局域网高带宽）</text>
+  <text x="149" y="96" font-size="10.2" fill="#334155" text-anchor="middle">写代码走 VS Code · 要完整桌面直连原生 RDP (:3389)</text>
+  <text x="149" y="113" font-size="10" fill="#64748b" text-anchor="middle">无需给主机插屏幕键鼠，直进信创软件齐备的正经桌面</text>
 
   <rect x="298" y="56" width="266" height="68" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="431" y="77" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">晚上回到家里：家用台式机 / 电脑</text>
-  <text x="431" y="96" font-size="10.4" fill="#78350f" text-anchor="middle">拨通一层公司办公 VPN 直达工位内网 IP</text>
-  <text x="431" y="113" font-size="10.1" fill="#92400e" text-anchor="middle">无需开 Splashtop / 向日葵传整屏压缩视频流</text>
+  <text x="431" y="77" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">远程回到家里：随便一台低性能电脑</text>
+  <text x="431" y="96" font-size="10.2" fill="#78350f" text-anchor="middle">拨一层公司 VPN 连 VS Code · 临时看窗口开轻量 VNC</text>
+  <text x="431" y="113" font-size="10" fill="#92400e" text-anchor="middle">不跨公网传笨重完整桌面，低配机器敲代码丝滑如本地</text>
 
   <!-- Converging Arrows to Two Channels -->
   <line x1="149" y1="124" x2="149" y2="152" stroke="#475569" stroke-width="1.6"/>
@@ -32,9 +32,9 @@
   <text x="156" y="238" font-size="10" fill="#2563eb" text-anchor="middle">写代码 / 跑终端 CLI Agent / 普通网页自动转端口</text>
 
   <rect x="296" y="188" width="256" height="58" rx="5" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
-  <text x="424" y="206" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">辅助通道：轻量 VNC 调桌面软件 (:5901)</text>
-  <text x="424" y="223" font-size="10.1" fill="#047857" text-anchor="middle">任意 VNC 客户端 / Mac 屏幕共享直连即可用</text>
-  <text x="424" y="238" font-size="10" fill="#059669" text-anchor="middle">加分项：顺手挂 websockify (:6080) 免装软件网页直开</text>
+  <text x="424" y="206" font-size="11.3" font-weight="700" fill="#065f46" text-anchor="middle">图形通道：内网原生 RDP / 远程轻量 VNC</text>
+  <text x="424" y="223" font-size="10" fill="#047857" text-anchor="middle">内网 :3389 登正经 GNOME 桌面（微信 / Fcitx 5 全齐）</text>
+  <text x="424" y="238" font-size="9.9" fill="#059669" text-anchor="middle">远程回家临时调软件走 :5901 轻量 VNC 或 :6080 网页</text>
 
   <!-- Arrows into Always-On Linux Box -->
   <line x1="156" y1="256" x2="156" y2="278" stroke="#2563eb" stroke-width="1.8"/>
