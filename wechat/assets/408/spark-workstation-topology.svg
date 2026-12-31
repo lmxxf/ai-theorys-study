@@ -47,11 +47,11 @@
   <text x="28" y="306" font-size="12.2" font-weight="700" fill="#14532d">放在公司插电不关机的唯一工作机：DGX Spark（128 GB 统一内存 · Ubuntu 24.04 ARM64）</text>
 
   <rect x="28" y="316" width="256" height="94" rx="5" fill="#ffffff" stroke="#3b82f6" stroke-width="1.1"/>
-  <text x="38" y="334" font-size="10.8" font-weight="700" fill="#1e3a8a">第一摊排坑：命令行网络与开发配额</text>
-  <text x="38" y="352" font-size="9.9" fill="#334155">· /etc/gai.conf 开 IPv4 优先，灭假 IPv6 的 5s 超时</text>
-  <text x="38" y="369" font-size="9.9" fill="#334155">· ShellCrash 写 user.yaml 保住原订阅私有 DoH</text>
-  <text x="38" y="386" font-size="9.9" fill="#334155">  并清掉脚本误塞的苹果 en0 网卡名</text>
-  <text x="38" y="402" font-size="9.9" fill="#334155">· inotify 文件监听上限调至 1,048,576 防大仓报错</text>
+  <text x="38" y="334" font-size="10.8" font-weight="700" fill="#1e3a8a">日常编程底座：VS Code ＋ AI Agent 联网</text>
+  <text x="38" y="352" font-size="9.8" fill="#334155">· Remote-SSH 编程 ＋ inotify 调至百万防爆配额</text>
+  <text x="38" y="369" font-size="9.8" fill="#334155">· CLI Agent 连 Gemini / GPT 靠命令行 ShellCrash</text>
+  <text x="38" y="386" font-size="9.8" fill="#334155">· gai.conf 开 IPv4 优先灭 5s 超时 · user.yaml 保</text>
+  <text x="38" y="402" font-size="9.8" fill="#334155">  原订阅私有加密 DoH 并清掉脚本误塞的苹果 en0</text>
 
   <rect x="296" y="316" width="256" height="94" rx="5" fill="#ffffff" stroke="#10b981" stroke-width="1.1"/>
   <text x="306" y="334" font-size="10.8" font-weight="700" fill="#065f46">两种桌面：正经完整桌面 vs 无头简易桌面</text>
