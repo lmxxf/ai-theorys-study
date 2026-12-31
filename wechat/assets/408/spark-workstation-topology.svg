@@ -54,9 +54,9 @@
   <text x="38" y="402" font-size="9.9" fill="#334155">· inotify 文件监听上限调至 1,048,576 防大仓报错</text>
 
   <rect x="296" y="316" width="256" height="94" rx="5" fill="#ffffff" stroke="#10b981" stroke-width="1.1"/>
-  <text x="306" y="334" font-size="10.8" font-weight="700" fill="#065f46">第二摊排坑：几十兆内存的极简 VNC 桌面</text>
-  <text x="306" y="352" font-size="9.9" fill="#334155">· 默认 GNOME 重桌面不登录不启动，零显卡浪费</text>
-  <text x="306" y="369" font-size="9.9" fill="#334155">· WebKit2GTK 留合成器配软件光栅化解跨域白板</text>
-  <text x="306" y="386" font-size="9.9" fill="#334155">· xstartup 跑纯净 openbox 授焦点 ＋ tint2 任务栏</text>
-  <text x="306" y="402" font-size="9.9" fill="#334155">· 网页 noVNC 切英文键盘防 canvas 229 吞按键</text>
+  <text x="306" y="334" font-size="10.8" font-weight="700" fill="#065f46">两种桌面：正经完整桌面 vs 无头简易桌面</text>
+  <text x="306" y="352" font-size="9.8" fill="#334155">· 直接登正经桌面：信创补齐微信 4.1 / VPN / Fcitx 5</text>
+  <text x="306" y="369" font-size="9.8" fill="#334155">· 无头开机不登重桌面：零显存浪费，按需起 VNC</text>
+  <text x="306" y="386" font-size="9.8" fill="#334155">· 简易桌面：TigerVNC + 纯净 openbox + tint2 底栏</text>
+  <text x="306" y="402" font-size="9.8" fill="#334155">· WebKit2GTK 留合成器解白板 · 网页切英文防吞键</text>
 </svg>
