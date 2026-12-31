@@ -39,8 +39,8 @@
   <text x="856" y="45" text-anchor="end" font-size="13" font-weight="600" fill="#94a3b8">No.408 · AI 工程实战</text>
 
   <!-- Main Headline -->
-  <text x="44" y="92" font-size="26" font-weight="800" fill="#f8fafc">把 128GB 的 DGX Spark 扶正成 7×24h 唯一 Linux 工作机</text>
-  <text x="44" y="120" font-size="14" fill="#cbd5e1">告别背笔记本与双层远程套娃：VS Code Remote-SSH 写代码 ＋ 网页 noVNC 调原生桌面应用</text>
+  <text x="44" y="92" font-size="24.2" font-weight="800" fill="#f8fafc">把 arm Linux 当做唯一工作机：从 VS Code 远程开发到网页 VNC 桌面排雷</text>
+  <text x="44" y="120" font-size="14" fill="#cbd5e1">告别背笔记本与双层远程套娃：128GB 常驻主基地 ＋ Remote-SSH 写代码 ＋ noVNC 调原生桌面应用</text>
 
   <!-- Left Core Hub: 1.2kg 128GB ARM64 Linux Base -->
   <rect x="44" y="146" width="276" height="214" rx="14" fill="url(#sparkBox)" stroke="#f59e0b" stroke-width="1.6"/>
@@ -92,7 +92,7 @@
   <circle cx="476" cy="288" r="4.5" fill="#ef4444"/>
   <circle cx="490" cy="288" r="4.5" fill="#f59e0b"/>
   <circle cx="504" cy="288" r="4.5" fill="#10b981"/>
-  <text x="520" y="292" font-size="13.2" font-weight="700" fill="#d1fae5">通道 2：浏览器 noVNC 调原生桌面（连排三关）</text>
+  <text x="520" y="292" font-size="13.2" font-weight="700" fill="#d1fae5">通道 2：浏览器 noVNC 调原生桌面（连排四关）</text>
 
   <rect x="470" y="304" width="372" height="36" rx="6" fill="#07151a" stroke="#059669" stroke-width="1"/>
   <text x="480" y="319" font-size="10.4" font-weight="700" fill="#6ee7b7">关 1 · 跨域框白板 → 保留合成器 ＋ LIBGL_ALWAYS_SOFTWARE=1</text>
@@ -103,8 +103,8 @@
   <text x="480" y="376" font-size="10.2" fill="#94a3b8">避开 openbox-session 扫 GNOME 自启死锁，显式激活 X11 键盘焦点</text>
 
   <rect x="470" y="388" width="372" height="36" rx="6" fill="#07151a" stroke="#f59e0b" stroke-width="1"/>
-  <text x="480" y="403" font-size="10.6" font-weight="700" fill="#fcd34d">关 3 · 本地浏览器敲字无反应 → 切英文键盘避开 canvas IME 229</text>
-  <text x="480" y="418" font-size="10.2" fill="#94a3b8">画布无光标会静默吞掉本地中文待选词，中文走侧栏剪贴板送入</text>
+  <text x="480" y="403" font-size="10.4" font-weight="700" fill="#fcd34d">关 3 &amp; 4 · 切英文避开 canvas 229 吞键 ＋ 挂 tint2 任务栏防最小化</text>
+  <text x="480" y="418" font-size="10.2" fill="#94a3b8">画布无光标会吞中文待选词；裸 Openbox 补 2MB 底栏随时切回窗口</text>
 
   <!-- Footer -->
   <text x="450" y="472" text-anchor="middle" font-size="13.2" fill="#94a3b8">算力、环境与 AI 记忆全留在常驻主机里，手头任何电脑都只是随时可替换的「瘦终端」</text>
