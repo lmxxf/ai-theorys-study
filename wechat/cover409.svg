@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
+      <stop offset="0.55" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="badScreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="top4k" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0284c7"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="bot4k" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="laser" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.1"/>
+      <stop offset="0.5" stop-color="#67e8f9" stop-opacity="1"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="500" fill="url(#bg)"/>
+
+  <!-- Top Tag & Title -->
+  <rect x="44" y="30" width="218" height="28" rx="14" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="153" y="49" font-size="13" font-weight="700" fill="#7dd3fc" text-anchor="middle">AI 工程实战 · 外设原生改造</text>
+  <text x="856" y="49" font-size="14" font-weight="700" fill="#64748b" text-anchor="end">No.409</text>
+
+  <text x="44" y="96" font-size="31" font-weight="800" fill="#f8fafc">折叠双 4K 屏连 Mac 变「单块大竖屏」？</text>
+  <text x="44" y="134" font-size="20" font-weight="600" fill="#38bdf8">商业软件锁版本进不去，干脆让 AI 现场写个 173 KB 原生切分器</text>
+
+  <!-- Left Visual: Single Stitched 3840x4320 Trap -->
+  <rect x="52" y="164" width="316" height="278" rx="14" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="210" y="190" font-size="14.5" font-weight="700" fill="#fca5a5" text-anchor="middle">出厂单线连 Mac：3840×4320 合并大屏</text>
+
+  <!-- Stitched Tall Panel -->
+  <rect x="96" y="206" width="228" height="196" rx="8" fill="url(#badScreen)" stroke="#64748b" stroke-width="2"/>
+  <!-- Only ONE menu bar at very top -->
+  <rect x="98" y="208" width="224" height="14" rx="4" fill="#94a3b8" fill-opacity="0.35"/>
+  <text x="210" y="218.5" font-size="9.5" fill="#e2e8f0" text-anchor="middle">全屏仅顶部 1 条菜单栏</text>
+  <!-- Awkward window stretched across hinge -->
+  <rect x="118" y="234" width="184" height="140" rx="6" fill="#ef4444" fill-opacity="0.18" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="210" y="284" font-size="12.5" font-weight="700" fill="#fecaca" text-anchor="middle">点最大化 / 绿灯全屏</text>
+  <text x="210" y="334" font-size="12.5" font-weight="700" fill="#fecaca" text-anchor="middle">窗口直接跨过物理折缝</text>
+  <!-- Physical hinge cutting right through window -->
+  <rect x="88" y="301" width="244" height="6" rx="3" fill="#020617" stroke="#f87171" stroke-width="1"/>
+  <!-- Bottom Dock -->
+  <rect x="150" y="384" width="120" height="11" rx="5.5" fill="#94a3b8" fill-opacity="0.35"/>
+  <text x="210" y="424" font-size="11.5" fill="#94a3b8" text-anchor="middle">macOS 无普通 C 口 DP MST · 商家模式全失效</text>
+
+  <!-- Center Arrow: 173 KB Swift Splitter -->
+  <rect x="386" y="268" width="128" height="68" rx="12" fill="#082f49" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="450" y="294" font-size="14" font-weight="800" fill="#e0f2fe" text-anchor="middle">SculptorSplit</text>
+  <text x="450" y="314" font-size="11.5" font-weight="700" fill="#38bdf8" text-anchor="middle">400 行 · 173 KB</text>
+  <text x="450" y="329" font-size="10" fill="#7dd3fc" text-anchor="middle">IOSurface 零拷贝</text>
+  <line x1="370" y1="302" x2="384" y2="302" stroke="#38bdf8" stroke-width="2.2"/>
+  <line x1="516" y1="302" x2="528" y2="302" stroke="#38bdf8" stroke-width="2.2"/>
+  <polygon points="533,302 525,297 525,307" fill="#38bdf8"/>
+
+  <!-- Right Visual: Two True Independent 4K Retina Displays -->
+  <rect x="536" y="164" width="316" height="278" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="694" y="190" font-size="14.5" font-weight="700" fill="#67e8f9" text-anchor="middle">原生软切分：2 台独立 4K 视网膜屏</text>
+
+  <!-- Top Independent 4K -->
+  <rect x="576" y="204" width="236" height="90" rx="8" fill="url(#top4k)" stroke="#7dd3fc" stroke-width="1.6"/>
+  <rect x="578" y="206" width="232" height="14" rx="4" fill="#ffffff" fill-opacity="0.24"/>
+  <text x="694" y="216.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">上屏独立菜单栏 · 1920×1080 @2x</text>
+  <text x="694" y="255" font-size="15.5" font-weight="800" fill="#ffffff" text-anchor="middle">Sculptor 4K 上屏</text>
+  <text x="694" y="276" font-size="11" fill="#bae6fd" text-anchor="middle">独立全屏空间 · 3840×2160 @ 60Hz</text>
+
+  <!-- Laser Split Beam -->
+  <rect x="558" y="299" width="272" height="5" rx="2.5" fill="url(#laser)"/>
+
+  <!-- Bottom Independent 4K -->
+  <rect x="576" y="309" width="236" height="92" rx="8" fill="url(#bot4k)" stroke="#a5b4fc" stroke-width="1.6"/>
+  <rect x="578" y="311" width="232" height="14" rx="4" fill="#ffffff" fill-opacity="0.24"/>
+  <text x="694" y="321.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">下屏独立菜单栏 · 1920×1080 @2x</text>
+  <text x="694" y="357" font-size="15.5" font-weight="800" fill="#ffffff" text-anchor="middle">Sculptor 4K 下屏</text>
+  <text x="694" y="376" font-size="11" fill="#c7d2fe" text-anchor="middle">CGVirtualDisplay 贴膜直投</text>
+  <rect x="634" y="385" width="120" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+
+  <text x="694" y="424" font-size="11.5" fill="#7dd3fc" text-anchor="middle">开源仓库：github.com/lmxxf/sculptor-dual-4k</text>
+
+  <!-- Footer Quote -->
+  <text x="450" y="474" font-size="13.5" fill="#94a3b8" text-anchor="middle">看清协议底牌与安全边界，百来 KB 的现场原生代码就能消解掉版本锁死的商业小工具</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 510" width="580" height="510" font-family="'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif">
+  <rect width="580" height="510" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="16" y="24" font-size="14.8" font-weight="700" fill="#111827">SculptorSplit (173 KB) 原生双 4K 逻辑切分原理：两块虚拟屏「贴膜」盖住物理画布</text>
+  <text x="16" y="42" font-size="11.2" fill="#4b5563">绕开 macOS 单根普通 Type-C 线不支持 DP MST 的限制 · 统一内存 IOSurface 零拷贝 60Hz 点对点直投</text>
+
+  <!-- Step 1: Logical Coordinate Arrangement (Top Box) -->
+  <rect x="16" y="56" width="548" height="206" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="28" y="76" font-size="12" font-weight="700" fill="#0f172a">第一步：在 macOS 显示器排列坐标系里，建两块虚拟 4K 屏做主工作区，把真屏幕挪去斜对角</text>
+
+  <!-- Virtual Top 4K (0, 0) -->
+  <rect x="36" y="92" width="224" height="72" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="36" y="92" width="224" height="14" rx="3" fill="#2563eb"/>
+  <text x="44" y="102.5" font-size="8.8" font-weight="700" fill="#ffffff">独立菜单栏 · 主屏起点 (0, 0)</text>
+  <text x="148" y="125" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">① Sculptor 4K 上屏（虚拟）</text>
+  <text x="148" y="142" font-size="10" fill="#1d4ed8" text-anchor="middle">CGVirtualDisplay · 3840×2160</text>
+  <text x="148" y="156" font-size="9.6" fill="#3b82f6" text-anchor="middle">逻辑 1920×1080 @2x HiDPI · 60Hz</text>
+
+  <!-- Virtual Bottom 4K (0, 1080) -->
+  <rect x="36" y="166" width="224" height="76" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+  <rect x="36" y="166" width="224" height="14" rx="3" fill="#4f46e5"/>
+  <text x="44" y="176.5" font-size="8.8" font-weight="700" fill="#ffffff">独立菜单栏 · 紧贴上屏底边 (0, 1080)</text>
+  <text x="148" y="198" font-size="11.5" font-weight="700" fill="#312e81" text-anchor="middle">② Sculptor 4K 下屏（虚拟）</text>
+  <text x="148" y="214" font-size="10" fill="#4338ca" text-anchor="middle">CGVirtualDisplay · 3840×2160</text>
+  <rect x="92" y="224" width="112" height="11" rx="5.5" fill="#c7d2fe"/>
+  <text x="148" y="232.5" font-size="8.2" font-weight="700" fill="#312e81" text-anchor="middle">程序坞 (Dock)</text>
+
+  <!-- Single-pixel corner indicator at (1920, 0) -->
+  <circle cx="260" cy="92" r="4.5" fill="#ef4444"/>
+  <line x1="265" y1="92" x2="314" y2="92" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="268" y="86" font-size="9.2" font-weight="700" fill="#b91c1c">仅单点接触 (1920, 0)</text>
+
+  <!-- Parked Physical Canvas (1920, -2160) -->
+  <rect x="316" y="88" width="228" height="154" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="430" y="112" font-size="11.3" font-weight="700" fill="#334155" text-anchor="middle">③ 真物理屏 Sculptor（退居幕布）</text>
+  <text x="430" y="130" font-size="9.8" fill="#475569" text-anchor="middle">停靠坐标 (1920, -2160) · 3840×4320</text>
+  <text x="430" y="150" font-size="9.8" fill="#0f766e" text-anchor="middle">· 四边无公共边缘 + 60Hz 越界夹紧</text>
+  <text x="430" y="167" font-size="9.8" fill="#0f766e" text-anchor="middle">  真实鼠标永远留在左侧 ①+② 工作区</text>
+  <text x="430" y="185" font-size="9.8" fill="#475569" text-anchor="middle">· 不能在系统里关闭（关闭即断信号黑屏）</text>
+  <text x="430" y="202" font-size="9.8" fill="#475569" text-anchor="middle">· 专门承载穿透鼠标的全屏无边框投射窗</text>
+  <text x="430" y="224" font-size="9.3" font-weight="700" fill="#dc2626" text-anchor="middle">逃生热键：Ctrl+Opt+Cmd+Q 一秒回单屏</text>
+
+  <!-- Arrow Down to Zero-Copy Projection -->
+  <line x1="290" y1="262" x2="290" y2="288" stroke="#0284c7" stroke-width="2"/>
+  <polygon points="290,295 284,286 296,286" fill="#0284c7"/>
+  <text x="302" y="282" font-size="10.4" font-weight="700" fill="#0369a1">ScreenCaptureKit 采集两路 3840×2160 (含高清光标)</text>
+
+  <!-- Step 2: Zero-Copy IOSurface Projection onto Physical Folding Panel -->
+  <rect x="16" y="298" width="548" height="198" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="28" y="318" font-size="12" font-weight="700" fill="#14532d">第二步：Apple Silicon 统一内存零拷贝直投（CPU 0 像素搬运，1:1 点对点输出到上下物理面板）</text>
+
+  <!-- Left: Unified Memory IOSurface Pipe -->
+  <rect x="32" y="334" width="224" height="146" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="144" y="355" font-size="11.2" font-weight="700" fill="#166534" text-anchor="middle">GPU 统一内存直通管道</text>
+  <text x="44" y="376" font-size="9.9" fill="#334155">1. 前置校验录屏权限，未授权绝不遮屏</text>
+  <text x="44" y="395" font-size="9.9" fill="#334155">2. 取帧内 CVPixelBuffer 的 IOSurface</text>
+  <text x="44" y="414" font-size="9.9" fill="#334155">3. 直接赋给上下两个 CALayer.contents</text>
+  <text x="44" y="433" font-size="9.9" fill="#334155">4. nearest 最近邻滤波锁死 1:1 物理像素</text>
+  <text x="44" y="452" font-size="9.9" fill="#15803d" font-weight="700">5. 4.5s 双路首帧看门狗：出画才置顶</text>
+  <text x="44" y="469" font-size="9.6" fill="#64748b">   超时或拔线自动销毁虚拟屏恢复原状</text>
+
+  <!-- Arrow Right -->
+  <line x1="256" y1="407" x2="296" y2="407" stroke="#16a34a" stroke-width="1.8"/>
+  <polygon points="303,407 294,402 294,412" fill="#16a34a"/>
+
+  <!-- Right: Physical Stacked Dual-4K Monitor Hardware -->
+  <rect x="308" y="330" width="238" height="68" rx="4" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+  <text x="427" y="352" font-size="11.2" font-weight="700" fill="#1e3a8a" text-anchor="middle">上半区物理面板 (3840×2160)</text>
+  <text x="427" y="370" font-size="9.9" fill="#1d4ed8" text-anchor="middle">topLayer (y: 1080..2160) ← 上屏画面</text>
+  <text x="427" y="386" font-size="9.6" fill="#2563eb" text-anchor="middle">绿灯全屏与最大化严格停在上半屏</text>
+
+  <!-- Physical Hinge Bar -->
+  <rect x="300" y="400" width="254" height="14" rx="4" fill="#334155"/>
+  <text x="427" y="410" font-size="8.6" font-weight="700" fill="#ffffff" text-anchor="middle">物理折叠铰链（y = 1080 像素精确对齐）</text>
+
+  <rect x="308" y="416" width="238" height="68" rx="4" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.6"/>
+  <text x="427" y="438" font-size="11.2" font-weight="700" fill="#312e81" text-anchor="middle">下半区物理面板 (3840×2160)</text>
+  <text x="427" y="456" font-size="9.9" fill="#4338ca" text-anchor="middle">botLayer (y: 0..1080) ← 下屏画面</text>
+  <text x="427" y="472" font-size="9.6" fill="#4f46e5" text-anchor="middle">独立菜单栏 + Dock · 窗口互不越界</text>
+</svg>
